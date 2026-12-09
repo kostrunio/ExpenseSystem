@@ -1,0 +1,120 @@
+@keyframes expensesystem-scale-up {
+  from {
+    transform: scale(0);
+  }
+}
+
+.login-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-image: url("../img/ship.jpg");
+  background-position: 50% 50%;
+  background-size: cover;
+}
+
+.centering-layout {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  padding-left: 300px;
+}
+
+.centering-layout > * {
+  min-height: 100%;
+}
+
+.login-panel {
+  background-color: rgb(255 255 255 / 90%);
+  border-radius: 10px;
+  padding: var(--expensesystem-layout-margin);
+  animation: expensesystem-slide-up 800ms 10ms both, expensesystem-fade-in 600ms 100ms both;
+}
+
+.login-form,
+.register-form {
+  padding: var(--expensesystem-layout-margin);
+}
+
+.login-form .buttons,
+.register-form .buttons {
+  width: 100%;
+}
+
+.login-form .buttons vaadin-button,
+.register-form .buttons vaadin-button {
+  width: 100%;
+}
+
+.login-information {
+  position: absolute;
+  inset: 0 auto 0 0;
+  box-sizing: border-box;
+  width: 300px;
+  height: 100%;
+  padding: var(--expensesystem-layout-margin);
+  background-color: rgb(96 160 234 / 70%);
+  color: #fff;
+  animation: expensesystem-fade-in 1s 1s both;
+}
+
+.login-information h1 {
+  margin-top: 1em;
+  margin-bottom: 0;
+  color: inherit;
+  font-weight: 400;
+}
+
+.login-information a {
+  color: inherit;
+}
+
+@keyframes expensesystem-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes expensesystem-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .login-screen {
+    height: auto;
+  }
+
+  .centering-layout {
+    height: auto;
+    padding: 60px 0;
+  }
+
+  .login-panel {
+    max-width: 90%;
+    animation: expensesystem-scale-up 500ms 10ms both, expensesystem-fade-in 300ms 100ms both;
+  }
+
+  .login-form,
+  .register-form {
+    width: 95%;
+    max-width: 100%;
+  }
+
+  .login-form vaadin-text-field,
+  .register-form vaadin-text-field {
+    width: 100%;
+  }
+
+  .login-information {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .login-information h1 {
+    margin-top: 0.4em;
+  }
+}

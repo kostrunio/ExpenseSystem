@@ -1,0 +1,72 @@
+#responsive-application-template.valo-menu-responsive .valo-menu-part vaadin-icon {
+  opacity: 1;
+}
+
+.root-layout.dashboard-view-template-vaadin {
+  background-color: #fff;
+  padding: 60px;
+}
+
+.root-layout.dashboard-view-template-vaadin button {
+  background: none;
+  border: 0;
+}
+
+.root-layout.dashboard-view-template-vaadin button:hover {
+  cursor: pointer;
+}
+
+.root-layout.dashboard-view-template-vaadin .header-label {
+  width: 100%;
+  margin-bottom: 20px;
+  border-bottom: 3px solid #D0C7C7;
+  color: #000;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1.618em;
+}
+
+.root-layout.dashboard-view-template-vaadin .header-label-small {
+  width: 100%;
+  border-bottom: 2px solid #D0C7C7;
+  color: #5AAAFA;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.root-layout.dashboard-view-template-vaadin .dashboard-layout {
+  padding: 60px 60px 0;
+}
+
+.root-layout.dashboard-view-template-vaadin .dashboard-item {
+  margin: 0 30px 30px 0;
+  border: 1px solid #fff;
+  padding: 15px;
+  background-color: #f6f3f3;
+}
+
+.root-layout.dashboard-view-template-vaadin .dashboard-item > .statistics-label {
+  margin-top: 15px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.root-layout.dashboard-view-template-vaadin .statistics-value {
+  float: right;
+  font-weight: bold;
+}
+
+@media (min-width: 321px) and (max-width: 768px) {
+  .root-layout.dashboard-view-template-vaadin {
+    padding: 10px;
+  }
+
+  .root-layout.dashboard-view-template-vaadin .dashboard-layout {
+    padding: 10px;
+  }
+
+  .root-layout.dashboard-view-template-vaadin .dashboard-item {
+    width: 100% !important;
+    min-width: 321px;
+    margin: 0;
+  }
+
+}

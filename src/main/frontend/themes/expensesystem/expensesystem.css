@@ -1,0 +1,44 @@
+@import "./views/login.css";
+@import "./views/menu.css";
+@import "./views/main.css";
+@import "./views/day.css";
+@import "./views/account.css";
+
+.account-layout,
+.expense-design,
+.day-layout {
+  box-sizing: border-box;
+}
+
+vaadin-button.friendly {
+  --lumo-primary-color: var(--lumo-success-color);
+}
+
+vaadin-button.borderless-colored {
+  color: var(--lumo-primary-text-color);
+}
+
+vaadin-button.borderless {
+  opacity: 0.7;
+}
+
+vaadin-button.icon-only {
+  min-width: var(--lumo-button-size);
+}
+
+.notification-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.notification-title {
+  font-weight: 600;
+}
+
+.notification-description {
+  opacity: 0.8;
+}
+
+vaadin-notification.small {
+  --vaadin-notification-width: min(30em, calc(100vw - 2em));
+}

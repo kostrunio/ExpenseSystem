@@ -1,0 +1,80 @@
+.valo-menu-responsive {
+  display: flex;
+  min-height: 100vh;
+}
+
+.valo-menu {
+  flex: 0 0 250px;
+  min-height: 100%;
+  background-color: var(--expensesystem-menu-background-color);
+}
+
+.valo-menu-part {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  background-color: var(--expensesystem-menu-background-color);
+  color: #fff;
+}
+
+.valo-menu-title {
+  min-height: 56px;
+  align-items: center;
+  padding: 0 16px;
+  color: #fff;
+  font-size: 1.15em;
+}
+
+.valo-menuitems {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+}
+
+.valo-menu-subtitle {
+  padding: 12px 8px 4px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.8em;
+  text-transform: uppercase;
+}
+
+vaadin-button.valo-menu-item {
+  justify-content: flex-start;
+  width: 100%;
+  color: #fff;
+}
+
+vaadin-button.valo-menu-item:hover,
+.valo-menuitems vaadin-button.selected {
+  background-color: rgb(255 255 255 / 12%);
+}
+
+.valo-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .valo-menu-responsive {
+    flex-direction: column;
+  }
+
+  .valo-menu {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .valo-menu-part {
+    height: auto;
+  }
+
+  .valo-menu-toggle {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+
+  .valo-menu-part:not(.valo-menu-visible) .valo-menuitems {
+    display: none;
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * The old v-calendar and v-table selectors are Vaadin 8 component internals.
+ * FullCalendar 2 entries get their colors from Entry.setColor().
+ */
+
+@media (max-width: 1100px) {
+  .menus-layout,
+  .summary-layout {
+    display: none;
+  }
+
+}

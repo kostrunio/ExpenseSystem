@@ -1,0 +1,78 @@
+.day-layout {
+  max-width: 1200px;
+}
+
+.categorylist-panel,
+.expenselist-panel {
+  width: 45%;
+}
+
+.expenselist-panel {
+  margin-left: var(--expensesystem-layout-margin);
+}
+
+.category-grid,
+.expense-list {
+  border-radius: 20px;
+  background: #fff;
+}
+
+.categorylist-panel,
+.expenselist-panel,
+.expense-list,
+.add-expense {
+  --vaadin-card-background: #fff;
+  --vaadin-card-border-radius: 20px;
+}
+
+.category-grid {
+  padding: 0 0 20px;
+}
+
+.category-grid .category-button {
+  display: inline-block;
+  width: 90px;
+  height: 60px;
+  padding: 10px;
+}
+
+.expense-list {
+  width: 100%;
+}
+
+.add-expense {
+  width: 100%;
+  margin-top: var(--expensesystem-layout-margin);
+  border-radius: 20px;
+  padding: var(--expensesystem-layout-margin);
+  background: #fff;
+}
+
+@media (max-width: 800px) {
+  .categorylist-panel,
+  .expenselist-panel {
+    width: 90%;
+  }
+
+  .categorylist-panel {
+    margin-bottom: var(--expensesystem-layout-margin);
+  }
+
+  .expenselist-panel {
+    margin: 0;
+  }
+
+  .expenselist-panel > * {
+    width: 100%;
+  }
+
+  .expenselist-panel .add-expense,
+  .expenselist-panel .add-expense > * {
+    display: block;
+  }
+
+  .expenselist-panel .add-expense vaadin-combo-box,
+  .expenselist-panel .add-expense vaadin-text-field {
+    width: 90%;
+  }
+}

@@ -1,0 +1,10 @@
+.account-layout .username-field,
+.account-layout .email-panel,
+.account-layout .password-panel {
+  max-width: 300px;
+}
+
+.account-layout .email-panel {
+  margin-right: var(--expensesystem-layout-margin);
+  margin-bottom: var(--expensesystem-layout-margin);
+}
