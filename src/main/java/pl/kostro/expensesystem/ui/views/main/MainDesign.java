@@ -1,18 +1,18 @@
 package pl.kostro.expensesystem.ui.views.main;
 
+import com.vaadin.flow.component.applayout.AppLayout;
+import com.vaadin.flow.component.applayout.AppLayout.Section;
+import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
-public class MainDesign extends HorizontalLayout {
+public class MainDesign extends AppLayout {
   protected Div menuPartLayout = new Div();
-  protected HorizontalLayout menuTitleLayout = new HorizontalLayout();
   protected Span titleLabel = new Span();
-  protected Button showMenuButton = new Button();
+  protected DrawerToggle showMenuButton = new DrawerToggle();
   protected Div menuItemsLayout = new Div();
   protected Span sheetLabel = new Span();
   protected VerticalLayout sheetLayout = new VerticalLayout();
@@ -20,44 +20,23 @@ public class MainDesign extends HorizontalLayout {
   protected Button addSheetButton = new Button();
   protected Button accountButton = new Button();
   protected Button logoutButton = new Button();
-  protected VerticalLayout contentLayout = new VerticalLayout();
 
   public MainDesign() {
-    setClassName("valo-menu-responsive");
-    setSpacing(false);
-    setSizeFull();
-    contentLayout.setSizeFull();
-    contentLayout.setSpacing(false);
-    contentLayout.setMargin(false);
-    add(createCssLayout(), contentLayout);
-    setFlexGrow(1, contentLayout);
+    setClassName("main-app-layout");
+    setPrimarySection(Section.DRAWER);
+    setDrawerOpened(true);
+    titleLabel.setClassName("app-title");
+    addToNavbar(showMenuButton, titleLabel);
+    addToDrawer(createMenuPart());
   }
 
-  private Component createCssLayout() {
-    Div layout = new Div();
-    layout.setClassName("valo-menu");
-    layout.add(createMenuPart());
-    return layout;
-  }
-
-  private Component createMenuPart() {
+  private Div createMenuPart() {
     menuPartLayout.setClassName("valo-menu-part");
-    showMenuButton.setIcon(VaadinIcon.MENU.create());
-    showMenuButton.setClassName("primary small valo-menu-toggle");
-    menuPartLayout.add(createMenuTitleLayout(), showMenuButton, createMenuItemsLayout());
+    menuPartLayout.add(createMenuItemsLayout());
     return menuPartLayout;
   }
 
-  private Component createMenuTitleLayout() {
-    menuTitleLayout.setClassName("valo-menu-title");
-    menuTitleLayout.setWidthFull();
-    titleLabel.getElement().setProperty("innerHTML", "<strong>Expense</strong> Application");
-    menuTitleLayout.add(titleLabel);
-    menuTitleLayout.setVerticalComponentAlignment(Alignment.CENTER, titleLabel);
-    return menuTitleLayout;
-  }
-
-  private Component createMenuItemsLayout() {
+  private Div createMenuItemsLayout() {
     menuItemsLayout.setClassName("valo-menuitems");
     sheetLabel.setClassName("valo-menu-subtitle");
     sheetLayout.setSpacing(false);

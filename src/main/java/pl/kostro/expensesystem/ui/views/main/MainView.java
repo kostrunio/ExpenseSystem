@@ -8,14 +8,11 @@ import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.UI;
-import com.vaadin.flow.router.RouterLayout;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.RealUserEntity;
 import pl.kostro.expensesystem.model.service.RealUserService;
-import pl.kostro.expensesystem.ui.views.account.AccountView;
-import pl.kostro.expensesystem.ui.views.expense.ExpenseView;
 import pl.kostro.expensesystem.ui.views.settingsPage.AddSheetDialog;
 import pl.kostro.expensesystem.utils.msg.Msg;
 
@@ -23,22 +20,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Slf4j
-public class MainView extends MainDesign implements RouterLayout {
+public class MainView extends MainDesign {
 
   private final RealUserService rus;
   
   private static final String VALO_MENU_SELECTED = "selected";
-  private static final String VALO_MENU_VISIBLE = "valo-menu-visible";
-
   private final Map<String, Button> viewButtons = new HashMap<>();
 
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> showMenuClick = event -> {
-    if (menuPartLayout.getClassNames().contains(VALO_MENU_VISIBLE)) {
-      menuPartLayout.removeClassName(VALO_MENU_VISIBLE);
-    } else {
-      menuPartLayout.addClassName(VALO_MENU_VISIBLE);
-    }
-  };
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addSheetClick = event -> new AddSheetDialog().open();
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> accountClick = event -> UI.getCurrent().navigate("account");
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> logoutClick = event -> {
@@ -50,7 +38,6 @@ public class MainView extends MainDesign implements RouterLayout {
     rus = AppCtxProvider.getBean(RealUserService.class);
     log.info("create");
     setLabels();
-    showMenuButton.addClickListener(showMenuClick);
     addSheetButton.addClickListener(addSheetClick);
     accountButton.addClickListener(accountClick);
     logoutButton.addClickListener(logoutClick);
@@ -68,19 +55,14 @@ public class MainView extends MainDesign implements RouterLayout {
     ComponentUtil.setData(event.getUI(), MainView.class, this);
   }
 
-  public static MainView getCurrent() {
-    return ComponentUtil.getData(UI.getCurrent(), MainView.class);
-  }
-
   @Override
   public void showRouterLayoutContent(HasElement content) {
     ComponentUtil.setData(UI.getCurrent(), MainView.class, this);
-    contentLayout.getElement().appendChild(content.getElement());
+    super.showRouterLayoutContent(content);
   }
 
-  @Override
-  public void removeRouterLayoutContent(HasElement content) {
-    content.getElement().removeFromParent();
+  public static MainView getCurrent() {
+    return ComponentUtil.getData(UI.getCurrent(), MainView.class);
   }
 
   private void setLabels() {
@@ -108,7 +90,7 @@ public class MainView extends MainDesign implements RouterLayout {
 
   private void createButton(final String name, String caption, boolean defaultExpense) {
     Button button = new Button(caption, event -> getUI().get().navigate(name));
-//    button.setClassName(ValoTheme.MENU_ITEM);
+    button.addClassName("valo-menu-item");
     if (defaultExpense)
       button.setIcon(VaadinIcon.HOME.create());
     else
@@ -125,7 +107,9 @@ public class MainView extends MainDesign implements RouterLayout {
     if (selected != null) {
       selected.addClassName(VALO_MENU_SELECTED);
     }
-    menuPartLayout.removeClassName(VALO_MENU_VISIBLE);
+    if (isOverlay()) {
+      setDrawerOpened(false);
+    }
   }
 
 }

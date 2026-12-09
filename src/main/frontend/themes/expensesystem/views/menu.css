@@ -1,26 +1,25 @@
-.valo-menu-responsive {
-  display: flex;
-  min-height: 100vh;
+vaadin-app-layout.main-app-layout {
+  --vaadin-app-layout-drawer-width: 250px;
+  --vaadin-app-layout-drawer-background: var(--expensesystem-menu-background-color);
+  --vaadin-app-layout-navbar-background: var(--expensesystem-menu-background-color);
+  height: 100vh;
 }
 
-.valo-menu {
-  flex: 0 0 250px;
-  min-height: 100%;
-  background-color: var(--expensesystem-menu-background-color);
+vaadin-app-layout.main-app-layout::part(drawer) {
+  color: #fff;
 }
 
 .valo-menu-part {
   display: flex;
-  height: 100%;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
   flex-direction: column;
   background-color: var(--expensesystem-menu-background-color);
   color: #fff;
 }
 
-.valo-menu-title {
-  min-height: 56px;
-  align-items: center;
-  padding: 0 16px;
+.app-title {
   color: #fff;
   font-size: 1.15em;
 }
@@ -50,31 +49,6 @@ vaadin-button.valo-menu-item:hover,
   background-color: rgb(255 255 255 / 12%);
 }
 
-.valo-menu-toggle {
-  display: none;
-}
-
-@media (max-width: 800px) {
-  .valo-menu-responsive {
-    flex-direction: column;
-  }
-
-  .valo-menu {
-    flex: none;
-    width: 100%;
-    min-height: 0;
-  }
-
-  .valo-menu-part {
-    height: auto;
-  }
-
-  .valo-menu-toggle {
-    display: inline-flex;
-    align-self: flex-start;
-  }
-
-  .valo-menu-part:not(.valo-menu-visible) .valo-menuitems {
-    display: none;
-  }
+vaadin-app-layout.main-app-layout vaadin-drawer-toggle {
+  color: #fff;
 }
