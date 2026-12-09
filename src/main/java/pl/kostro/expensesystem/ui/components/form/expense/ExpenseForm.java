@@ -2,28 +2,27 @@ package pl.kostro.expensesystem.ui.components.form.expense;
 
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.HasValue;
-// import com.vaadin.event.ShortcutAction;
+import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.Button;
-// import com.vaadin.flow.component.combobox.ComboBox.NewItemProvider;
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.datepicker.DatePicker;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.service.ExpenseService;
-import pl.kostro.expensesystem.ui.components.dialog.ConfirmDialog;
 import pl.kostro.expensesystem.ui.views.table.TableView;
 import pl.kostro.expensesystem.utils.calculator.Calculator;
 import pl.kostro.expensesystem.utils.msg.Msg;
 import pl.kostro.expensesystem.utils.transform.service.ExpenseSheetTransformService;
 
 import java.time.LocalDate;
-import java.util.Optional;
 
 public class ExpenseForm extends ExpenseFormDesign {
-  
+
   private ExpenseService es;
   private ExpenseSheetTransformService eshts;
-  
+
   private ExpenseSheetEntity expenseSheet;
   private ExpenseEntity expense;
   private TableView view;
@@ -44,23 +43,27 @@ public class ExpenseForm extends ExpenseFormDesign {
   };
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> duplicateClick = event -> {
     ExpenseEntity newExpense = new ExpenseEntity(expense.getDate(), expense.getFormula(), expense.getCategory(),
-        expense.getUser(), expense.getComment(), expense.isNotify(), expense.getExpenseSheet());
+            expense.getUser(), expense.getComment(), expense.isNotify(), expense.getExpenseSheet());
     edit(newExpense);
     saveButton.setEnabled(false);
   };
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> removeClick = event ->
-    ConfirmDialog.show(getUI(), Msg.get("expensForm.removeLabel"), Msg.get("expensForm.removeQuestion"),
-        Msg.get("expensForm.removeYes"), Msg.get("expensForm.removeNo"), dialog -> {
-          if (dialog.isConfirmed()) {
-            eshts.removeExpense(expense, expenseSheet);
-            es.remove(expense);
-            view.refreshExpenses();
-          }
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> removeClick = event -> {
+    ConfirmDialog dialog = new ConfirmDialog();
+    dialog.setHeader(Msg.get("expensForm.removeLabel"));
+    dialog.setText(Msg.get("expensForm.removeQuestion"));
+    dialog.setConfirmText(Msg.get("expensForm.removeYes"));
+    dialog.setCancelText(Msg.get("expensForm.removeNo"));
+    dialog.addConfirmListener(confirmEvent -> {
+      eshts.removeExpense(expense, expenseSheet);
+      es.remove(expense);
+      view.refreshExpenses();
     });
+    dialog.open();
+  };
+
   private void verifyFormulaChanged(HasValue.ValueChangeEvent<?> event) {
     verifyFormula(formulaField.getValue());
   }
-  private final NewItemProvider<String> addComment = Optional::of;
 
   public ExpenseForm() {
     es = AppCtxProvider.getBean(ExpenseService.class);
@@ -81,27 +84,26 @@ public class ExpenseForm extends ExpenseFormDesign {
   }
 
   private void configureComponents() {
-    dateField.setDateFormat("yyyy-MM-dd");
+    dateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
     dateField.addValueChangeListener(this::verifyFormulaChanged);
 
-    categoryBox.setItemCaptionGenerator(CategoryEntity::getName);
-    categoryBox.setEmptySelectionAllowed(false);
+    categoryBox.setItemLabelGenerator(CategoryEntity::getName);
+    categoryBox.setRequired(true);
     categoryBox.addValueChangeListener(this::verifyFormulaChanged);
 
-    userBox.setItemCaptionGenerator(item -> item.getUser().getName());
-    userBox.setEmptySelectionAllowed(false);
+    userBox.setItemLabelGenerator(item -> item.getUser().getName());
+    userBox.setRequired(true);
     userBox.addValueChangeListener(this::verifyFormulaChanged);
 
     formulaField.focus();
     formulaField.addValueChangeListener(this::verifyFormulaChanged);
 
-    commentBox.setNewItemProvider(addComment);
-    commentBox.setEmptySelectionAllowed(true);
+    commentBox.setRequired(false);
     commentBox.addValueChangeListener(this::verifyFormulaChanged);
 
     notifyBox.addValueChangeListener(this::verifyFormulaChanged);
 
-    saveButton.setClickShortcut(ShortcutAction.KeyCode.ENTER);
+    saveButton.addClickShortcut(Key.ENTER);
     saveButton.addClickListener(saveClick);
 
     duplicateButton.addClickListener(duplicateClick);

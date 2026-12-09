@@ -26,7 +26,7 @@ public class UserLimitSumLeftGrid extends Grid<UserLimitSumLeft> {
     this.uss = AppCtxProvider.getBean(UserSummaryService.class);
     this.uls = AppCtxProvider.getBean(UserLimitService.class);
     this.expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
-    setHeightByRows(expenseSheet.getUserLimitList().size());
+    setAllRowsVisible(true);
     setSelectionMode(SelectionMode.NONE);
     addColumn(item -> item.getUserLimit().getUser().getName()).setHeader(Msg.get("userLimitTable.user"));
     addColumn(UserLimitSumLeft::getSumString).setHeader(Msg.get("userLimitTable.sum"));

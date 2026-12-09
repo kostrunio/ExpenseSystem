@@ -1,20 +1,19 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.data.binder.Binder;
-// import com.vaadin.event.selection.SelectionListener;
+import com.vaadin.flow.data.selection.SelectionListener;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.grid.editor.EditorOpenListener;
 import com.vaadin.flow.component.grid.editor.EditorSaveListener;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 import pl.kostro.expensesystem.model.service.UserLimitService;
-import pl.kostro.expensesystem.ui.components.dialog.ConfirmDialog;
 import pl.kostro.expensesystem.ui.notification.ShowNotification;
 import pl.kostro.expensesystem.ui.views.settingsPage.AddRealUserDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.SettingsChangeListener;
@@ -35,29 +34,31 @@ public class RealUserLimitSettingGrid extends Grid<UserLimitEntity> implements S
   
   private final Binder<UserLimitEntity> binder = new Binder<>();
 
-  private final SelectionListener<UserLimitEntity> itemSelected = event -> deleteUserLimitButton.setEnabled(!event.getAllSelectedItems().isEmpty());
+  private final SelectionListener<Grid<UserLimitEntity>, UserLimitEntity> itemSelected = event -> deleteUserLimitButton.setEnabled(!event.getAllSelectedItems().isEmpty());
   private final EditorOpenListener<UserLimitEntity> editorOpen = event -> binder.setBean(event.getBean());
   private final EditorSaveListener<UserLimitEntity> saveRealUserLimit = event -> {
     uls.merge(event.getBean());
     refreshValues();
   };
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addUserClicked = event -> UI.getCurrent().addWindow(new AddRealUserDialog(RealUserLimitSettingGrid.this));
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> deleteUserClicked = event ->
-    ConfirmDialog.show(getUI(), Msg.get("settingsPage.removeRealUserLabel"),
-        MessageFormat.format(Msg.get("settingsPage.removeRealUserQuestion"),
-            getItem().getUser().getName()),
-        Msg.get("settingsPage.removeRealUserYes"), Msg.get("settingsPage.removeRealUserNo"), dialog -> {
-          if (dialog.isConfirmed()) {
-            if (expenseSheet.getOwner().equals(getItem().getUser())) {
-              ShowNotification.removeOwnerProblem();
-              return;
-            }
-            UserLimitEntity userLimit = getItem();
-            expenseSheet.getUserLimitList().remove(userLimit);
-            uls.remove(userLimit);
-            refreshValues();
-          }
-        });
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addUserClicked = event -> new AddRealUserDialog(RealUserLimitSettingGrid.this).open();
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> deleteUserClicked = event -> {
+    ConfirmDialog dialog = new ConfirmDialog();
+    dialog.setHeader(Msg.get("settingsPage.removeRealUserLabel"));
+    dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeRealUserQuestion"), getItem().getUser().getName()));
+    dialog.setConfirmText(Msg.get("settingsPage.removeRealUserYes"));
+    dialog.setCancelText(Msg.get("settingsPage.removeRealUserNo"));
+    dialog.addConfirmListener(confirmEvent -> {
+      if (expenseSheet.getOwner().equals(getItem().getUser())) {
+        ShowNotification.removeOwnerProblem();
+        return;
+      }
+      UserLimitEntity userLimit = getItem();
+      expenseSheet.getUserLimitList().remove(userLimit);
+      uls.remove(userLimit);
+      refreshValues();
+    });
+    dialog.open();
+  };
 
   public RealUserLimitSettingGrid() {
     eshts = AppCtxProvider.getBean(ExpenseSheetTransformService.class);

@@ -25,7 +25,7 @@ public class ExpenseFormDesign extends FormLayout {
   protected Checkbox notifyBox = new Checkbox();
 
   public ExpenseFormDesign() {
-    setMargin(true);
+    getStyle().set("padding", "1em");
     setSizeUndefined();
     notifyBox.setVisible(false);
     add(createActionsLayout(), dateField, categoryBox, userBox, formulaField, commentBox, notifyBox);

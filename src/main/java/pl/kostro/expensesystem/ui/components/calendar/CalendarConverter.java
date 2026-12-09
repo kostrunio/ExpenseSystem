@@ -2,7 +2,7 @@ package pl.kostro.expensesystem.ui.components.calendar;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-// import org.vaadin.addon.calendar.item.BasicItem;
+import org.vaadin.stefan.fullcalendar.Entry;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 import pl.kostro.expensesystem.utils.transform.model.DateExpense;
@@ -10,13 +10,15 @@ import pl.kostro.expensesystem.utils.transform.model.UserLimitExpense;
 import pl.kostro.expensesystem.utils.transform.service.ExpenseSheetTransformService;
 
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 
 @Component
 public class CalendarConverter {
+
+  private static final List<String> ENTRY_COLORS = List.of("#b0bcd5", "#ffffff", "#d7ddea", "#c4cde0");
 
   private ExpenseSheetTransformService eshts;
 
@@ -25,10 +27,10 @@ public class CalendarConverter {
     this.eshts = eshts;
   }
 
-  public List<BasicItem> transformExpensesToEvents(ExpenseSheetEntity expenseSheet) {
+  public Stream<Entry> transformExpensesToEvents(ExpenseSheetEntity expenseSheet) {
     Set<LocalDate> dateSet = expenseSheet.getDateExpenseMap().keySet();
-    List<BasicItem> calendarEvents = new ArrayList<>();
-    BasicItem event;
+    List<Entry> calendarEvents = new ArrayList<>();
+    Entry event;
     for (LocalDate date : dateSet) {
       DateExpense dateExpense = expenseSheet.getDateExpenseMap().get(date);
 
@@ -37,13 +39,14 @@ public class CalendarConverter {
         UserLimitExpense userLimitExpenseMap = dateExpense.getUserLimitExpenseMap().get(userLimit);
         if (userLimitExpenseMap == null)
           continue;
-        event = new BasicItem(userLimitExpenseMap.getSumString(), null,
-            date.atStartOfDay(ZoneId.systemDefault()));
+        event = new Entry();
+        event.setTitle(userLimitExpenseMap.getSumString());
+        event.setStart(date);
         event.setAllDay(true);
-        event.setClassName("" + userLimitExpenseMap.getUserLimit().getOrder());
+        event.setColor(ENTRY_COLORS.get(userLimitExpenseMap.getUserLimit().getOrder()));
         calendarEvents.add(event);
       }
     }
-    return calendarEvents;
+    return calendarEvents.stream();
   }
 }

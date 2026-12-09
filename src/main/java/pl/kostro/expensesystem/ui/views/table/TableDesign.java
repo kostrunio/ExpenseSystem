@@ -6,6 +6,7 @@ import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -27,14 +28,16 @@ public class TableDesign extends VerticalLayout {
   protected HorizontalLayout workingLayout = new HorizontalLayout();
   protected Grid<ExpenseEntity> expenseGrid = new Grid<>();
   protected ExpenseForm expenseForm = new ExpenseForm();
+  protected Anchor exportLink = new Anchor();
   protected Button exportButton = new Button();
 
   public TableDesign() {
     setSizeFull();
     setMargin(false);
-    add(createActionPanel(), newExpenseButton, createWorkingLayout(), exportButton);
+    exportLink.add(exportButton);
+    add(createActionPanel(), newExpenseButton, createWorkingLayout(), exportLink);
     setHorizontalComponentAlignment(Alignment.END, newExpenseButton);
-    setHorizontalComponentAlignment(Alignment.END, exportButton);
+    setHorizontalComponentAlignment(Alignment.END, exportLink);
   }
 
   private Component createActionPanel() {
@@ -54,7 +57,7 @@ public class TableDesign extends VerticalLayout {
     workingLayout.setSizeFull();
     expenseGrid.setSizeFull();
     workingLayout.add(expenseGrid, expenseForm);
-    workingLayout.setExpandRatio(expenseGrid, 1);
+    workingLayout.setFlexGrow(1, expenseGrid);
     workingLayout.setVerticalComponentAlignment(Alignment.CENTER, expenseForm);
     return workingLayout;
   }

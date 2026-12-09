@@ -1,6 +1,7 @@
 package pl.kostro.expensesystem.ui.views.settings;
 
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.UI;
@@ -11,7 +12,6 @@ import pl.kostro.expensesystem.model.entity.RealUserEntity;
 import pl.kostro.expensesystem.model.service.ExpenseSheetService;
 import pl.kostro.expensesystem.model.service.RealUserService;
 import pl.kostro.expensesystem.ui.ExpenseSystemUI;
-import pl.kostro.expensesystem.ui.components.dialog.ConfirmDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditListener;
 import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditPasswordDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditDialog;
@@ -28,25 +28,25 @@ public class SettingsView extends SettingsDesign implements ExpenseSheetEditList
   private ExpenseSheetEntity expenseSheet;
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> editClick = event -> new ExpenseSheetEditDialog(SettingsView.this, expenseSheet).open();
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> passwordClick = event -> new ExpenseSheetEditPasswordDialog(SettingsView.this).open();
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> removeClick = event ->
-    ConfirmDialog.show(getUI().get(),
-        Msg.get("settingsPage.removeSheetLabel"),
-        MessageFormat.format(Msg.get("settingsPage.removeSheetQuestion"), expenseSheet.getName()),
-        Msg.get("settingsPage.removeSheetYes"),
-        Msg.get("settingsPage.removeSheetNo"),
-        dialog -> {
-          if (dialog.isConfirmed()) {
-            rus.removeExpenseSheetFromUsers(expenseSheet);
-            eshs.removeExpenseSheet(expenseSheet);
-            RealUserEntity loggedUser = VaadinSession.getCurrent().getAttribute(RealUserEntity.class);
-            loggedUser = rus.refresh(loggedUser);
-            if (loggedUser.getDefaultExpenseSheet() == null && !loggedUser.getExpenseSheetList().isEmpty())
-              rus.setDefaultExpenseSheet(loggedUser, loggedUser.getExpenseSheetList().get(0));
-            VaadinSession.getCurrent().setAttribute(ExpenseSheetEntity.class, null);
-            ((ExpenseSystemUI)getUI().get()).getMainView().refresh();
-            UI.getCurrent().navigate("");
-          }
-        });
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> removeClick = event -> {
+    ConfirmDialog dialog = new ConfirmDialog();
+    dialog.setHeader(Msg.get("settingsPage.removeSheetLabel"));
+    dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeSheetQuestion"), expenseSheet.getName()));
+    dialog.setConfirmText(Msg.get("settingsPage.removeSheetYes"));
+    dialog.setCancelText(Msg.get("settingsPage.removeSheetNo"));
+    dialog.addConfirmListener(confirmEvent -> {
+      rus.removeExpenseSheetFromUsers(expenseSheet);
+      eshs.removeExpenseSheet(expenseSheet);
+      RealUserEntity loggedUser = VaadinSession.getCurrent().getAttribute(RealUserEntity.class);
+      loggedUser = rus.refresh(loggedUser);
+      if (loggedUser.getDefaultExpenseSheet() == null && !loggedUser.getExpenseSheetList().isEmpty())
+        rus.setDefaultExpenseSheet(loggedUser, loggedUser.getExpenseSheetList().get(0));
+      VaadinSession.getCurrent().setAttribute(ExpenseSheetEntity.class, null);
+      ((ExpenseSystemUI)getUI().get()).getMainView().refresh();
+      UI.getCurrent().navigate("");
+    });
+    dialog.open();
+  };
 
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> backClick = event -> ((ExpenseSystemUI) getUI().get()).updateContent();
 

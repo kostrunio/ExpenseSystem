@@ -7,9 +7,9 @@ public class UserSummaryGrid extends Grid<UserSummaryEntity> {
 
     public UserSummaryGrid() {
         setSizeFull();
-        setColumnId("id", addColumn(UserSummaryEntity::getId).setSortable(true));
-        setColumnId("date", addColumn(UserSummaryEntity::getDate).setSortable(true));
-        setColumnId("limit", addColumn(UserSummaryEntity::getLimit).setSortable(true));
-        setColumnId("sum", addColumn(UserSummaryEntity::getSum).setSortable(true));
+        addColumn(UserSummaryEntity::getId).setSortable(true).setId("id");
+        addColumn(UserSummaryEntity::getDate).setSortable(true).setId("date");
+        addColumn(UserSummaryEntity::getLimit).setSortable(true).setId("limit");
+        addColumn(UserSummaryEntity::getSum).setSortable(true).setId("sum");
     }
 }

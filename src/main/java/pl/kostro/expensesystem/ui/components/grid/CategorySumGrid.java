@@ -23,8 +23,7 @@ public class CategorySumGrid extends Grid<CategorySum> {
   public CategorySumGrid() {
     this.eshts = AppCtxProvider.getBean(ExpenseSheetTransformService.class);
     this.expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
-    if (!expenseSheet.getCategoryList().isEmpty())
-      setHeightByRows(expenseSheet.getCategoryList().size());
+    setAllRowsVisible(true);
     setSelectionMode(SelectionMode.NONE);
     addColumn(item -> item.getCategory().getName()).setHeader(Msg.get("categoryTable.category"));
     addColumn(CategorySum::getSumString).setHeader(Msg.get("categoryTable.sum"));

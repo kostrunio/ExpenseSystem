@@ -5,109 +5,110 @@ import java.text.MessageFormat;
 
 import pl.kostro.expensesystem.utils.msg.Msg;
 
-import com.vaadin.flow.component.page.Page;
 import com.vaadin.flow.component.notification.Notification.Position;
 import com.vaadin.flow.component.notification.Notification;
-// import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
 
 public class ShowNotification {
+
+  private static Notification createNotification(String title, String description) {
+    Span titleText = new Span(title);
+    titleText.addClassName("notification-title");
+    Span descriptionText = new Span(description);
+    descriptionText.addClassName("notification-description");
+    Div content = new Div(titleText, descriptionText);
+    content.addClassName("notification-content");
+    return new Notification(content);
+  }
   
   private static void setSuccessStyle(Notification notification) {
-    notification.setClassName(ValoTheme.NOTIFICATION_SUCCESS + " " + ValoTheme.NOTIFICATION_SMALL + " " + ValoTheme.NOTIFICATION_CLOSABLE);
+    notification.addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+    notification.addClassName("small");
     notification.setPosition(Position.BOTTOM_CENTER);
-    notification.setDelayMsec(2000);
-    notification.show(Page.getCurrent());
+    notification.setDuration(2000);
+    notification.open();
   }
   
   private static void setWarnStyle(Notification notification) {
-    notification.setClassName(ValoTheme.NOTIFICATION_WARNING + " " + ValoTheme.NOTIFICATION_SMALL + " " + ValoTheme.NOTIFICATION_CLOSABLE);
+    notification.addThemeVariants(NotificationVariant.LUMO_WARNING);
+    notification.addClassName("small");
     notification.setPosition(Position.BOTTOM_CENTER);
-    notification.setDelayMsec(2000);
-    notification.show(Page.getCurrent());
+    notification.setDuration(2000);
+    notification.open();
   }
   
   private static void setErrorStyle(Notification notification) {
-    notification.setClassName(ValoTheme.NOTIFICATION_ERROR + " " + ValoTheme.NOTIFICATION_SMALL + " " + ValoTheme.NOTIFICATION_CLOSABLE);
+    notification.addThemeVariants(NotificationVariant.LUMO_ERROR);
+    notification.addClassName("small");
     notification.setPosition(Position.BOTTOM_CENTER);
-    notification.setDelayMsec(5000);
-    notification.show(Page.getCurrent());
+    notification.setDuration(5000);
+    notification.open();
   }
   
   public static void registerOK() {
-    Notification notification = new Notification(Msg.get("notification.registerOK"));
-    notification.setDescription(Msg.get("notification.registerUserOK"));
-    setSuccessStyle(notification);
+    setSuccessStyle(createNotification(
+        Msg.get("notification.registerOK"), Msg.get("notification.registerUserOK")));
   }
   
   public static void registerProblem(String user) {
-    Notification notification = new Notification(Msg.get("notification.registerUserProblem"));
-    notification.setDescription(MessageFormat.format(Msg.get("notification.registerUserDesc"), user));
-    setErrorStyle(notification);
+    setErrorStyle(createNotification(Msg.get("notification.registerUserProblem"),
+        MessageFormat.format(Msg.get("notification.registerUserDesc"), user)));
   }
   
   public static void registerProblem() {
-    Notification notification = new Notification(Msg.get("notification.registerProblem"));
-    notification.setDescription(Msg.get("notification.registerDesc"));
-    setErrorStyle(notification);
+    setErrorStyle(createNotification(
+        Msg.get("notification.registerProblem"), Msg.get("notification.registerDesc")));
   }
 
   public static void logonProblem() {
-    Notification notification = new Notification(Msg.get("notification.logonProblem"));
-    notification.setDescription(Msg.get("notification.logonDesc"));
-    setErrorStyle(notification);
+    setErrorStyle(createNotification(
+        Msg.get("notification.logonProblem"), Msg.get("notification.logonDesc")));
   }
   
   public static void dbProblem(String msg) {
-    Notification notification = new Notification(Msg.get("notification.dbProblem"));
-    notification.setDescription((MessageFormat.format(Msg.get("notification.dbDesc"), msg)));
-    setErrorStyle(notification);
+    setErrorStyle(createNotification(Msg.get("notification.dbProblem"),
+        MessageFormat.format(Msg.get("notification.dbDesc"), msg)));
   }
   
   public static void changeSummary(String userName, BigDecimal actSum, BigDecimal newSum) {
-    Notification notification = new Notification(Msg.get("notification.sum"));
-    notification.setDescription(MessageFormat.format(Msg.get("notification.sumDesc"), new Object[] {userName, actSum, newSum}));
-    setWarnStyle(notification);
+    setWarnStyle(createNotification(Msg.get("notification.sum"),
+        MessageFormat.format(Msg.get("notification.sumDesc"), userName, actSum, newSum)));
   }
 
   public static void fieldEmpty(String fieldName) {
-    Notification notification = new Notification(Msg.get("notification.formProblem"));
-    notification.setDescription(MessageFormat.format(Msg.get("notification.formDesc"), fieldName));
-    setErrorStyle(notification);
+    setErrorStyle(createNotification(Msg.get("notification.formProblem"),
+        MessageFormat.format(Msg.get("notification.formDesc"), fieldName)));
   }
 
   public static void noSuchUser(String name) {
-    Notification notification = new Notification(Msg.get("notification.noSuchUserProblem"));
-    notification.setDescription(MessageFormat.format(Msg.get("notification.noSuchUserDesc"), name));
-    setErrorStyle(notification);
+    setErrorStyle(createNotification(Msg.get("notification.noSuchUserProblem"),
+        MessageFormat.format(Msg.get("notification.noSuchUserDesc"), name)));
   }
 
   public static void removeOwnerProblem() {
-    Notification notification = new Notification(Msg.get("notification.removeOwnerProblem"));
-    notification.setDescription(Msg.get("notification.removeOwnerDesc"));
-    setErrorStyle(notification);
+    setErrorStyle(createNotification(
+        Msg.get("notification.removeOwnerProblem"), Msg.get("notification.removeOwnerDesc")));
   }
 
   public static void badSheetPassword() {
-    Notification notification = new Notification(Msg.get("notification.badSheetPasswordProblem"));
-    notification.setDescription(Msg.get("notification.badSheetPasswordDesc"));
-    setErrorStyle(notification);
+    setErrorStyle(createNotification(Msg.get("notification.badSheetPasswordProblem"),
+        Msg.get("notification.badSheetPasswordDesc")));
   }
 
   public static void passwordProblem() {
-    Notification notification = new Notification(Msg.get("notification.newSheetProblem"));
-    notification.setDescription(Msg.get("notification.newSheetDesc"));
-    setErrorStyle(notification);
+    setErrorStyle(createNotification(
+        Msg.get("notification.newSheetProblem"), Msg.get("notification.newSheetDesc")));
   }
 
   public static void changeEmailOK() {
-    Notification notification = new Notification(Msg.get("notification.changeOK"));
-    notification.setDescription(Msg.get("notification.emailChangeOK"));
-    setSuccessStyle(notification);
+    setSuccessStyle(createNotification(
+        Msg.get("notification.changeOK"), Msg.get("notification.emailChangeOK")));
   }
 
   public static void changePasswordOK() {
-    Notification notification = new Notification(Msg.get("notification.changeOK"));
-    notification.setDescription(Msg.get("notification.passwordChangeOK"));
-    setSuccessStyle(notification);
+    setSuccessStyle(createNotification(
+        Msg.get("notification.changeOK"), Msg.get("notification.passwordChangeOK")));
   }
 }

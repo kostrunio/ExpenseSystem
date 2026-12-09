@@ -1,5 +1,6 @@
 package pl.kostro.expensesystem.ui.views.userSummary;
 
+import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.textfield.TextField;
@@ -25,10 +26,10 @@ public class UserSummaryView extends UserSummaryDesign {
   private final TextField limitField = new TextField();
   private final TextField sumField = new TextField();
 
-  private final SingleSelectionListener<UserLimitEntity> userChanged = event -> {
-    if (event.getSelectedItem().isPresent()) {
+  private final HasValue.ValueChangeListener<HasValue.ValueChangeEvent<UserLimitEntity>> userChanged = event -> {
+    if (event.getValue() != null) {
       userSummaryGrid.setItems(expenseSheet.getUserLimitList().parallelStream()
-          .filter(userLimit -> userLimit.equals(event.getSelectedItem().get()))
+          .filter(userLimit -> userLimit.equals(event.getValue()))
           .flatMap(userLimit -> userLimit.getUserSummaryList().stream()));
     } else {
       userSummaryGrid.setItems(expenseSheet.getUserLimitList().parallelStream()
@@ -44,7 +45,7 @@ public class UserSummaryView extends UserSummaryDesign {
     setLabels();
     expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
     userBox.setItems(expenseSheet.getUserLimitList());
-    userBox.addSelectionListener(userChanged);
+    userBox.addValueChangeListener(userChanged);
 
     Binder.Binding<UserSummaryEntity, String> limitBinder = binder.forField(limitField)
         .bind(userSummary -> userSummary.getLimit().toString(), (userSummary, value) -> userSummary.setLimit(new BigDecimal(value.replaceAll(",", "."))));

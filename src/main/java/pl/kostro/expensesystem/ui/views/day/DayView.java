@@ -5,6 +5,7 @@ import com.vaadin.flow.component.ComponentUtil;
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.HasValue.ValueChangeListener;
@@ -18,7 +19,6 @@ import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.service.ExpenseService;
-import pl.kostro.expensesystem.ui.components.dialog.ConfirmDialog;
 import pl.kostro.expensesystem.ui.views.month.MonthView;
 import pl.kostro.expensesystem.utils.calculator.Calculator;
 import pl.kostro.expensesystem.utils.msg.Msg;
@@ -70,15 +70,18 @@ public class DayView extends DayDesign {
   };
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> removeClicked = event -> {
     if (ComponentUtil.getData(event.getSource(), ExpenseEntity.class) instanceof ExpenseEntity expense) {
-      ConfirmDialog.show(getUI().get(), Msg.get("category.removeLabel"), Msg.get("category.removeQuestion"),
-          Msg.get("category.removeYes"), Msg.get("category.removeNo"), dialog -> {
-            if (dialog.isConfirmed()) {
-              eshts.removeExpense(expense, expenseSheet);
-              es.remove(expense);
-              prepareCategoryListLayout();
-              prepareExpenseListLayout();
-            }
-          });
+      ConfirmDialog dialog = new ConfirmDialog();
+      dialog.setHeader(Msg.get("category.removeLabel"));
+      dialog.setText(Msg.get("category.removeQuestion"));
+      dialog.setConfirmText(Msg.get("category.removeYes"));
+      dialog.setCancelText(Msg.get("category.removeNo"));
+      dialog.addConfirmListener(confirmEvent -> {
+        eshts.removeExpense(expense, expenseSheet);
+        es.remove(expense);
+        prepareCategoryListLayout();
+        prepareExpenseListLayout();
+      });
+      dialog.open();
     }
   };
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> saveClicked = event -> {

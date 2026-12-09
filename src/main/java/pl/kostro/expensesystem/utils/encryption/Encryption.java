@@ -1,6 +1,6 @@
 package pl.kostro.expensesystem.utils.encryption;
 
-import com.vaadin.server.VaadinSession;
+import com.vaadin.flow.server.VaadinSession;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 
 import java.security.InvalidKeyException;

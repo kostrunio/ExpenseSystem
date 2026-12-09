@@ -1,14 +1,14 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
+import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.data.binder.Binder;
-// import com.vaadin.event.selection.SelectionListener;
+import com.vaadin.flow.data.selection.SelectionListener;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.grid.editor.EditorOpenListener;
 import com.vaadin.flow.component.grid.editor.EditorSaveListener;
 import pl.kostro.expensesystem.AppCtxProvider;
@@ -16,7 +16,6 @@ import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.service.CategoryService;
 import pl.kostro.expensesystem.model.service.ExpenseSheetService;
-import pl.kostro.expensesystem.ui.components.dialog.ConfirmDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.AddCategoryDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.SettingsChangeListener;
 import pl.kostro.expensesystem.utils.msg.Msg;
@@ -37,14 +36,14 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
   private Button moveDownCategoryButton;
   private Button deleteCategoryButton;
   
-  private final SelectionListener<CategoryEntity> itemSelected = event -> {
+  private final SelectionListener<Grid<CategoryEntity>, CategoryEntity> itemSelected = event -> {
     moveUpCategoryButton.setEnabled(!event.getAllSelectedItems().isEmpty());
     moveDownCategoryButton.setEnabled(!event.getAllSelectedItems().isEmpty());
     deleteCategoryButton.setEnabled(!event.getAllSelectedItems().isEmpty());
   };
   private final EditorOpenListener<CategoryEntity> editorOpen = event -> binder.setBean(event.getBean());
   private final EditorSaveListener<CategoryEntity> saveCategory = event -> cs.save(event.getBean());
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addCategoryClicked = event -> UI.getCurrent().addWindow(new AddCategoryDialog(CategorySettingGrid.this));
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addCategoryClicked = event -> new AddCategoryDialog(CategorySettingGrid.this).open();
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> moveUpClicked = event -> {
     expenseSheet = eshs.moveCategoryUp(expenseSheet, getItem());
     refreshValues();
@@ -53,17 +52,20 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
     expenseSheet = eshs.moveCategoryDown(expenseSheet, getItem());
     refreshValues();
   };
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> deleteCategoryClick = event ->
-    ConfirmDialog.show(getUI(), Msg.get("settingsPage.removeCategoryLabel"),
-        MessageFormat.format(Msg.get("settingsPage.removeCategoryQuestion"), getItem().getName()),
-        Msg.get("settingsPage.removeCategoryYes"), Msg.get("settingsPage.removeCategoryNo"), dialog -> {
-          if (dialog.isConfirmed()) {
-            CategoryEntity category = getItem();
-            eshs.removeCategory(category, expenseSheet);
-            cs.remove(category);
-            refreshValues();
-          }
-        });
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> deleteCategoryClick = event -> {
+    ConfirmDialog dialog = new ConfirmDialog();
+    dialog.setHeader(Msg.get("settingsPage.removeCategoryLabel"));
+    dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeCategoryQuestion"), getItem().getName()));
+    dialog.setConfirmText(Msg.get("settingsPage.removeCategoryYes"));
+    dialog.setCancelText(Msg.get("settingsPage.removeCategoryNo"));
+    dialog.addConfirmListener(confirmEvent -> {
+      CategoryEntity category = getItem();
+      eshs.removeCategory(category, expenseSheet);
+      cs.remove(category);
+      refreshValues();
+    });
+    dialog.open();
+  };
 
   public CategorySettingGrid() {
     cs = AppCtxProvider.getBean(CategoryService.class);
@@ -71,7 +73,7 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
     expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
     
     ComboBox<BigDecimal> multiplierField = new ComboBox<>();
-    multiplierField.setEmptySelectionAllowed(false);
+    multiplierField.setRequired(false);
     multiplierField.setItems(new BigDecimal("-1"), new BigDecimal("1"));
     
     Binder.Binding<CategoryEntity, BigDecimal> multiplierBinder = binder.bind(multiplierField, CategoryEntity::getMultiplier, CategoryEntity::setMultiplier);

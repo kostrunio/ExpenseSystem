@@ -1,7 +1,7 @@
 package pl.kostro.expensesystem.ui.components.form.register;
 
 import com.vaadin.flow.component.ComponentEventListener;
-
+import com.vaadin.flow.component.button.Button;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.ui.ExpenseSystemUI;
 import pl.kostro.expensesystem.utils.msg.Msg;
@@ -25,7 +25,7 @@ public class RegisterForm extends RegisterFormDesign {
       RealUserEntity realUser = rus.create(nameField.getValue(), passwordField.getValue(), emailField.getValue());
       new Thread(() -> SendEmail.welcome(realUser)).start();
       ShowNotification.registerOK();
-      ((ExpenseSystemUI) getUI()).updateContent();
+      ((ExpenseSystemUI) getUI().get()).updateContent();
     } else {
       ShowNotification.registerProblem();
       saveButton.setEnabled(true);
