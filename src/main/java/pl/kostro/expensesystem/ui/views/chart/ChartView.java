@@ -2,6 +2,13 @@ package pl.kostro.expensesystem.ui.views.chart;
 
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.HasValue.ValueChangeListener;
+import com.vaadin.flow.component.charts.Chart;
+import com.vaadin.flow.component.charts.model.Axis;
+import com.vaadin.flow.component.charts.model.ChartType;
+import com.vaadin.flow.component.charts.model.Configuration;
+import com.vaadin.flow.component.charts.model.ListSeries;
+import com.vaadin.flow.component.charts.model.Series;
+import com.vaadin.flow.component.charts.model.Tooltip;
 import com.vaadin.flow.server.VaadinSession;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
@@ -37,11 +44,11 @@ public class ChartView extends ChartDesign {
     expenseSheet.setFilter(null);
     setLabels();
     categoryCombo.addValueChangeListener(categoryChanged);
-    categoryCombo.setItemCaptionGenerator(CategoryEntity::getName);
+    categoryCombo.setItemLabelGenerator(CategoryEntity::getName);
     categoryCombo.setItems(expenseSheet.getCategoryList());
     userCombo.addValueChangeListener(userChanged);
     userCombo.setItems(expenseSheet.getUserLimitList());
-    userCombo.setItemCaptionGenerator(item -> item.getUser().getName());
+    userCombo.setItemLabelGenerator(item -> item.getUser().getName());
     refreshFilter();
   }
 
@@ -110,9 +117,9 @@ public class ChartView extends ChartDesign {
     }
     
     lineGrid.setItems(lineGridData);
-    lineGrid.setHeightByRows(yearCategoryList.size());
+    lineGrid.setAllRowsVisible(true);
     columnGrid.setItems(columnGridData);
-    columnGrid.setHeightByRows(yearCategoryList.size());
+    columnGrid.setAllRowsVisible(true);
 
     lineChart.setWidth("1600px");
     chartLayout.add(lineChart);
@@ -122,8 +129,5 @@ public class ChartView extends ChartDesign {
     chartLayout2.add(columnChart);
     columnGrid.setWidth("1600px");
     chartLayout2.add(columnGrid);
-    
-    lineGrid.setHeightByRows(yearCategoryList.size());
-    columnGrid.setHeightByRows(yearCategoryList.size());
   }
 }

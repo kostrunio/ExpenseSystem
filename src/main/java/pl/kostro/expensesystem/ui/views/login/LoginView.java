@@ -32,7 +32,7 @@ public class LoginView extends LoginDesign {
       RealUserEntity loggedUser = rus.getUserData(event.getUsername(), event.getPassword());
       if (loggedUser == null) {
         ShowNotification.logonProblem();
-        loginForm.getLoginButton().setEnabled(true);
+//        loginForm.getLoginButton().setEnabled(true);
       } else {
         VaadinSession.getCurrent().setAttribute(RealUserEntity.class, loggedUser);
         ((ExpenseSystemUI) getUI().get()).updateContent();
@@ -40,7 +40,7 @@ public class LoginView extends LoginDesign {
     } catch (Exception e) {
       e.printStackTrace();
       ShowNotification.dbProblem(e.getMessage());
-      loginForm.getLoginButton().setEnabled(true);
+//      loginForm.getLoginButton().setEnabled(true);
     }
   };
 

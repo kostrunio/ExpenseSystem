@@ -63,17 +63,17 @@ public class MonthView extends MonthDesign {
   }
 
   public void showCalendar() {
-    if (getParent() != null && getParent().getParent().getParent().getParent() instanceof ExpenseView) {
+/*    if (getParent() != null && getParent().getParent().getParent().getParent() instanceof ExpenseView) {
       ((ExpenseView)getParent().getParent().getParent().getParent()).checkedYear(date.getYear()+"");
       ((ExpenseView)getParent().getParent().getParent().getParent()).checkedMonth(CalendarUtils.getMonthName(date.getMonthValue()-1));
-    }
+    }*/
     date = VaadinSession.getCurrent().getAttribute(LocalDate.class).withDayOfMonth(1);
-    thisMonthField.setValue(date);
+    thisMonthField.setValue(YearMonth.from(date));
     firstDateField.setValue(date.withDayOfMonth(1));
     lastDateField.setValue(date.withDayOfMonth(date.lengthOfMonth()));
     monthCalendar.setMonthView(this);
-    monthCalendar.setStartDate(firstDateField.getValue().atStartOfDay(ZoneId.systemDefault()));
-    monthCalendar.setEndDate(lastDateField.getValue().atStartOfDay(ZoneId.systemDefault()));
+//    monthCalendar.setStartDate(firstDateField.getValue().atStartOfDay(ZoneId.systemDefault()));
+//    monthCalendar.setEndDate(lastDateField.getValue().atStartOfDay(ZoneId.systemDefault()));
   }
 
   public void fulfillTables() {
@@ -82,10 +82,10 @@ public class MonthView extends MonthDesign {
   }
 
   private void setCalendarSize() {
-    if (Page.getCurrent().getBrowserWindowWidth() < 800) {
+/*    if (Page.getCurrent().getBrowserWindowWidth() < 800) {
       monthCalendar.setWidth(Page.getCurrent().getBrowserWindowWidth()-30+"px");
       monthCalendar.setHeight(Page.getCurrent().getBrowserWindowWidth()-30+"px");
-    }
+    }*/
   }
 
   @Subscribe

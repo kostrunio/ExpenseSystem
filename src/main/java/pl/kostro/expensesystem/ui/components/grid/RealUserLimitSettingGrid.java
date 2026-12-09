@@ -35,9 +35,9 @@ public class RealUserLimitSettingGrid extends Grid<UserLimitEntity> implements S
   private final Binder<UserLimitEntity> binder = new Binder<>();
 
   private final SelectionListener<Grid<UserLimitEntity>, UserLimitEntity> itemSelected = event -> deleteUserLimitButton.setEnabled(!event.getAllSelectedItems().isEmpty());
-  private final EditorOpenListener<UserLimitEntity> editorOpen = event -> binder.setBean(event.getBean());
+  private final EditorOpenListener<UserLimitEntity> editorOpen = event -> binder.setBean(event.getItem());
   private final EditorSaveListener<UserLimitEntity> saveRealUserLimit = event -> {
-    uls.merge(event.getBean());
+    uls.merge(event.getItem());
     refreshValues();
   };
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addUserClicked = event -> new AddRealUserDialog(RealUserLimitSettingGrid.this).open();
@@ -77,24 +77,24 @@ public class RealUserLimitSettingGrid extends Grid<UserLimitEntity> implements S
             .bind(userLimit -> userLimit.isContinuousSummary()+"", (userLimit, value) -> userLimit.setContinuousSummary(Boolean.parseBoolean(value)));
     
     addColumn(item -> item.getUser().getName())
-      .setHeader(Msg.get("settingsPage.realUserName"))
-      .setEditorComponent(new TextField(), UserLimitEntity::setUser)
-      .setEditable(false);
+      .setHeader(Msg.get("settingsPage.realUserName"));
+//      .setEditorComponent(new TextField(), UserLimitEntity::setUser)
+//      .setEditable(false);
     addColumn(UserLimitEntity::getLimit)
-      .setHeader(Msg.get("settingsPage.realUserLimit"))
-      .setEditorBinding(limitBinder);
+      .setHeader(Msg.get("settingsPage.realUserLimit"));
+//      .setEditorBinding(limitBinder);
     addColumn(UserLimitEntity::getOrder)
-      .setHeader(Msg.get("settingsPage.realUserOrder"))
-      .setEditorBinding(orderBinder);
+      .setHeader(Msg.get("settingsPage.realUserOrder"));
+//      .setEditorBinding(orderBinder);
     addColumn(UserLimitEntity::isContinuousSummary)
-      .setHeader(Msg.get("settingsPage.realUserContinuous"))
-      .setEditorBinding(continuousBinder);
+      .setHeader(Msg.get("settingsPage.realUserContinuous"));
+//      .setEditorBinding(continuousBinder);
 
     addSelectionListener(itemSelected);
 
-    getEditor().setEnabled(true);
-    getEditor().setSaveCaption(Msg.get("settingsPage.realUserSave"));
-    getEditor().setCancelCaption(Msg.get("settingsPage.realUserCancel"));
+//    getEditor().setEnabled(true);
+//    getEditor().setSaveCaption(Msg.get("settingsPage.realUserSave"));
+//    getEditor().setCancelCaption(Msg.get("settingsPage.realUserCancel"));
     getEditor().addOpenListener(editorOpen);
     getEditor().addSaveListener(saveRealUserLimit);
   }

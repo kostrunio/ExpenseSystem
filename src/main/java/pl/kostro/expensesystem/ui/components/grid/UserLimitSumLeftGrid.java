@@ -2,7 +2,6 @@ package pl.kostro.expensesystem.ui.components.grid;
 
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.grid.Grid;
-// import com.vaadin.ui.StyleGenerator;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
@@ -31,8 +30,8 @@ public class UserLimitSumLeftGrid extends Grid<UserLimitSumLeft> {
     addColumn(item -> item.getUserLimit().getUser().getName()).setHeader(Msg.get("userLimitTable.user"));
     addColumn(UserLimitSumLeft::getSumString).setHeader(Msg.get("userLimitTable.sum"));
     addColumn(UserLimitSumLeft::getLeftString).setHeader(Msg.get("userLimitTable.left"));
-    setStyleGenerator((StyleGenerator<UserLimitSumLeft>) item -> {
-      double rows = getHeightByRows();
+    setPartNameGenerator(item -> {
+      int rows = getListDataView().getItemCount();
       int row = item.getUserLimit().getOrder();
       return "" + row % rows;
     });

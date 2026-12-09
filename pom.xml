@@ -57,6 +57,10 @@
 			<artifactId>vaadin-card-flow</artifactId>
 		</dependency>
 		<dependency>
+			<groupId>com.vaadin</groupId>
+			<artifactId>vaadin-charts-flow</artifactId>
+		</dependency>
+		<dependency>
 			<groupId>org.vaadin.stefan</groupId>
 			<artifactId>fullcalendar2</artifactId>
 			<version>8.0.1</version>

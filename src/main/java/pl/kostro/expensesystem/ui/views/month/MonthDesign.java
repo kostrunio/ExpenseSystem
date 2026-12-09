@@ -46,7 +46,7 @@ public class MonthDesign extends HorizontalLayout {
     navigationLayout.setWidth("100%");
     previousMonthButton.setIcon(VaadinIcon.ARROW_LEFT.create());
     previousMonthButton.setClassName("icon-only borderless");
-    thisMonthField.setWidth("180px");
+//    thisMonthField.setWidth("180px");
     nextMonthButton.setIcon(VaadinIcon.ARROW_RIGHT.create());
     nextMonthButton.setClassName("icon-only borderless");
     navigationLayout.add(previousMonthButton, thisMonthField, nextMonthButton);

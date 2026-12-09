@@ -41,8 +41,8 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
     moveDownCategoryButton.setEnabled(!event.getAllSelectedItems().isEmpty());
     deleteCategoryButton.setEnabled(!event.getAllSelectedItems().isEmpty());
   };
-  private final EditorOpenListener<CategoryEntity> editorOpen = event -> binder.setBean(event.getBean());
-  private final EditorSaveListener<CategoryEntity> saveCategory = event -> cs.save(event.getBean());
+  private final EditorOpenListener<CategoryEntity> editorOpen = event -> binder.setBean(event.getItem());
+  private final EditorSaveListener<CategoryEntity> saveCategory = event -> cs.save(event.getItem());
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addCategoryClicked = event -> new AddCategoryDialog(CategorySettingGrid.this).open();
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> moveUpClicked = event -> {
     expenseSheet = eshs.moveCategoryUp(expenseSheet, getItem());
@@ -79,17 +79,17 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
     Binder.Binding<CategoryEntity, BigDecimal> multiplierBinder = binder.bind(multiplierField, CategoryEntity::getMultiplier, CategoryEntity::setMultiplier);
     
     addColumn(CategoryEntity::getName)
-      .setHeader(Msg.get("settingsPage.categoryName"))
-      .setEditorComponent(new TextField(), CategoryEntity::setName);
+      .setHeader(Msg.get("settingsPage.categoryName"));
+//      .setEditorComponent(new TextField(), CategoryEntity::setName);
     addColumn(CategoryEntity::getMultiplier)
-      .setHeader(Msg.get("settingsPage.categoryMultiplier"))
-      .setEditorBinding(multiplierBinder);
+      .setHeader(Msg.get("settingsPage.categoryMultiplier"));
+//      .setEditorBinding(multiplierBinder);
 
     addSelectionListener(itemSelected);
     
-    getEditor().setEnabled(true);
-    getEditor().setSaveCaption(Msg.get("settingsPage.categorySave"));
-    getEditor().setCancelCaption(Msg.get("settingsPage.categoryCancel"));
+//    getEditor().setEnabled(true);
+//    getEditor().setSaveCaption(Msg.get("settingsPage.categorySave"));
+//    getEditor().setCancelCaption(Msg.get("settingsPage.categoryCancel"));
     getEditor().addOpenListener(editorOpen);
     getEditor().addSaveListener(saveCategory);
   }

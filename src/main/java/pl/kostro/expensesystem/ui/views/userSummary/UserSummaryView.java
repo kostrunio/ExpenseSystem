@@ -30,14 +30,16 @@ public class UserSummaryView extends UserSummaryDesign {
     if (event.getValue() != null) {
       userSummaryGrid.setItems(expenseSheet.getUserLimitList().parallelStream()
           .filter(userLimit -> userLimit.equals(event.getValue()))
-          .flatMap(userLimit -> userLimit.getUserSummaryList().stream()));
+          .flatMap(userLimit -> userLimit.getUserSummaryList().stream())
+          .toList());
     } else {
       userSummaryGrid.setItems(expenseSheet.getUserLimitList().parallelStream()
-          .flatMap(userLimit -> userLimit.getUserSummaryList().stream()));
+          .flatMap(userLimit -> userLimit.getUserSummaryList().stream())
+          .toList());
     }
   };
-  private final EditorOpenListener<UserSummaryEntity> editorOpen = event -> binder.setBean(event.getBean());
-  private final EditorSaveListener<UserSummaryEntity> saveUserLimit = event -> uss.merge(event.getBean());
+  private final EditorOpenListener<UserSummaryEntity> editorOpen = event -> binder.setBean(event.getItem());
+  private final EditorSaveListener<UserSummaryEntity> saveUserLimit = event -> uss.merge(event.getItem());
 
   public UserSummaryView() {
     uss = AppCtxProvider.getBean(UserSummaryService.class);
@@ -52,23 +54,24 @@ public class UserSummaryView extends UserSummaryDesign {
     Binder.Binding<UserSummaryEntity, String> sumBinder = binder.forField(sumField)
         .bind(userSummary -> userSummary.getSum()+"", (userLimit, value) -> userLimit.setSum(new BigDecimal(value.replaceAll(",", "."))));
 
-    userSummaryGrid.getColumn("limit").setEditorBinding(limitBinder);
-    userSummaryGrid.getColumn("sum").setEditorBinding(sumBinder);
-    userSummaryGrid.getEditor().setEnabled(true);
-    userSummaryGrid.getEditor().setSaveCaption(Msg.get("userSummary.userSave"));
-    userSummaryGrid.getEditor().setCancelCaption(Msg.get("userSummary.userCancel"));
+//    userSummaryGrid.getColumnByKey("limit").setEditorBinding(limitBinder);
+//    userSummaryGrid.getColumnByKey("sum").setEditorBinding(sumBinder);
+//    userSummaryGrid.getEditor().setEnabled(true);
+//    userSummaryGrid.getEditor().setSaveCaption(Msg.get("userSummary.userSave"));
+//    userSummaryGrid.getEditor().setCancelCaption(Msg.get("userSummary.userCancel"));
     userSummaryGrid.getEditor().addOpenListener(editorOpen);
     userSummaryGrid.getEditor().addSaveListener(saveUserLimit);
     userSummaryGrid.setItems(expenseSheet.getUserLimitList().stream()
-        .flatMap(userLimit -> userLimit.getUserSummaryList().stream()));
+        .flatMap(userLimit -> userLimit.getUserSummaryList().stream())
+        .toList());
   }
 
   private void setLabels() {
     userBox.setLabel(Msg.get("userSummary.user"));
-    userBox.setItemCaptionGenerator(item -> item.getUser().getName());
-    userSummaryGrid.getColumn("id").setHeader(Msg.get("userSummary.id"));
-    userSummaryGrid.getColumn("date").setHeader(Msg.get("userSummary.date"));
-    userSummaryGrid.getColumn("limit").setHeader(Msg.get("userSummary.limit"));
-    userSummaryGrid.getColumn("sum").setHeader(Msg.get("userSummary.sum"));
+    userBox.setItemLabelGenerator(item -> item.getUser().getName());
+    userSummaryGrid.getColumnByKey("id").setHeader(Msg.get("userSummary.id"));
+    userSummaryGrid.getColumnByKey("date").setHeader(Msg.get("userSummary.date"));
+    userSummaryGrid.getColumnByKey("limit").setHeader(Msg.get("userSummary.limit"));
+    userSummaryGrid.getColumnByKey("sum").setHeader(Msg.get("userSummary.sum"));
   }
 }

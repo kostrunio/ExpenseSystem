@@ -43,7 +43,7 @@ public class MainView extends MainDesign {
     UI.getCurrent().getPage().reload();
   };
 
-  public MainView(UI ui) {
+  public MainView() {
     rus = AppCtxProvider.getBean(RealUserService.class);
     log.info("create");
     setLabels();
@@ -57,7 +57,7 @@ public class MainView extends MainDesign {
     viewButtons.put(accountButton.getText(), accountButton);
     viewButtons.put(logoutButton.getText(), logoutButton);
 
-    ((ExpenseSystemUI) ui).setMainView(this);
+    ((ExpenseSystemUI) getUI().get()).setMainView(this);
   }
 
   private void setLabels() {

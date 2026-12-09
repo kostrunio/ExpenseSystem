@@ -32,7 +32,7 @@ import java.util.List;
 @Slf4j
 public class TableView extends TableDesign {
   
-  private final ExpenseSheetTransformService eshts;
+  private ExpenseSheetTransformService eshts;
   private final LocalDate date;
   private ExpenseSheetEntity expenseSheet;
   private final FooterRow footer = expenseGrid.prependFooterRow();
