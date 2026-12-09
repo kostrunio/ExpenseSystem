@@ -5,30 +5,37 @@
 }
 
 .login-screen {
-  position: relative;
   width: 100%;
-  min-height: 100vh;
+  height: 100%;
   background-image: url("../img/ship.jpg");
-  background-position: 50% 50%;
   background-size: cover;
+  background-position: 50% 50%;
 }
 
 .centering-layout {
-  box-sizing: border-box;
   width: 100%;
-  min-height: 100vh;
+  height: 100%;
   padding-left: 300px;
 }
 
-.centering-layout > * {
-  min-height: 100%;
+.login-panel {
+  background-color: #fff;
+  opacity: 0.9;
+  padding: var(--expensesystem-layout-margin);
+  border-radius: 10px;
+  animation: expensesystem-slide-up 800ms 10ms both, expensesystem-fade-in 600ms 100ms both;
 }
 
-.login-panel {
-  background-color: rgb(255 255 255 / 90%);
-  border-radius: 10px;
-  padding: var(--expensesystem-layout-margin);
-  animation: expensesystem-slide-up 800ms 10ms both, expensesystem-fade-in 600ms 100ms both;
+.login-panel .borderless-colored {
+  opacity: 1;
+}
+
+.login-panel .borderless-colored[disabled] {
+  opacity: 1;
+}
+
+.login-panel .borderless {
+  opacity: 0.7;
 }
 
 .login-form,
@@ -38,11 +45,6 @@
 
 .login-form .buttons,
 .register-form .buttons {
-  width: 100%;
-}
-
-.login-form .buttons vaadin-button,
-.register-form .buttons vaadin-button {
   width: 100%;
 }
 

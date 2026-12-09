@@ -16,21 +16,22 @@ public class RegisterFormDesign extends FormLayout {
 
   public RegisterFormDesign() {
     setSizeFull();
+    setResponsiveSteps(new ResponsiveStep("0", 1));
     nameField.setRequiredIndicatorVisible(true);
-    nameField.setWidth("15em");
+    nameField.setWidthFull();
     passwordField.setRequiredIndicatorVisible(true);
-    passwordField.setWidth("15em");
+    passwordField.setWidthFull();
     rePasswordField.setRequiredIndicatorVisible(true);
-    rePasswordField.setWidth("15em");
+    rePasswordField.setWidthFull();
     emailField.setRequiredIndicatorVisible(true);
-    emailField.setWidth("15em");
+    emailField.setWidthFull();
     add(nameField, passwordField, rePasswordField, emailField, createButtons());
   }
 
   private Component createButtons() {
     Div layout = new Div();
     layout.setClassName("buttons");
-    saveButton.setClassName("friendly");
+    saveButton.setThemeName("primary");
     layout.add(saveButton);
     return layout;
   }

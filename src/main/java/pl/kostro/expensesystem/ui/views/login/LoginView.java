@@ -19,12 +19,12 @@ public class LoginView extends LoginDesign {
   
   private RealUserService rus;
 
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> signInClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> signInClicked = event -> {
     signInEnable();
     registerForm.setVisible(false);
     loginForm.setVisible(true);
   };
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> signUpClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> signUpClicked = event -> {
     signUpEnable();
     loginForm.setVisible(false);
     registerForm.setVisible(true);
@@ -55,8 +55,8 @@ public class LoginView extends LoginDesign {
 
     signIn.setThemeVariants(ButtonVariant.LUMO_TERTIARY);
     signUp.setThemeVariants(ButtonVariant.LUMO_TERTIARY);
-    signIn.addClickListener(signInClick);
-    signUp.addClickListener(signUpClick);
+    signIn.addClickListener(signInClicked);
+    signUp.addClickListener(signUpClicked);
     
     loginForm.addLoginListener(loginEvent);
   }
@@ -68,16 +68,20 @@ public class LoginView extends LoginDesign {
   }
 
   private void signInEnable() {
-    signIn.setThemeVariants(ButtonVariant.LUMO_PRIMARY);
+    signIn.removeClassName("borderless");
+    signIn.addClassName("borderless-colored");
 
     signUp.setEnabled(true);
-    signUp.removeThemeVariants(ButtonVariant.LUMO_PRIMARY);
+    signUp.removeClassNames("borderless-colored");
+    signUp.addClassName("borderless");
   }
 
   private void signUpEnable() {
-    signUp.setThemeVariants(ButtonVariant.LUMO_PRIMARY);
+    signUp.removeClassName("borderless");
+    signUp.addClassName("borderless-colored");
 
     signIn.setEnabled(true);
-    signIn.removeThemeVariants(ButtonVariant.LUMO_PRIMARY);
+    signIn.removeClassNames("borderless-colored");
+    signIn.addClassNames("borderless");
   }
 }

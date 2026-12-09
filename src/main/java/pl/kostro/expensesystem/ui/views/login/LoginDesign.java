@@ -46,9 +46,7 @@ public class LoginDesign extends Div {
     registerForm.setVisible(false);
     registerForm.setClassName("login-form");
     loginPanel.add(createButtons(), loginForm, registerForm);
-    loginPanel.setHorizontalComponentAlignment(Alignment.CENTER, buttons);
-    loginPanel.setHorizontalComponentAlignment(Alignment.CENTER, loginForm);
-    loginPanel.setHorizontalComponentAlignment(Alignment.CENTER, registerForm);
+    loginPanel.setHorizontalComponentAlignment(Alignment.CENTER, buttons, loginForm, registerForm);
     return loginPanel;
   }
 
@@ -57,9 +55,9 @@ public class LoginDesign extends Div {
     buttons.setWidthFull();
     signIn.setEnabled(false);
     signIn.setClassName("borderless-colored");
-    signIn.setWidthFull();
+    signIn.setWidth("50%");
     signUp.setClassName("borderless");
-    signUp.setWidthFull();
+    signUp.setWidth("50%");
     buttons.add(signIn, signUp);
     buttons.setVerticalComponentAlignment(Alignment.CENTER, signUp);
     return buttons;
