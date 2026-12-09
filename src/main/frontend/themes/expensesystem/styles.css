@@ -1,14 +1,25 @@
+@import "./designs.css";
+@import "./expensesystem.css";
+@import "./addons.css";
+
 :root {
   --lumo-base-color: #F4F5F8;
   --lumo-primary-color: #60a0ea;
   --lumo-error-color: #eb2977;
   --lumo-success-color: #36b955;
   --expensesystem-menu-background-color: #3b3f42;
+  --expensesystem-layout-margin: 21px;
+  --expensesystem-layout-spacing: 18px;
 }
 
 html,
 body {
   min-height: 100%;
+}
+
+body {
+  background-color: var(--lumo-base-color);
+  font-size: 15px;
 }
 
 vaadin-menu-bar-button[theme~="selected"]::part(button) {
