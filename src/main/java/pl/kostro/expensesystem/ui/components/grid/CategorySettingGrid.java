@@ -1,23 +1,23 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
-import com.vaadin.data.Binder;
-import com.vaadin.event.selection.SelectionListener;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.ComboBox;
-import com.vaadin.ui.Grid;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.components.grid.EditorOpenListener;
-import com.vaadin.ui.components.grid.EditorSaveListener;
+import com.vaadin.flow.data.binder.Binder;
+// import com.vaadin.event.selection.SelectionListener;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.grid.editor.EditorOpenListener;
+import com.vaadin.flow.component.grid.editor.EditorSaveListener;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.service.CategoryService;
 import pl.kostro.expensesystem.model.service.ExpenseSheetService;
 import pl.kostro.expensesystem.ui.components.dialog.ConfirmDialog;
-import pl.kostro.expensesystem.ui.views.settingsPage.AddCategoryWindow;
+import pl.kostro.expensesystem.ui.views.settingsPage.AddCategoryDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.SettingsChangeListener;
 import pl.kostro.expensesystem.utils.msg.Msg;
 
@@ -44,16 +44,16 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
   };
   private final EditorOpenListener<CategoryEntity> editorOpen = event -> binder.setBean(event.getBean());
   private final EditorSaveListener<CategoryEntity> saveCategory = event -> cs.save(event.getBean());
-  private final ClickListener addCategoryClicked = event -> UI.getCurrent().addWindow(new AddCategoryWindow(CategorySettingGrid.this));
-  private final ClickListener moveUpClicked = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addCategoryClicked = event -> UI.getCurrent().addWindow(new AddCategoryDialog(CategorySettingGrid.this));
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> moveUpClicked = event -> {
     expenseSheet = eshs.moveCategoryUp(expenseSheet, getItem());
     refreshValues();
   };
-  private final ClickListener moveDownClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> moveDownClick = event -> {
     expenseSheet = eshs.moveCategoryDown(expenseSheet, getItem());
     refreshValues();
   };
-  private final ClickListener deleteCategoryClick = event ->
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> deleteCategoryClick = event ->
     ConfirmDialog.show(getUI(), Msg.get("settingsPage.removeCategoryLabel"),
         MessageFormat.format(Msg.get("settingsPage.removeCategoryQuestion"), getItem().getName()),
         Msg.get("settingsPage.removeCategoryYes"), Msg.get("settingsPage.removeCategoryNo"), dialog -> {
@@ -77,10 +77,10 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
     Binder.Binding<CategoryEntity, BigDecimal> multiplierBinder = binder.bind(multiplierField, CategoryEntity::getMultiplier, CategoryEntity::setMultiplier);
     
     addColumn(CategoryEntity::getName)
-      .setCaption(Msg.get("settingsPage.categoryName"))
+      .setHeader(Msg.get("settingsPage.categoryName"))
       .setEditorComponent(new TextField(), CategoryEntity::setName);
     addColumn(CategoryEntity::getMultiplier)
-      .setCaption(Msg.get("settingsPage.categoryMultiplier"))
+      .setHeader(Msg.get("settingsPage.categoryMultiplier"))
       .setEditorBinding(multiplierBinder);
 
     addSelectionListener(itemSelected);

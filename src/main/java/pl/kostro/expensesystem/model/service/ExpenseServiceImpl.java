@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 import pl.kostro.expensesystem.model.entity.ExpenseEntity;
 import pl.kostro.expensesystem.model.repository.ExpenseRepository;
 
-import javax.persistence.NoResultException;
+import jakarta.persistence.NoResultException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;

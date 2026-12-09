@@ -1,16 +1,17 @@
 package pl.kostro.expensesystem.ui.views.expense;
 
-import com.vaadin.data.HasValue.ValueChangeListener;
-import com.vaadin.navigator.View;
-import com.vaadin.navigator.ViewChangeListener.ViewChangeEvent;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.ComboBox.NewItemProvider;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.MenuBar;
-import com.vaadin.ui.MenuBar.MenuItem;
-import com.vaadin.ui.UI;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.flow.component.HasValue;
+import com.vaadin.flow.component.HasValue.ValueChangeListener;
+import com.vaadin.flow.component.contextmenu.MenuItem;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
+import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.RouteAlias;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.Component;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
@@ -24,7 +25,7 @@ import pl.kostro.expensesystem.ui.views.chart.ChartView;
 import pl.kostro.expensesystem.ui.views.main.MainView;
 import pl.kostro.expensesystem.ui.views.month.MonthView;
 import pl.kostro.expensesystem.ui.views.settings.SettingsView;
-import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetPasswordWindow;
+import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetPasswordDialog;
 import pl.kostro.expensesystem.ui.views.table.TableView;
 import pl.kostro.expensesystem.ui.views.userSummary.UserSummaryView;
 import pl.kostro.expensesystem.utils.calendar.CalendarUtils;
@@ -34,30 +35,31 @@ import pl.kostro.expensesystem.utils.transform.service.ExpenseSheetTransformServ
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Slf4j
-public class ExpenseView extends ExpenseDesign implements View {
-  
+@RouteAlias("expenseSheet")
+@Route("expenseSheet/:id")
+public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
+
   private final ExpenseSheetService eshs;
   private final ExpenseSheetTransformService eshts;
 
   private LocalDate date = LocalDate.now();
   private ExpenseSheetEntity expenseSheet;
-  private final Button.ClickListener editClick = event -> {
-    root.removeAllComponents();
-    root.addComponent(new SettingsView());
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> editClick = event -> {
+    root.removeAll();
+    root.add(new SettingsView());
   };
-  private final ClickListener chartClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> chartClick = event -> {
     searchPanel.setVisible(false);
-    mainView.removeAllComponents();
+    mainView.removeAll();
     if (yearMenu.isEnabled()) {
       yearMenu.setEnabled(false);
       monthMenu.setVisible(false);
       filterButton.setEnabled(false);
       tableButton.setEnabled(false);
       userSummaryButton.setEnabled(false);
-      mainView.addComponent(new ChartView());
+      mainView.add(new ChartView());
     } else {
       expenseSheet.setFilter(null);
       yearMenu.setEnabled(true);
@@ -65,10 +67,10 @@ public class ExpenseView extends ExpenseDesign implements View {
       filterButton.setEnabled(true);
       tableButton.setEnabled(true);
       userSummaryButton.setEnabled(true);
-      mainView.addComponent(new MonthView());
+      mainView.add(new MonthView());
     }
   };
-  private final ClickListener filterClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> filterClick = event -> {
     searchPanel.setVisible(!searchPanel.isVisible());
     categoryCombo.clear();
     userCombo.clear();
@@ -78,69 +80,68 @@ public class ExpenseView extends ExpenseDesign implements View {
       prepareSearchLayout();
     } else {
       expenseSheet.setFilter(null);
-      mainView.removeAllComponents();
-      mainView.addComponent(new MonthView());
+      mainView.removeAll();
+      mainView.add(new MonthView());
     }
   };
-  private final ClickListener tableClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> tableClick = event -> {
     searchPanel.setVisible(false);
-    mainView.removeAllComponents();
+    mainView.removeAll();
     if (yearMenu.isEnabled()) {
       yearMenu.setEnabled(false);
       monthMenu.setVisible(false);
       filterButton.setEnabled(false);
       userSummaryButton.setEnabled(false);
-      mainView.addComponent(new TableView());
+      mainView.add(new TableView());
     } else {
       expenseSheet.setFilter(null);
       yearMenu.setEnabled(true);
       monthMenu.setVisible(true);
       filterButton.setEnabled(true);
       userSummaryButton.setEnabled(true);
-      mainView.addComponent(new MonthView());
+      mainView.add(new MonthView());
     }
   };
-  private final ClickListener userSummaryClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> userSummaryClick = event -> {
     searchPanel.setVisible(false);
-    mainView.removeAllComponents();
+    mainView.removeAll();
     if (yearMenu.isEnabled()) {
       yearMenu.setEnabled(false);
       monthMenu.setVisible(false);
       filterButton.setEnabled(false);
       tableButton.setEnabled(false);
-      mainView.addComponent(new UserSummaryView());
+      mainView.add(new UserSummaryView());
     } else {
       expenseSheet.setFilter(null);
       yearMenu.setEnabled(true);
       monthMenu.setVisible(true);
       filterButton.setEnabled(true);
       tableButton.setEnabled(true);
-      mainView.addComponent(new MonthView());
+      mainView.add(new MonthView());
     }
   };
-  private final MenuBar.Command yearCommand = selectedItem -> {
-  date = date.withYear(Integer.parseInt(selectedItem.getText())).withDayOfMonth(1);
-  VaadinSession.getCurrent().setAttribute(LocalDate.class, date);
-  mainView.removeAllComponents();
-  mainView.addComponent(new MonthView());
-  checkedYear(selectedItem.getText());
-  };
-  private final MenuBar.Command monthCommand = selectedItem -> {
-    mainView.removeAllComponents();
-    date = date.withMonth(CalendarUtils.getMonthNumber(selectedItem.getText())).withDayOfMonth(1);
+  private final ComponentEventListener<ClickEvent<MenuItem>> yearCommand = selectedItem -> {
+    date = date.withYear(Integer.parseInt(selectedItem.getSource().getText())).withDayOfMonth(1);
     VaadinSession.getCurrent().setAttribute(LocalDate.class, date);
-    mainView.addComponent(new MonthView());
-    checkedMonth(selectedItem.getText());
+    mainView.removeAll();
+    mainView.add(new MonthView());
+    checkedYear(selectedItem.getSource().getText());
   };
-  private final NewItemProvider addComment = Optional::of;
+  private final ComponentEventListener<ClickEvent<MenuItem>> monthCommand = selectedItem -> {
+    mainView.removeAll();
+    date = date.withMonth(CalendarUtils.getMonthNumber(selectedItem.getSource().getText())).withDayOfMonth(1);
+    VaadinSession.getCurrent().setAttribute(LocalDate.class, date);
+    mainView.add(new MonthView());
+    checkedMonth(selectedItem.getSource().getText());
+  };
 
-  private final ValueChangeListener<CategoryEntity> categoryChanged = event -> refreshFilter();
+  private final ValueChangeListener<HasValue.ValueChangeEvent<CategoryEntity>> categoryChanged = event -> refreshFilter();
 
-  private final ValueChangeListener<UserLimitEntity> userChanged = event -> refreshFilter();
+  private final ValueChangeListener<HasValue.ValueChangeEvent<UserLimitEntity>> userChanged = event -> refreshFilter();
 
-  private final ValueChangeListener<String> formulaChanged = event -> refreshFilter();
+  private final ValueChangeListener<HasValue.ValueChangeEvent<String>> formulaChanged = event -> refreshFilter();
 
-  private final ValueChangeListener<String> commentChanged = event -> refreshFilter();
+  private final ValueChangeListener<HasValue.ValueChangeEvent<String>> commentChanged = event -> refreshFilter();
 
   private void refreshFilter() {
     UserEntity filterUser = null;
@@ -160,8 +161,8 @@ public class ExpenseView extends ExpenseDesign implements View {
     List<UserEntity> users = new ArrayList<>();
     users.add(filterUser);
     expenseSheet.setFilter(new Filter(categories, users, filterFormula, filterComment));
-    mainView.removeAllComponents();
-    mainView.addComponent(new MonthView());
+    mainView.removeAll();
+    mainView.add(new MonthView());
   }
 
   public ExpenseView() {
@@ -186,17 +187,16 @@ public class ExpenseView extends ExpenseDesign implements View {
   }
 
   private void prepareSearchLayout() {
-    categoryCombo.setItemCaptionGenerator(CategoryEntity::getName);
+    categoryCombo.setItemLabelGenerator(CategoryEntity::getName);
     categoryCombo.setItems(expenseSheet.getCategoryList());
-    userCombo.setItemCaptionGenerator(item -> item.getUser().getName());
+    userCombo.setItemLabelGenerator(item -> item.getUser().getName());
     userCombo.setItems(expenseSheet.getUserLimitList());
-    commentCombo.setNewItemProvider(addComment);
-    commentCombo.setEmptySelectionAllowed(true);
+    commentCombo.setRequired(false);
     commentCombo.setItems(eshts.getAllComments(expenseSheet));
   }
 
   private void prepareView() {
-    root.addComponent(buildHeader(expenseSheet.getName()));
+    root.add(buildHeader(expenseSheet.getName()));
     editButton.addClickListener(editClick);
     chartButton.addClickListener(chartClick);
     Component content = buildContent();
@@ -211,22 +211,22 @@ public class ExpenseView extends ExpenseDesign implements View {
     userSummaryButton.addClickListener(userSummaryClick);
     for (String monthName : CalendarUtils.getMonthsName())
       monthMenu.addItem(monthName, monthCommand).setCheckable(true);
-    root.addComponent(content);
-    root.setExpandRatio(content, 1);
+    root.add(content);
+    root.setFlexGrow(1, content);
 
     date = date.withDayOfMonth(1);
     VaadinSession.getCurrent().setAttribute(LocalDate.class, date);
-    mainView.addComponent(new MonthView());
+    mainView.add(new MonthView());
   }
 
   @Override
-  public void enter(ViewChangeEvent event) {
+  public void beforeEnter(BeforeEnterEvent event) {
     log.info("Enter");
     RealUserEntity loggedUser = VaadinSession.getCurrent().getAttribute(RealUserEntity.class);
-    if (event.getParameters().isEmpty()) {
+    if (event.getRouteParameters().get("id").isEmpty()) {
       expenseSheet = loggedUser.getDefaultExpenseSheet();
     } else {
-      expenseSheet = eshts.findExpenseSheet(loggedUser, Integer.parseInt(event.getParameters()));
+      expenseSheet = eshts.findExpenseSheet(loggedUser, Integer.parseInt(event.getRouteParameters().get("id").get()));
     }
     if (expenseSheet == null) {
       return;
@@ -236,7 +236,7 @@ public class ExpenseView extends ExpenseDesign implements View {
     eshs.fetchExpenseList(expenseSheet);
     eshs.fetchUserLimitList(expenseSheet);
     VaadinSession.getCurrent().setAttribute(ExpenseSheetEntity.class, expenseSheet);
-    MainView menuView = ((ExpenseSystemUI) getUI()).getMainView();
+    MainView menuView = ((ExpenseSystemUI) getUI().get()).getMainView();
     menuView.setActiveView("expenseSheet/" + expenseSheet.getId());
     if (expenseSheet.getSecretKey() == null) {
       expenseSheet.setSecretKey(loggedUser.getClearPassword());
@@ -245,17 +245,18 @@ public class ExpenseView extends ExpenseDesign implements View {
           expenseSheet.getUserLimitList().get(0).getLimit();
         } catch (NullPointerException e) {
           expenseSheet.setSecretKey(null);
-          UI.getCurrent().addWindow(new ExpenseSheetPasswordWindow());
+          new ExpenseSheetPasswordDialog().open();
           return;
         }
       }
     }
     if (!expenseSheet.getEncrypted())
       eshs.encrypt(expenseSheet);
-    root.removeAllComponents();
+    root.removeAll();
     if (mainView != null)
-      mainView.removeAllComponents();
+      mainView.removeAll();
     prepareView();
   }
 
 }
+

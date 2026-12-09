@@ -1,49 +1,62 @@
 package pl.kostro.expensesystem.ui.views.month;
 
 import com.google.common.eventbus.Subscribe;
-import com.vaadin.data.HasValue.ValueChangeListener;
-import com.vaadin.event.ShortcutAction;
-import com.vaadin.server.Page;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.Button.ClickListener;
+import com.vaadin.flow.component.HasValue;
+import com.vaadin.flow.component.HasValue.ValueChangeListener;
+import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.datepicker.DatePicker;
+import com.vaadin.flow.component.page.Page;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.ComponentEventListener;
 import lombok.extern.slf4j.Slf4j;
+import org.vaadin.addons.componentfactory.monthpicker.MonthPicker;
 import pl.kostro.expensesystem.ui.event.ExpenseSystemEvent.BrowserResizeEvent;
 import pl.kostro.expensesystem.ui.event.ExpenseSystemEventBus;
 import pl.kostro.expensesystem.ui.views.expense.ExpenseView;
 import pl.kostro.expensesystem.utils.calendar.CalendarUtils;
 
 import java.time.LocalDate;
+import java.time.Month;
+import java.time.YearMonth;
 import java.time.ZoneId;
+import java.time.format.TextStyle;
+import java.util.Arrays;
+import java.util.Locale;
 
 @Slf4j
 public class MonthView extends MonthDesign {
 
   private LocalDate date;
 
-  private final ClickListener prevClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> prevClick = event -> {
     VaadinSession.getCurrent().setAttribute(LocalDate.class, date.minusMonths(1));
     showCalendar();
   };
-  private final ClickListener nextClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> nextClick = event -> {
     VaadinSession.getCurrent().setAttribute(LocalDate.class, date.plusMonths(1));
     showCalendar();
   };
-  private final ValueChangeListener<LocalDate> monthChanged = event -> {
-    VaadinSession.getCurrent().setAttribute(LocalDate.class, event.getValue());
+  private final ValueChangeListener<HasValue.ValueChangeEvent<YearMonth>> monthChanged = event -> {
+    VaadinSession.getCurrent().setAttribute(LocalDate.class, event.getValue().atDay(1));
     showCalendar();
   };
 
   public MonthView() {
     log.info("create");
     ExpenseSystemEventBus.register(this);
-    previousMonthButton.setClickShortcut(ShortcutAction.KeyCode.ARROW_LEFT);
+    previousMonthButton.addClickShortcut(Key.ARROW_LEFT);
     previousMonthButton.addClickListener(prevClick);
-    nextMonthButton.setClickShortcut(ShortcutAction.KeyCode.ARROW_RIGHT);
+    nextMonthButton.addClickShortcut(Key.ARROW_RIGHT);
     nextMonthButton.addClickListener(nextClick);
-    firstDateField.setDateFormat("yyyy-MM-dd");
-    thisMonthField.setDateFormat("MMMM yyyy");
+    firstDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
+    thisMonthField.seti18n(new MonthPicker.MonthPickerI18n()
+            .setMonthNames(Arrays.stream(Month.values())
+                    .map(month -> month.getDisplayName(TextStyle.FULL, Locale.getDefault()))
+                    .toList())
+            .setFormat("MMMM YYYY"));
     thisMonthField.addValueChangeListener(monthChanged);
-    lastDateField.setDateFormat("yyyy-MM-dd");
+    lastDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
 
     setCalendarSize();
     showCalendar();

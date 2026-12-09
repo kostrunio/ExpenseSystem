@@ -1,17 +1,16 @@
 package pl.kostro.expensesystem.ui.views.login;
 
-import com.vaadin.shared.ui.ContentMode;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.VerticalLayout;
+import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import pl.kostro.expensesystem.ui.components.form.login.LoginForm;
 import pl.kostro.expensesystem.ui.components.form.register.RegisterForm;
 
-public class LoginDesign extends CssLayout {
+public class LoginDesign extends Div {
   protected VerticalLayout centeringLayout = new VerticalLayout();
   protected VerticalLayout loginPanel = new VerticalLayout();
   protected HorizontalLayout buttons = new HorizontalLayout();
@@ -19,38 +18,37 @@ public class LoginDesign extends CssLayout {
   protected Button signUp = new Button();
   protected LoginForm loginForm = new LoginForm();
   protected RegisterForm registerForm = new RegisterForm();
-  protected CssLayout loginInformation = new CssLayout();
-  protected Label loginInfoText = new Label();
+  protected Div loginInformation = new Div();
+  protected Span loginInfoText = new Span();
 
   public LoginDesign() {
-    setStyleName("login-screen");
-    setResponsive(true);
+    setClassName("login-screen");
     setWidth("100%");
-    addComponents(createCenteringLayout(), createLoginInformation());
+    add(createCenteringLayout(), createLoginInformation());
   }
 
   private Component createCenteringLayout() {
-    centeringLayout.setPrimaryStyleName("centering-layout");
+    centeringLayout.addClassName("centering-layout");
     centeringLayout.setSpacing(false);
     centeringLayout.setSizeUndefined();
     centeringLayout.setMargin(false);
-    centeringLayout.addComponent(createLoginPanel());
-    centeringLayout.setComponentAlignment(loginPanel, Alignment.MIDDLE_CENTER);
+    centeringLayout.add(createLoginPanel());
+    centeringLayout.setHorizontalComponentAlignment(Alignment.CENTER, loginPanel);
     return centeringLayout;
   }
 
   private Component createLoginPanel() {
-    loginPanel.setStyleName("login-panel");
+    loginPanel.setClassName("login-panel");
     loginPanel.setSpacing(false);
     loginPanel.setSizeUndefined();
     loginPanel.setMargin(false);
-    loginForm.setStyleName("login-form");
+    loginForm.setClassName("login-form");
     registerForm.setVisible(false);
-    registerForm.setStyleName("login-form");
-    loginPanel.addComponents(createButtons(), loginForm, registerForm);
-    loginPanel.setComponentAlignment(buttons, Alignment.MIDDLE_CENTER);
-    loginPanel.setComponentAlignment(loginForm, Alignment.MIDDLE_CENTER);
-    loginPanel.setComponentAlignment(registerForm, Alignment.MIDDLE_CENTER);
+    registerForm.setClassName("login-form");
+    loginPanel.add(createButtons(), loginForm, registerForm);
+    loginPanel.setHorizontalComponentAlignment(Alignment.CENTER, buttons);
+    loginPanel.setHorizontalComponentAlignment(Alignment.CENTER, loginForm);
+    loginPanel.setHorizontalComponentAlignment(Alignment.CENTER, registerForm);
     return loginPanel;
   }
 
@@ -58,20 +56,19 @@ public class LoginDesign extends CssLayout {
     buttons.setSpacing(false);
     buttons.setWidth("100%");
     signIn.setEnabled(false);
-    signIn.setStyleName("borderless-colored");
+    signIn.setClassName("borderless-colored");
     signIn.setWidth("100%");
-    signUp.setStyleName("borderless");
+    signUp.setClassName("borderless");
     signUp.setWidth("100%");
-    buttons.addComponents(signIn, signUp);
-    buttons.setComponentAlignment(signUp, Alignment.MIDDLE_RIGHT);
+    buttons.add(signIn, signUp);
+    buttons.setVerticalComponentAlignment(Alignment.CENTER, signUp);
     return buttons;
   }
 
   private Component createLoginInformation() {
-    loginInformation.setStyleName("login-information");
+    loginInformation.setClassName("login-information");
     loginInfoText.setWidth("100%");
-    loginInfoText.setContentMode(ContentMode.HTML);
-    loginInformation.addComponent(loginInfoText);
+    loginInformation.add(loginInfoText);
     return loginInformation;
   }
 }

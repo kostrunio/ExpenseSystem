@@ -1,22 +1,23 @@
 package pl.kostro.expensesystem.ui.components.dialog;
 
+import com.vaadin.flow.component.ComponentEventListener;
 import java.text.NumberFormat;
 import java.util.Locale;
 
 import pl.kostro.expensesystem.ui.components.dialog.ConfirmDialog.Factory;
 
-import com.vaadin.event.ShortcutAction.KeyCode;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickEvent;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.Panel;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.Window;
-import com.vaadin.ui.Window.CloseEvent;
-import com.vaadin.ui.themes.ValoTheme;
+// import com.vaadin.event.ShortcutAction.KeyCode;
+import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.card.Card;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+// import com.vaadin.ui.Window;
+// import com.vaadin.ui.Window.CloseEvent;
+// import com.vaadin.ui.themes.ValoTheme;
 
 /**
  * This is the default implementation for confirmation dialog factory.
@@ -52,7 +53,7 @@ public class DefaultConfirmDialogFactory implements Factory {
         // Create a confirm dialog
         final ConfirmDialog confirm = new ConfirmDialog();
         confirm.setId(ConfirmDialog.DIALOG_ID);
-        confirm.setCaption(caption != null ? caption : DEFAULT_CAPTION);
+        confirm.setHeaderTitle(caption != null ? caption : DEFAULT_CAPTION);
 
         // Close listener implementation
         confirm.addCloseListener(new Window.CloseListener() {
@@ -72,56 +73,54 @@ public class DefaultConfirmDialogFactory implements Factory {
         confirm.setContent(c);
         c.setSizeFull();
 
-        // Panel for scrolling lengthy messages.
+        // Card for scrolling lengthy messages.
         VerticalLayout scrollContent = new VerticalLayout();
-        Panel panel = new Panel(scrollContent);
-        c.addComponent(panel);
+        Card panel = new Card();
+        panel.add(scrollContent);
+        c.add(panel);
         panel.setWidth("100%");
         panel.setHeight("100%");
-        panel.addStyleName(ValoTheme.PANEL_BORDERLESS); // valo compatibility
+        panel.addClassName("confirm-message-card");
         c.setExpandRatio(panel, 1f);
 
         // Always HTML, but escape
-        Label text = new Label("", com.vaadin.shared.ui.ContentMode.HTML);
+        Span text = new Span();
         text.setId(ConfirmDialog.MESSAGE_ID);
-        scrollContent.addComponent(text);
+        scrollContent.add(text);
         confirm.setMessageLabel(text);
         confirm.setMessage(message);
 
         HorizontalLayout buttons = new HorizontalLayout();
-        c.addComponent(buttons);
-        c.setComponentAlignment(buttons, Alignment.TOP_RIGHT);
+        c.add(buttons);
+        c.setHorizontalComponentAlignment(Alignment.END, buttons);
         buttons.setMargin(false);
 
         final Button ok = new Button(okCaption != null ? okCaption
                 : DEFAULT_OK_CAPTION);
-        ok.setData(true);
         ok.setId(ConfirmDialog.OK_ID);
         ok.setClickShortcut(KeyCode.ENTER, null);
-        ok.setStyleName(ValoTheme.BUTTON_DANGER);
+        ok.setClassName(ValoTheme.BUTTON_DANGER);
         ok.focus();
-        buttons.addComponent(ok);
+        buttons.add(ok);
         confirm.setOkButton(ok);
         
         Button notOk = null;
         if (threeWay) {
             notOk = new Button(notOkCaption);
-            notOk.setData(false);
             notOk.setId(ConfirmDialog.NOT_OK_ID);
-            buttons.addComponent(notOk);
+            buttons.add(notOk);
             confirm.setCancelButton(notOk);
         }
         
         final Button cancel = new Button(cancelCaption != null ? cancelCaption
                 : DEFAULT_CANCEL_CAPTION);
-        cancel.setData(null);
         cancel.setId(ConfirmDialog.CANCEL_ID);
         cancel.setClickShortcut(KeyCode.ESCAPE, null);
-        buttons.addComponent(cancel);
+        buttons.add(cancel);
         confirm.setCancelButton(cancel);
 
         // Create a listener for buttons
-        Button.ClickListener cb = new Button.ClickListener() {
+        ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> cb = new ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>>() {
             public void buttonClick(ClickEvent event) {
                 // Copy the button date to window for passing through either
                 // "OK" or "CANCEL". Only process id still enabled.

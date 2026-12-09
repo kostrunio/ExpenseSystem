@@ -2,11 +2,11 @@ package pl.kostro.expensesystem.ui.components.dialog;
 
 import java.io.Serializable;
 
-import com.vaadin.server.JsonPaintTarget;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.Window;
+// import com.vaadin.server.JsonPaintTarget;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.UI;
+// import com.vaadin.ui.Window;
 
 @SuppressWarnings("serial")
 public class ConfirmDialog extends Window {
@@ -185,7 +185,7 @@ public class ConfirmDialog extends Window {
 
     private Listener confirmListener = null;
     private Boolean isConfirmed = null;
-    private Label messageLabel = null;
+    private Span messageLabel = null;
     private Button okBtn = null;
     private Button cancelBtn = null;
     private String originalMessageText;
@@ -244,15 +244,13 @@ public class ConfirmDialog extends Window {
         return cancelBtn;
     }
 
-    protected final void setMessageLabel(final Label message) {
+    protected final void setMessageLabel(final Span message) {
         messageLabel = message;
     }
 
     public final void setMessage(final String message) {
         originalMessageText = message;
-        messageLabel
-                .setValue(ContentMode.TEXT_WITH_NEWLINES == msgContentMode ? formatDialogMessage(message)
-                        : message);
+        updateMessageLabel();
     }
 
     public final String getMessage() {
@@ -265,34 +263,26 @@ public class ConfirmDialog extends Window {
 
     public final void setContentMode(final ContentMode contentMode) {
         msgContentMode = contentMode;
-        com.vaadin.shared.ui.ContentMode labelContentMode = com.vaadin.shared.ui.ContentMode.TEXT;
-        switch (contentMode) {
-        case TEXT_WITH_NEWLINES:
-        case TEXT:
-            labelContentMode = com.vaadin.shared.ui.ContentMode.TEXT;
-            break;
-        case PREFORMATTED:
-            labelContentMode = com.vaadin.shared.ui.ContentMode.PREFORMATTED;
-            break;
-        case HTML:
-            labelContentMode = com.vaadin.shared.ui.ContentMode.HTML;
-            break;
-        }
-        messageLabel
-                .setContentMode(labelContentMode);
-        messageLabel
-                .setValue(contentMode == ContentMode.TEXT_WITH_NEWLINES ? formatDialogMessage(originalMessageText)
-                        : originalMessageText);
+        updateMessageLabel();
     }
 
-    /**
-     * Format the messageLabel by maintaining text only.
-     *
-     * @param text the text to be formatted
-     * @return formatted text
-     */
-    protected final String formatDialogMessage(final String text) {
-        return JsonPaintTarget.escapeXML(text).replaceAll("\n", "<br />");
+    private void updateMessageLabel() {
+        switch (msgContentMode) {
+        case TEXT_WITH_NEWLINES:
+            messageLabel.setText(originalMessageText);
+            messageLabel.getStyle().set("white-space", "pre-wrap");
+            break;
+        case PREFORMATTED:
+            messageLabel.setText(originalMessageText);
+            messageLabel.getStyle().set("white-space", "pre");
+            break;
+        case HTML:
+            messageLabel.getElement().setProperty("innerHTML", originalMessageText);
+            break;
+        case TEXT:
+            messageLabel.setText(originalMessageText);
+            break;
+        }
     }
 
     /**

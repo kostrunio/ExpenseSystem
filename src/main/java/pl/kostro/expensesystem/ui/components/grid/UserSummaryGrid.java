@@ -1,6 +1,6 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
-import com.vaadin.ui.Grid;
+import com.vaadin.flow.component.grid.Grid;
 import pl.kostro.expensesystem.model.entity.UserSummaryEntity;
 
 public class UserSummaryGrid extends Grid<UserSummaryEntity> {

@@ -1,21 +1,21 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
-import com.vaadin.data.Binder;
-import com.vaadin.event.selection.SelectionListener;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.Grid;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.components.grid.EditorOpenListener;
-import com.vaadin.ui.components.grid.EditorSaveListener;
+import com.vaadin.flow.data.binder.Binder;
+// import com.vaadin.event.selection.SelectionListener;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.grid.editor.EditorOpenListener;
+import com.vaadin.flow.component.grid.editor.EditorSaveListener;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 import pl.kostro.expensesystem.model.service.UserLimitService;
 import pl.kostro.expensesystem.ui.components.dialog.ConfirmDialog;
-import pl.kostro.expensesystem.ui.views.settingsPage.AddUserWindow;
+import pl.kostro.expensesystem.ui.views.settingsPage.AddUserDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.SettingsChangeListener;
 import pl.kostro.expensesystem.utils.msg.Msg;
 import pl.kostro.expensesystem.utils.transform.service.ExpenseSheetTransformService;
@@ -44,8 +44,8 @@ public class UserLimitSettingGrid extends Grid<UserLimitEntity> implements Setti
     uls.merge(event.getBean());
     refreshValues();
   };
-  private final ClickListener addUserClicked = event -> UI.getCurrent().addWindow(new AddUserWindow(UserLimitSettingGrid.this));
-  private final ClickListener deleteUserClicked = event ->
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addUserClicked = event -> UI.getCurrent().addWindow(new AddUserDialog(UserLimitSettingGrid.this));
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> deleteUserClicked = event ->
     ConfirmDialog.show(getUI(), Msg.get("settingsPage.removeUserLabel"),
         MessageFormat.format(Msg.get("settingsPage.removeUserQuestion"),
             getItem().getUser().getName()),
@@ -72,16 +72,16 @@ public class UserLimitSettingGrid extends Grid<UserLimitEntity> implements Setti
         .bind(userLimit -> userLimit.isContinuousSummary()+"", (userLimit, value) -> userLimit.setContinuousSummary(Boolean.parseBoolean(value)));
     
     addColumn(item -> item.getUser().getName())
-      .setCaption(Msg.get("settingsPage.userName"))
+      .setHeader(Msg.get("settingsPage.userName"))
       .setEditorComponent(new TextField(), UserLimitEntity::setUser);
     addColumn(UserLimitEntity::getLimit)
-      .setCaption(Msg.get("settingsPage.userLimit"))
+      .setHeader(Msg.get("settingsPage.userLimit"))
       .setEditorBinding(limitBinder);
     addColumn(UserLimitEntity::getOrder)
-      .setCaption(Msg.get("settingsPage.userOrder"))
+      .setHeader(Msg.get("settingsPage.userOrder"))
       .setEditorBinding(orderBinder);
     addColumn(UserLimitEntity::isContinuousSummary)
-      .setCaption(Msg.get("settingsPage.userContinuous"))
+      .setHeader(Msg.get("settingsPage.userContinuous"))
       .setEditorBinding(continuousBinder);
 
     addSelectionListener(itemSelected);

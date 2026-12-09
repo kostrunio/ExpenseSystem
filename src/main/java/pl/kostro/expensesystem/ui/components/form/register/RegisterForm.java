@@ -1,6 +1,6 @@
 package pl.kostro.expensesystem.ui.components.form.register;
 
-import com.vaadin.ui.Button.ClickListener;
+import com.vaadin.flow.component.ComponentEventListener;
 
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.ui.ExpenseSystemUI;
@@ -14,7 +14,7 @@ public class RegisterForm extends RegisterFormDesign {
   
   private RealUserService rus;
   
-  private ClickListener saveListener = event -> {
+  private ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> saveListener = event -> {
     if (!nameField.getValue().isEmpty())
       if (rus.findRealUser(nameField.getValue()) != null) {
         ShowNotification.registerProblem(nameField.getValue());
@@ -34,13 +34,13 @@ public class RegisterForm extends RegisterFormDesign {
 
   public RegisterForm() {
     rus = AppCtxProvider.getBean(RealUserService.class);
-    nameField.setCaption(Msg.get("registerPage.user"));
+    nameField.setLabel(Msg.get("registerPage.user"));
     nameField.focus();
-    passwordField.setCaption(Msg.get("registerPage.password"));
-    rePasswordField.setCaption(Msg.get("registerPage.passwordRep"));
-    emailField.setCaption(Msg.get("registerPage.email"));
+    passwordField.setLabel(Msg.get("registerPage.password"));
+    rePasswordField.setLabel(Msg.get("registerPage.passwordRep"));
+    emailField.setLabel(Msg.get("registerPage.email"));
 
-    saveButton.setCaption(Msg.get("registerPage.save"));
+    saveButton.setText(Msg.get("registerPage.save"));
     saveButton.setDisableOnClick(true);
     saveButton.addClickListener(saveListener);
   }

@@ -1,25 +1,24 @@
 package pl.kostro.expensesystem.ui.views.table;
 
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.ComboBox;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.DateField;
-import com.vaadin.ui.Grid;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Panel;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.VerticalLayout;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.card.Card;
+import com.vaadin.flow.component.datepicker.DatePicker;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import pl.kostro.expensesystem.ui.components.form.expense.ExpenseForm;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 
 public class TableDesign extends VerticalLayout {
-  protected Panel actionPanel = new Panel();
+  protected Card actionPanel = new Card();
   protected HorizontalLayout actionsLayout = new HorizontalLayout();
-  protected DateField fromDateField = new DateField();
-  protected DateField toDateField = new DateField();
+  protected DatePicker fromDateField = new DatePicker();
+  protected DatePicker toDateField = new DatePicker();
   protected ComboBox<CategoryEntity> categoryBox = new ComboBox<>();
   protected ComboBox<UserLimitEntity> userBox = new ComboBox<>();
   protected TextField formulaField = new TextField();
@@ -33,9 +32,9 @@ public class TableDesign extends VerticalLayout {
   public TableDesign() {
     setSizeFull();
     setMargin(false);
-    addComponents(createActionPanel(), newExpenseButton, createWorkingLayout(), exportButton);
-    setComponentAlignment(newExpenseButton, Alignment.TOP_RIGHT);
-    setComponentAlignment(exportButton, Alignment.TOP_RIGHT);
+    add(createActionPanel(), newExpenseButton, createWorkingLayout(), exportButton);
+    setHorizontalComponentAlignment(Alignment.END, newExpenseButton);
+    setHorizontalComponentAlignment(Alignment.END, exportButton);
   }
 
   private Component createActionPanel() {
@@ -46,18 +45,17 @@ public class TableDesign extends VerticalLayout {
     toDateField.setWidth("144px");
     categoryBox.setWidth("144px");
     userBox.setWidth("144px");
-    actionsLayout.addComponents(fromDateField, toDateField, categoryBox, userBox, formulaField, commentBox);
-    actionPanel.setContent(actionsLayout);
+    actionsLayout.add(fromDateField, toDateField, categoryBox, userBox, formulaField, commentBox);
+    actionPanel.add(actionsLayout);
     return actionPanel;
   }
 
   private Component createWorkingLayout() {
     workingLayout.setSizeFull();
     expenseGrid.setSizeFull();
-    workingLayout.addComponents(expenseGrid, expenseForm);
+    workingLayout.add(expenseGrid, expenseForm);
     workingLayout.setExpandRatio(expenseGrid, 1);
-    workingLayout.setComponentAlignment(expenseForm, Alignment.MIDDLE_RIGHT);
+    workingLayout.setVerticalComponentAlignment(Alignment.CENTER, expenseForm);
     return workingLayout;
   }
 }
-

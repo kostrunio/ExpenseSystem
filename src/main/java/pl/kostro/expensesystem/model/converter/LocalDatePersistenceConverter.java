@@ -1,7 +1,7 @@
 package pl.kostro.expensesystem.model.converter;
 import java.time.LocalDate;
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
 @Converter
 public class LocalDatePersistenceConverter implements AttributeConverter<LocalDate, java.sql.Date> {

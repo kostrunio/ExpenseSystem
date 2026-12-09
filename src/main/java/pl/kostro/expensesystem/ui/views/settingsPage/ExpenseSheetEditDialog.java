@@ -1,0 +1,82 @@
+package pl.kostro.expensesystem.ui.views.settingsPage;
+
+import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.ModalityMode;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import lombok.extern.slf4j.Slf4j;
+import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
+import pl.kostro.expensesystem.ui.notification.ShowNotification;
+import pl.kostro.expensesystem.utils.msg.Msg;
+
+@Slf4j
+public class ExpenseSheetEditDialog extends Dialog {
+
+  private final TextField nameField = new TextField(Msg.get("expenseSheet.name"));
+  private ExpenseSheetEditListener listener;
+
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> cancelClicked = event -> close();
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> saveClicked = event -> {
+    if (nameField.getValue().isEmpty()) {
+      ShowNotification.fieldEmpty(nameField.getLabel());
+      return;
+    }
+    listener.expenseSheetNameEdited(nameField.getValue());
+    close();
+  };
+
+  public ExpenseSheetEditDialog(ExpenseSheetEditListener listener, ExpenseSheetEntity expenseSheet) {
+    log.info("show");
+    this.listener = listener;
+    setHeaderTitle(Msg.get("expenseSheet.edit"));
+    setModality(ModalityMode.STRICT);
+    setCloseOnEsc(false);
+    setCloseOnOutsideClick(false);
+    setResizable(false);
+    setWidth(300.0f, Unit.PIXELS);
+
+    add(buildContent(expenseSheet.getName()));
+  }
+
+  private Component buildContent(final String currentName) {
+    VerticalLayout result = new VerticalLayout();
+
+    nameField.setValue(currentName);
+    nameField.focus();
+
+    result.add(nameField);
+    result.add(buildFooter());
+
+    return result;
+  }
+
+  private Component buildFooter() {
+    HorizontalLayout footer = new HorizontalLayout();
+    footer.setMargin(false);
+//    footer.addClassName(ValoTheme.WINDOW_BOTTOM_TOOLBAR);
+    footer.setWidth(100.0f, Unit.PERCENTAGE);
+
+    Button cancel = new Button(Msg.get("expenseSheet.cancel"));
+    cancel.addClickShortcut(Key.ESCAPE, null);
+    cancel.addClickListener(cancelClicked);
+
+    Button save = new Button(Msg.get("expenseSheet.save"));
+    save.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
+    save.addClickShortcut(Key.ENTER, null);
+    save.addClickListener(saveClicked);
+
+    footer.add(cancel, save);
+    footer.setFlexGrow(1, cancel);
+    footer.setVerticalComponentAlignment(Alignment.START, cancel);
+    return footer;
+  }
+
+}

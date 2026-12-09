@@ -1,8 +1,9 @@
 package pl.kostro.expensesystem.ui.views.settings;
 
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.UI;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.UI;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
@@ -12,8 +13,8 @@ import pl.kostro.expensesystem.model.service.RealUserService;
 import pl.kostro.expensesystem.ui.ExpenseSystemUI;
 import pl.kostro.expensesystem.ui.components.dialog.ConfirmDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditListener;
-import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditPasswordWindow;
-import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditWindow;
+import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditPasswordDialog;
+import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetPasswordChangeListener;
 import pl.kostro.expensesystem.utils.msg.Msg;
 
@@ -25,10 +26,10 @@ public class SettingsView extends SettingsDesign implements ExpenseSheetEditList
   private ExpenseSheetService eshs;
   private RealUserService rus;
   private ExpenseSheetEntity expenseSheet;
-  private final ClickListener editClick = event -> UI.getCurrent().addWindow(new ExpenseSheetEditWindow(SettingsView.this, expenseSheet));
-  private final ClickListener passwordClick = event -> UI.getCurrent().addWindow(new ExpenseSheetEditPasswordWindow(SettingsView.this));
-  private final ClickListener removeClick = event ->
-    ConfirmDialog.show(getUI(),
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> editClick = event -> new ExpenseSheetEditDialog(SettingsView.this, expenseSheet).open();
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> passwordClick = event -> new ExpenseSheetEditPasswordDialog(SettingsView.this).open();
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> removeClick = event ->
+    ConfirmDialog.show(getUI().get(),
         Msg.get("settingsPage.removeSheetLabel"),
         MessageFormat.format(Msg.get("settingsPage.removeSheetQuestion"), expenseSheet.getName()),
         Msg.get("settingsPage.removeSheetYes"),
@@ -42,19 +43,19 @@ public class SettingsView extends SettingsDesign implements ExpenseSheetEditList
             if (loggedUser.getDefaultExpenseSheet() == null && !loggedUser.getExpenseSheetList().isEmpty())
               rus.setDefaultExpenseSheet(loggedUser, loggedUser.getExpenseSheetList().get(0));
             VaadinSession.getCurrent().setAttribute(ExpenseSheetEntity.class, null);
-            ((ExpenseSystemUI)getUI()).getMainView().refresh();
-            UI.getCurrent().getNavigator().navigateTo("");
+            ((ExpenseSystemUI)getUI().get()).getMainView().refresh();
+            UI.getCurrent().navigate("");
           }
         });
 
-  private final ClickListener backClick = event -> ((ExpenseSystemUI) getUI()).updateContent();
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> backClick = event -> ((ExpenseSystemUI) getUI().get()).updateContent();
 
   public SettingsView() {
     eshs = AppCtxProvider.getBean(ExpenseSheetService.class);
     rus = AppCtxProvider.getBean(RealUserService.class);
     log.info("create");
     this.expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
-    setCaption();
+    setLabels();
     editButton.addClickListener(editClick);
     passwordButton.addClickListener(passwordClick);
     removeButton.addClickListener(removeClick);
@@ -70,7 +71,7 @@ public class SettingsView extends SettingsDesign implements ExpenseSheetEditList
     disableAllButtons();
     
     if (expenseSheet != null) {
-      titleLabel.setValue(expenseSheet.getName());
+      titleLabel.setText(expenseSheet.getName());
       categoryGrid.refreshValues();
       realUserGrid.refreshValues();
       userGrid.refreshValues();
@@ -79,14 +80,14 @@ public class SettingsView extends SettingsDesign implements ExpenseSheetEditList
     }
   }
   
-  private void setCaption() {
-    editButton.setDescription(Msg.get("settingsPage.changeName"));
-    passwordButton.setDescription(Msg.get("settingsPage.changePassword"));
-    removeButton.setDescription(Msg.get("settingsPage.removeSheet"));
-    categoryPanel.setCaption(Msg.get("settingsPage.categoryLabel"));
-    realUserPanel.setCaption(Msg.get("settingsPage.realUserLabel"));
-    userPanel.setCaption(Msg.get("settingsPage.userLabel"));
-    backButton.setCaption(Msg.get("settingsPage.back"));
+  private void setLabels() {
+    editButton.setTooltipText(Msg.get("settingsPage.changeName"));
+    passwordButton.setTooltipText(Msg.get("settingsPage.changePassword"));
+    removeButton.setTooltipText(Msg.get("settingsPage.removeSheet"));
+    categoryPanel.setTitle(Msg.get("settingsPage.categoryLabel"));
+    realUserPanel.setTitle(Msg.get("settingsPage.realUserLabel"));
+    userPanel.setTitle(Msg.get("settingsPage.userLabel"));
+    backButton.setText(Msg.get("settingsPage.back"));
   }
   
   private void disableAllButtons() {
@@ -101,8 +102,8 @@ public class SettingsView extends SettingsDesign implements ExpenseSheetEditList
   public void expenseSheetNameEdited(String nameName) {
     expenseSheet.setName(nameName);
     eshs.merge(expenseSheet);
-    ((ExpenseSystemUI)getUI()).getMainView().refresh();
-    titleLabel.setValue(nameName);
+    ((ExpenseSystemUI)getUI().get()).getMainView().refresh();
+    titleLabel.setText(nameName);
   }
 
   @Override

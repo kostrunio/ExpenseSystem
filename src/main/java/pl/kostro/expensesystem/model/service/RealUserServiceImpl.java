@@ -8,8 +8,8 @@ import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.RealUserEntity;
 import pl.kostro.expensesystem.model.repository.RealUserRepository;
 
-import javax.persistence.NoResultException;
-import javax.transaction.Transactional;
+import jakarta.persistence.NoResultException;
+import jakarta.transaction.Transactional;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;

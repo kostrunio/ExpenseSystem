@@ -1,18 +1,14 @@
 package pl.kostro.expensesystem.ui.views.table;
 
-import com.vaadin.data.HasValue;
-import com.vaadin.event.selection.SelectionListener;
-import com.vaadin.server.FileDownloader;
-import com.vaadin.server.StreamResource;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.shared.data.sort.SortDirection;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.ComboBox.NewItemProvider;
-import com.vaadin.ui.Grid;
-import com.vaadin.ui.Grid.Column;
-import com.vaadin.ui.components.grid.FooterRow;
+import com.vaadin.flow.component.HasValue;
+import com.vaadin.flow.server.StreamResource;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.data.provider.SortDirection;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.grid.Grid.Column;
+import com.vaadin.flow.component.grid.FooterRow;
 import lombok.extern.slf4j.Slf4j;
-import org.vaadin.haijian.Exporter;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.*;
 import pl.kostro.expensesystem.utils.filter.Filter;
@@ -32,16 +28,16 @@ public class TableView extends TableDesign {
   private final LocalDate date;
   private ExpenseSheetEntity expenseSheet;
   private final FooterRow footer = expenseGrid.prependFooterRow();
-  private Column<ExpenseEntity, LocalDate> dateColumn;
-  private Column<ExpenseEntity, String> categoryColumn;
-  private Column<ExpenseEntity, String> formulaColumn;
-  private Column<ExpenseEntity, BigDecimal> valueColumn;
-  private Column<ExpenseEntity, LocalDate> updateDateColumn;
+  private Column<ExpenseEntity> dateColumn;
+  private Column<ExpenseEntity> categoryColumn;
+  private Column<ExpenseEntity> formulaColumn;
+  private Column<ExpenseEntity> valueColumn;
+  private Column<ExpenseEntity> updateDateColumn;
   
   private final StreamResource exportData = new StreamResource((StreamResource.StreamSource) () -> Exporter.exportAsExcel(expenseGrid), "export.xls");
   private final FileDownloader excelFileDownloader = new FileDownloader(exportData);
   
-  private final HasValue.ValueChangeListener filterChanged = event -> {
+  private void filterChanged(HasValue.ValueChangeEvent<?> event) {
     UserEntity filterUser = null;
     if (userBox.getValue() instanceof UserLimitEntity) {
       filterUser = userBox.getValue().getUser();
@@ -58,8 +54,8 @@ public class TableView extends TableDesign {
         formulaField.getValue(),
         commentBox.getValue()));
     refreshExpenses();
-  };
-  private final ClickListener newClicked = event -> expenseForm.edit(new ExpenseEntity());
+  }
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> newClicked = event -> expenseForm.edit(new ExpenseEntity());
   private final SelectionListener<ExpenseEntity> itemClicked = event -> {
     if (!expenseGrid.getSelectedItems().isEmpty())
       expenseForm.edit(expenseGrid.getSelectedItems().iterator().next());
@@ -76,7 +72,7 @@ public class TableView extends TableDesign {
     
     excelFileDownloader.extend(exportButton);
     
-    setCaption();
+    setLabels();
     fromDateField.setDateFormat("yyyy-MM-dd");
     toDateField.setDateFormat("yyyy-MM-dd");
     expenseGrid.setSelectionMode(Grid.SelectionMode.SINGLE);
@@ -84,19 +80,19 @@ public class TableView extends TableDesign {
     expenseForm.prepare(expenseSheet, this);
     
     fromDateField.setValue(date.withDayOfMonth(1));
-    fromDateField.addValueChangeListener(filterChanged);
+    fromDateField.addValueChangeListener(this::filterChanged);
     toDateField.setValue(date.withDayOfMonth(date.lengthOfMonth()));
-    toDateField.addValueChangeListener(filterChanged);
+    toDateField.addValueChangeListener(this::filterChanged);
     categoryBox.setItemCaptionGenerator(CategoryEntity::getName);
     categoryBox.setItems(expenseSheet.getCategoryList());
-    categoryBox.addValueChangeListener(filterChanged);
+    categoryBox.addValueChangeListener(this::filterChanged);
     userBox.setItemCaptionGenerator(item -> item.getUser().getName());
     userBox.setItems(expenseSheet.getUserLimitList());
-    userBox.addValueChangeListener(filterChanged);
-    formulaField.addValueChangeListener(filterChanged);
+    userBox.addValueChangeListener(this::filterChanged);
+    formulaField.addValueChangeListener(this::filterChanged);
     commentBox.setNewItemProvider(addComment);
     commentBox.setItems(String::contains, eshts.getAllComments(expenseSheet));
-    commentBox.addValueChangeListener(filterChanged);
+    commentBox.addValueChangeListener(this::filterChanged);
     newExpenseButton.addClickListener(newClicked);
     expenseGrid.addSelectionListener(itemClicked);
     
@@ -127,24 +123,24 @@ public class TableView extends TableDesign {
     refreshExpenses();
   }
   
-  private void setCaption() {
-    fromDateField.setCaption(Msg.get("findPage.dateFrom"));
-    toDateField.setCaption(Msg.get("findPage.dateTo"));
-    categoryBox.setCaption(Msg.get("findPage.category"));
-    userBox.setCaption(Msg.get("findPage.user"));
-    formulaField.setCaption(Msg.get("findPage.formula"));
-    commentBox.setCaption(Msg.get("findPage.comment"));
-    newExpenseButton.setCaption(Msg.get("findPage.add"));
-    dateColumn = expenseGrid.addColumn(ExpenseEntity::getDate).setCaption(Msg.get("findPage.date")).setId("date");
-    categoryColumn = expenseGrid.addColumn(item -> item.getCategory().getName()).setCaption(Msg.get("findPage.category")).setId("category");
-    expenseGrid.addColumn(item -> item.getUser().getName()).setCaption(Msg.get("findPage.user")).setId("user");
-    formulaColumn = expenseGrid.addColumn(ExpenseEntity::getFormula).setCaption(Msg.get("findPage.formula")).setId("formula");
-    valueColumn = expenseGrid.addColumn(ExpenseEntity::getValue).setCaption(Msg.get("findPage.value")).setId("value");
-    expenseGrid.addColumn(ExpenseEntity::getComment).setCaption(Msg.get("findPage.comment")).setId("comment");
-    updateDateColumn = expenseGrid.addColumn(ExpenseEntity::getUpdateDate).setCaption(Msg.get("findPage.updateDate")).setId("updateDate");
+  private void setLabels() {
+    fromDateField.setLabel(Msg.get("findPage.dateFrom"));
+    toDateField.setLabel(Msg.get("findPage.dateTo"));
+    categoryBox.setLabel(Msg.get("findPage.category"));
+    userBox.setLabel(Msg.get("findPage.user"));
+    formulaField.setLabel(Msg.get("findPage.formula"));
+    commentBox.setLabel(Msg.get("findPage.comment"));
+    newExpenseButton.setText(Msg.get("findPage.add"));
+    dateColumn = expenseGrid.addColumn(ExpenseEntity::getDate).setHeader(Msg.get("findPage.date")).setId("date");
+    categoryColumn = expenseGrid.addColumn(item -> item.getCategory().getName()).setHeader(Msg.get("findPage.category")).setId("category");
+    expenseGrid.addColumn(item -> item.getUser().getName()).setHeader(Msg.get("findPage.user")).setId("user");
+    formulaColumn = expenseGrid.addColumn(ExpenseEntity::getFormula).setHeader(Msg.get("findPage.formula")).setId("formula");
+    valueColumn = expenseGrid.addColumn(ExpenseEntity::getValue).setHeader(Msg.get("findPage.value")).setId("value");
+    expenseGrid.addColumn(ExpenseEntity::getComment).setHeader(Msg.get("findPage.comment")).setId("comment");
+    updateDateColumn = expenseGrid.addColumn(ExpenseEntity::getUpdateDate).setHeader(Msg.get("findPage.updateDate")).setId("updateDate");
     footer.getCell(dateColumn).setText(Msg.get("findPage.rows"));
     footer.getCell(formulaColumn).setText(Msg.get("findPage.sum"));
-    exportButton.setCaption(Msg.get("findPage.export"));
+    exportButton.setText(Msg.get("findPage.export"));
   }
   
   public void refreshExpenses() {

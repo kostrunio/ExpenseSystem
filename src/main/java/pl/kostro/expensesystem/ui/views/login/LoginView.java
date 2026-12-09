@@ -1,9 +1,9 @@
 package pl.kostro.expensesystem.ui.views.login;
 
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.LoginForm;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.button.Button;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.RealUserEntity;
@@ -17,25 +17,25 @@ public class LoginView extends LoginDesign {
   
   private RealUserService rus;
 
-  private final Button.ClickListener signInClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> signInClick = event -> {
     signInEnable();
     registerForm.setVisible(false);
     loginForm.setVisible(true);
   };
-  private final Button.ClickListener signUpClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> signUpClick = event -> {
     signUpEnable();
     loginForm.setVisible(false);
     registerForm.setVisible(true);
   };
-  private final LoginForm.LoginListener loginEvent = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.login.AbstractLogin.LoginEvent> loginEvent = event -> {
     try {
-      RealUserEntity loggedUser = rus.getUserData(event.getLoginParameter("username"), event.getLoginParameter("password"));
+      RealUserEntity loggedUser = rus.getUserData(event.getUsername(), event.getPassword());
       if (loggedUser == null) {
         ShowNotification.logonProblem();
         loginForm.getLoginButton().setEnabled(true);
       } else {
         VaadinSession.getCurrent().setAttribute(RealUserEntity.class, loggedUser);
-        ((ExpenseSystemUI) getUI()).updateContent();
+        ((ExpenseSystemUI) getUI().get()).updateContent();
       }
     } catch (Exception e) {
       e.printStackTrace();
@@ -47,37 +47,35 @@ public class LoginView extends LoginDesign {
   public LoginView() {
     rus = AppCtxProvider.getBean(RealUserService.class);
     log.info("create");
-    setCaption();
+    setLabels();
     signIn.setDisableOnClick(true);
     signUp.setDisableOnClick(true);
 
+    signIn.setThemeVariants(ButtonVariant.LUMO_TERTIARY);
+    signUp.setThemeVariants(ButtonVariant.LUMO_TERTIARY);
     signIn.addClickListener(signInClick);
     signUp.addClickListener(signUpClick);
     
     loginForm.addLoginListener(loginEvent);
   }
 
-  private void setCaption() {
-    signIn.setCaption(Msg.get("loginPage.signin"));
-    signUp.setCaption(Msg.get("loginPage.signup"));
-    loginInfoText.setValue(Msg.get("loginPage.welcome"));
+  private void setLabels() {
+    signIn.setText(Msg.get("loginPage.signin"));
+    signUp.setText(Msg.get("loginPage.signup"));
+    loginInfoText.getElement().setProperty("innerHTML", Msg.get("loginPage.welcome"));
   }
 
   private void signInEnable() {
-    signIn.removeStyleName(ValoTheme.BUTTON_BORDERLESS);
-    signIn.setStyleName(ValoTheme.BUTTON_BORDERLESS_COLORED);
+    signIn.setThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
     signUp.setEnabled(true);
-    signUp.removeStyleName(ValoTheme.BUTTON_BORDERLESS_COLORED);
-    signUp.setStyleName(ValoTheme.BUTTON_BORDERLESS);
+    signUp.removeThemeVariants(ButtonVariant.LUMO_PRIMARY);
   }
 
   private void signUpEnable() {
-    signUp.removeStyleName(ValoTheme.BUTTON_BORDERLESS);
-    signUp.setStyleName(ValoTheme.BUTTON_BORDERLESS_COLORED);
+    signUp.setThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
     signIn.setEnabled(true);
-    signIn.removeStyleName(ValoTheme.BUTTON_BORDERLESS_COLORED);
-    signIn.setStyleName(ValoTheme.BUTTON_BORDERLESS);
+    signIn.removeThemeVariants(ButtonVariant.LUMO_PRIMARY);
   }
 }

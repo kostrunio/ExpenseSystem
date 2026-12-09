@@ -1,18 +1,18 @@
 package pl.kostro.expensesystem.ui;
 import java.io.IOException;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.stereotype.Component;
 
-import com.vaadin.spring.server.SpringVaadinServlet;
+import com.vaadin.flow.spring.SpringServlet;
 
 import pl.kostro.expensesystem.utils.mail.SendEmail;
 
 @Component("vaadinServlet")
-public class ExpenseSystemServlet extends SpringVaadinServlet {
+public class ExpenseSystemServlet extends SpringServlet {
 
   private static final long serialVersionUID = 3389588943611093398L;
 

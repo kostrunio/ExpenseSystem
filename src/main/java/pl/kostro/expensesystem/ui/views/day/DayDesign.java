@@ -1,113 +1,112 @@
 package pl.kostro.expensesystem.ui.views.day;
 
-import com.vaadin.icons.VaadinIcons;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.CheckBox;
-import com.vaadin.ui.ComboBox;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.DateField;
-import com.vaadin.ui.GridLayout;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.VerticalLayout;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.checkbox.Checkbox;
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.datepicker.DatePicker;
+import com.vaadin.componentfactory.gridlayout.GridLayout;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 
 public class DayDesign extends VerticalLayout {
   protected HorizontalLayout navigationLayout = new HorizontalLayout();
   protected Button previousDayButton = new Button();
-  protected DateField thisDateField = new DateField();
+  protected DatePicker thisDateField = new DatePicker();
   protected Button nextDayButton = new Button();
 
-  protected CssLayout dayLayout = new CssLayout();
-  protected CssLayout categoryListPanel = new CssLayout();
-  protected CssLayout categoryGrid = new CssLayout();
+  protected Div dayLayout = new Div();
+  protected Div categoryListPanel = new Div();
+  protected Div categoryGrid = new Div();
   protected Button backButton = new Button();
 
-  protected CssLayout expenseListPanel = new CssLayout();
+  protected Div expenseListPanel = new Div();
   protected VerticalLayout expenseListLayout = new VerticalLayout();
-  protected Label categoryLabel = new Label();
-  protected GridLayout expenseGrid = new GridLayout();
+  protected Span categoryLabel = new Span();
+  protected GridLayout expenseGrid = new GridLayout(5, 1);
 
   protected HorizontalLayout addExpenseLayout = new HorizontalLayout();
   protected ComboBox<UserLimitEntity> userCombo = new ComboBox<>();
   protected TextField formulaField = new TextField();
   protected ComboBox<String> commentCombo = new ComboBox<>();
-  protected CheckBox notifyCheckbox = new CheckBox("notify me");
+  protected Checkbox notifyCheckbox = new Checkbox("notify me");
   protected Button saveButton = new Button();
 
   public DayDesign() {
     setSizeFull();
     setSpacing(false);
     setMargin(false);
-    addComponents(createaNavigationLayout(), createDayLayout());
-    setComponentAlignment(navigationLayout, Alignment.MIDDLE_CENTER);
+    add(createaNavigationLayout(), createDayLayout());
+    setHorizontalComponentAlignment(Alignment.CENTER, navigationLayout);
   }
 
   private Component createaNavigationLayout() {
-    previousDayButton.setIcon(VaadinIcons.ARROW_LEFT);
-    previousDayButton.setStyleName("icon-only borderless");
-    nextDayButton.setIcon(VaadinIcons.ARROW_RIGHT);
-    nextDayButton.setStyleName("icon-only borderless");
+    previousDayButton.setIcon(VaadinIcon.ARROW_LEFT.create());
+    previousDayButton.setClassName("icon-only borderless");
+    nextDayButton.setIcon(VaadinIcon.ARROW_RIGHT.create());
+    nextDayButton.setClassName("icon-only borderless");
 
     navigationLayout.setMargin(true);
-    navigationLayout.addComponents(previousDayButton, thisDateField, nextDayButton);
-    navigationLayout.setComponentAlignment(previousDayButton, Alignment.MIDDLE_RIGHT);
-    navigationLayout.setComponentAlignment(thisDateField, Alignment.MIDDLE_CENTER);
+    navigationLayout.add(previousDayButton, thisDateField, nextDayButton);
+    navigationLayout.setVerticalComponentAlignment(Alignment.CENTER, previousDayButton);
+    navigationLayout.setVerticalComponentAlignment(Alignment.CENTER, thisDateField);
     return navigationLayout;
   }
 
   private Component createDayLayout() {
-    dayLayout.setStyleName("day-layout");
+    dayLayout.setClassName("day-layout");
     dayLayout.setWidth("100%");
-    dayLayout.addComponents(createCategoryListPanel(), createExpenseListPanel());
+    dayLayout.add(createCategoryListPanel(), createExpenseListPanel());
     return dayLayout;
   }
 
   private Component createCategoryListPanel() {
     categoryListPanel.setWidth("50%");
-    categoryListPanel.setStyleName("categorylist-panel");
+    categoryListPanel.setClassName("categorylist-panel");
 
     VerticalLayout layout = new VerticalLayout();
     layout.setMargin(false);
-    layout.addComponents(createCategoryGrid(), backButton);
+    layout.add(createCategoryGrid(), backButton);
 
-    categoryListPanel.addComponent(layout);
+    categoryListPanel.add(layout);
     return categoryListPanel;
   }
 
   private Component createCategoryGrid() {
     categoryGrid.setWidth("100%");
-    categoryGrid.setStyleName("category-grid");
+    categoryGrid.setClassName("category-grid");
     return categoryGrid;
   }
 
   private Component createExpenseListPanel() {
     expenseListPanel.setWidth("50%");
-    expenseListPanel.setStyleName("expenselist-panel");
+    expenseListPanel.setClassName("expenselist-panel");
 
-    expenseListPanel.addComponents(createExpenseListLayout(), createLayout());
+    expenseListPanel.add(createExpenseListLayout(), createLayout());
     return expenseListPanel;
   }
 
   private Component createExpenseListLayout() {
-    expenseListLayout.setStyleName("expense-list");
+    expenseListLayout.setClassName("expense-list");
     expenseListLayout.setSpacing(false);
     expenseListLayout.setMargin(false);
-    expenseListLayout.addComponents(createCategoryLabel(), createExpenseGrid());
-    expenseListLayout.setComponentAlignment(categoryLabel, Alignment.MIDDLE_CENTER);
+    expenseListLayout.add(createCategoryLabel(), createExpenseGrid());
+    expenseListLayout.setHorizontalComponentAlignment(Alignment.CENTER, categoryLabel);
     return expenseListLayout;
   }
 
   private Component createCategoryLabel() {
-    categoryLabel.setStyleName("category-label");
+    categoryLabel.setClassName("category-label");
     return categoryLabel;
   }
 
   private Component createExpenseGrid() {
-    expenseGrid.setStyleName("expense-grid");
+    expenseGrid.setClassName("expense-grid");
     expenseGrid.setSpacing(true);
     expenseGrid.setMargin(true);
     expenseGrid.setWidth("100%");
@@ -117,30 +116,30 @@ public class DayDesign extends VerticalLayout {
   private Component createLayout() {
     VerticalLayout layout = new VerticalLayout();
     layout.setMargin(false);
-    layout.addComponents(createAddExpenseLayout(), createNotifyCheckbox(), createSaveButton());
+    layout.add(createAddExpenseLayout(), createNotifyCheckbox(), createSaveButton());
     return layout;
   }
 
   private Component createAddExpenseLayout() {
-    addExpenseLayout.setStyleName("add-expense");
-    addExpenseLayout.addComponents(createUserCombo(), createFormulaField(), createCommentCombo());
+    addExpenseLayout.setClassName("add-expense");
+    addExpenseLayout.add(createUserCombo(), createFormulaField(), createCommentCombo());
     return addExpenseLayout;
   }
 
   private Component createUserCombo() {
-    userCombo.setStyleName("add-expense-field");
+    userCombo.setClassName("add-expense-field");
     userCombo.setWidth("100%");
     return userCombo;
   }
 
   private Component createFormulaField() {
-    formulaField.setStyleName("add-expense-field");
+    formulaField.setClassName("add-expense-field");
     formulaField.setWidth("100%");
     return formulaField;
   }
 
   private Component createCommentCombo() {
-    commentCombo.setStyleName("add-expense-field");
+    commentCombo.setClassName("add-expense-field");
     commentCombo.setWidth("100%");
     return categoryLabel;
   }
@@ -151,7 +150,7 @@ public class DayDesign extends VerticalLayout {
   }
 
   private Component createSaveButton() {
-    saveButton.setStyleName("friendly");
+    saveButton.setClassName("friendly");
     return saveButton;
   }
 }

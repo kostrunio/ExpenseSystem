@@ -1,66 +1,67 @@
 package pl.kostro.expensesystem.ui.views.account;
 
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.Panel;
-import com.vaadin.ui.PasswordField;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.VerticalLayout;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.card.Card;
+import com.vaadin.flow.component.textfield.PasswordField;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
 public class AccountDesign extends VerticalLayout {
-  protected Label titleLabel = new Label("Ustawienia konta");
+  protected Span titleLabel = new Span("Ustawienia konta");
   protected TextField usernameField = new TextField();
-  protected Panel emailPanel = new Panel("Adres e-mail");
+  protected Card emailPanel = new Card();
   protected TextField emailField = new TextField();
   protected TextField emailField2 = new TextField();
   protected Button saveEmailButton = new Button();
-  protected Panel passwordPanel = new Panel();
+  protected Card passwordPanel = new Card();
   protected PasswordField oldPasswordField = new PasswordField();
   protected PasswordField newPasswordField = new PasswordField();
   protected PasswordField newPasswordField2 = new PasswordField();
   protected Button savePasswordButton = new Button();
 
   public AccountDesign() {
-    setStyleName("account-layout");
-    titleLabel.setStyleName("h1 no-margin colored");
+    setClassName("account-layout");
+    titleLabel.addClassName("h1");
+    titleLabel.addClassName("no-margin");
+    titleLabel.addClassName("colored");
     usernameField.setEnabled(false);
-    usernameField.setStyleName("username-field");
+    usernameField.setClassName("username-field");
     usernameField.setWidth("100%");
     usernameField.setReadOnly(true);
-    addComponents(titleLabel, usernameField, createPanelsLayout());
+    add(titleLabel, usernameField, createPanelsLayout());
   }
 
   private Component createPanelsLayout() {
-    CssLayout layout = new CssLayout();
+    Div layout = new Div();
     layout.setWidth("100%");
-    layout.addComponents(createEmailPanel(), createPasswordPanel());
+    layout.add(createEmailPanel(), createPasswordPanel());
     return layout;
   }
 
   private Component createEmailPanel() {
-    emailPanel = new Panel();
-    emailPanel.setStyleName("email-panel");
+    emailPanel.setTitle("Adres e-mail");
+    emailPanel.addClassName("email-panel");
     VerticalLayout layout = new VerticalLayout();
     emailField.setWidth("100%");
     emailField2.setEnabled(false);
     emailField2.setWidth("100%");
-    emailField2.setDescription("W celu zmiany adresu, wpisz nowy powyżej i tutaj.");
+    emailField2.setTooltipText("W celu zmiany adresu, wpisz nowy powyżej i tutaj.");
     emailField2.setPlaceholder("W celu zmiany adresu, wpisz nowy powyżej i tutaj.");
     saveEmailButton.setEnabled(false);
-    saveEmailButton.setStyleName("friendly");
+    saveEmailButton.setClassName("friendly");
     saveEmailButton.setWidth("100%");
-    layout.addComponents(emailField, emailField2, saveEmailButton);
-    layout.setComponentAlignment(saveEmailButton, Alignment.BOTTOM_LEFT);
-    emailPanel.setContent(layout);
+    layout.add(emailField, emailField2, saveEmailButton);
+    layout.setHorizontalComponentAlignment(Alignment.START, saveEmailButton);
+    emailPanel.add(layout);
     return emailPanel;
   }
 
   private Component createPasswordPanel() {
-    passwordPanel = new Panel();
-    passwordPanel.setStyleName("password-panel");
+    passwordPanel.setTitle("Hasło");
+    passwordPanel.addClassName("password-panel");
     VerticalLayout layout = new VerticalLayout();
     oldPasswordField.setWidth("100%");
     newPasswordField.setEnabled(false);
@@ -68,11 +69,11 @@ public class AccountDesign extends VerticalLayout {
     newPasswordField2.setEnabled(false);
     newPasswordField2.setWidth("100%");
     savePasswordButton.setEnabled(false);
-    savePasswordButton.setStyleName("friendly");
+    savePasswordButton.setClassName("friendly");
     savePasswordButton.setWidth("100%");
-    layout.addComponents(oldPasswordField, newPasswordField, newPasswordField2, savePasswordButton);
-    layout.setComponentAlignment(savePasswordButton, Alignment.BOTTOM_LEFT);
-    passwordPanel.setContent(layout);
+    layout.add(oldPasswordField, newPasswordField, newPasswordField2, savePasswordButton);
+    layout.setHorizontalComponentAlignment(Alignment.START, savePasswordButton);
+    passwordPanel.add(layout);
     return passwordPanel;
   }
 }

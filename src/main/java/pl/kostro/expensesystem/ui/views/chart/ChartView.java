@@ -1,14 +1,8 @@
 package pl.kostro.expensesystem.ui.views.chart;
 
-import com.vaadin.addon.charts.Chart;
-import com.vaadin.addon.charts.model.Axis;
-import com.vaadin.addon.charts.model.ChartType;
-import com.vaadin.addon.charts.model.Configuration;
-import com.vaadin.addon.charts.model.ListSeries;
-import com.vaadin.addon.charts.model.Series;
-import com.vaadin.addon.charts.model.Tooltip;
-import com.vaadin.data.HasValue.ValueChangeListener;
-import com.vaadin.server.VaadinSession;
+import com.vaadin.flow.component.HasValue;
+import com.vaadin.flow.component.HasValue.ValueChangeListener;
+import com.vaadin.flow.server.VaadinSession;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
@@ -33,15 +27,15 @@ public class ChartView extends ChartDesign {
 
   private final ExpenseSheetTransformService eshts;
   private final ExpenseSheetEntity expenseSheet;
-  private final ValueChangeListener<Set<CategoryEntity>> categoryChanged = event -> refreshFilter();
-  private final ValueChangeListener<Set<UserLimitEntity>> userChanged = event -> refreshFilter();
+  private final ValueChangeListener<HasValue.ValueChangeEvent<Set<CategoryEntity>>> categoryChanged = event -> refreshFilter();
+  private final ValueChangeListener<HasValue.ValueChangeEvent<Set<UserLimitEntity>>> userChanged = event -> refreshFilter();
 
   public ChartView() {
     eshts = AppCtxProvider.getBean(ExpenseSheetTransformService.class);
     log.info("create");
     expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
     expenseSheet.setFilter(null);
-    setCaption();
+    setLabels();
     categoryCombo.addValueChangeListener(categoryChanged);
     categoryCombo.setItemCaptionGenerator(CategoryEntity::getName);
     categoryCombo.setItems(expenseSheet.getCategoryList());
@@ -51,9 +45,9 @@ public class ChartView extends ChartDesign {
     refreshFilter();
   }
 
-  private void setCaption() {
-    categoryCombo.setCaption(Msg.get("expense.category"));
-    userCombo.setCaption(Msg.get("expense.user"));
+  private void setLabels() {
+    categoryCombo.setLabel(Msg.get("expense.category"));
+    userCombo.setLabel(Msg.get("expense.user"));
   }
 
   private void refreshFilter() {
@@ -71,8 +65,8 @@ public class ChartView extends ChartDesign {
   }
 
   private void showCharts() {
-    chartLayout.removeAllComponents();
-    chartLayout2.removeAllComponents();
+    chartLayout.removeAll();
+    chartLayout2.removeAll();
     List<YearCategory> yearCategoryList = eshts.prepareYearCategoryList(expenseSheet);
     ChartGrid lineGrid = new ChartGrid(yearCategoryList);
     ChartGrid columnGrid = new ChartGrid(yearCategoryList);
@@ -121,13 +115,13 @@ public class ChartView extends ChartDesign {
     columnGrid.setHeightByRows(yearCategoryList.size());
 
     lineChart.setWidth("1600px");
-    chartLayout.addComponent(lineChart);
+    chartLayout.add(lineChart);
     lineGrid.setWidth("1600px");
-    chartLayout2.addComponent(lineGrid);
+    chartLayout2.add(lineGrid);
     columnChart.setWidth("1600px");
-    chartLayout2.addComponent(columnChart);
+    chartLayout2.add(columnChart);
     columnGrid.setWidth("1600px");
-    chartLayout2.addComponent(columnGrid);
+    chartLayout2.add(columnGrid);
     
     lineGrid.setHeightByRows(yearCategoryList.size());
     columnGrid.setHeightByRows(yearCategoryList.size());

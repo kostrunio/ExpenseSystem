@@ -1,15 +1,14 @@
 package pl.kostro.expensesystem.ui;
 
-import com.vaadin.annotations.Theme;
-import com.vaadin.annotations.Title;
-import com.vaadin.annotations.Widgetset;
-import com.vaadin.server.Page;
-import com.vaadin.server.Page.BrowserWindowResizeListener;
-import com.vaadin.server.Responsive;
-import com.vaadin.server.VaadinRequest;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.spring.annotation.SpringUI;
-import com.vaadin.ui.UI;
+import com.vaadin.flow.theme.Theme;
+import com.vaadin.flow.component.page.Page;
+// import com.vaadin.flow.component.page.Page.BrowserWindowResizeListener;
+// import com.vaadin.server.Responsive;
+import com.vaadin.flow.server.VaadinRequest;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
@@ -23,10 +22,9 @@ import java.util.Locale;
 import java.util.TimeZone;
 
 @Slf4j
-@SpringUI
-@Title("Expense System Application")
+@Route("")
+@PageTitle("Expense System Application")
 @Theme("expensesystem")
-@Widgetset("pl.kostro.expensesystem.ExpenseSystemWidgetset")
 public class ExpenseSystemUI extends UI {
 
   private final ExpenseSystemEventBus expenseEventbus = new ExpenseSystemEventBus();

@@ -5,29 +5,29 @@ import java.text.MessageFormat;
 
 import pl.kostro.expensesystem.utils.msg.Msg;
 
-import com.vaadin.server.Page;
-import com.vaadin.shared.Position;
-import com.vaadin.ui.Notification;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.page.Page;
+import com.vaadin.flow.component.notification.Notification.Position;
+import com.vaadin.flow.component.notification.Notification;
+// import com.vaadin.ui.themes.ValoTheme;
 
 public class ShowNotification {
   
   private static void setSuccessStyle(Notification notification) {
-    notification.setStyleName(ValoTheme.NOTIFICATION_SUCCESS + " " + ValoTheme.NOTIFICATION_SMALL + " " + ValoTheme.NOTIFICATION_CLOSABLE);
+    notification.setClassName(ValoTheme.NOTIFICATION_SUCCESS + " " + ValoTheme.NOTIFICATION_SMALL + " " + ValoTheme.NOTIFICATION_CLOSABLE);
     notification.setPosition(Position.BOTTOM_CENTER);
     notification.setDelayMsec(2000);
     notification.show(Page.getCurrent());
   }
   
   private static void setWarnStyle(Notification notification) {
-    notification.setStyleName(ValoTheme.NOTIFICATION_WARNING + " " + ValoTheme.NOTIFICATION_SMALL + " " + ValoTheme.NOTIFICATION_CLOSABLE);
+    notification.setClassName(ValoTheme.NOTIFICATION_WARNING + " " + ValoTheme.NOTIFICATION_SMALL + " " + ValoTheme.NOTIFICATION_CLOSABLE);
     notification.setPosition(Position.BOTTOM_CENTER);
     notification.setDelayMsec(2000);
     notification.show(Page.getCurrent());
   }
   
   private static void setErrorStyle(Notification notification) {
-    notification.setStyleName(ValoTheme.NOTIFICATION_ERROR + " " + ValoTheme.NOTIFICATION_SMALL + " " + ValoTheme.NOTIFICATION_CLOSABLE);
+    notification.setClassName(ValoTheme.NOTIFICATION_ERROR + " " + ValoTheme.NOTIFICATION_SMALL + " " + ValoTheme.NOTIFICATION_CLOSABLE);
     notification.setPosition(Position.BOTTOM_CENTER);
     notification.setDelayMsec(5000);
     notification.show(Page.getCurrent());

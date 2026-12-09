@@ -1,18 +1,18 @@
 package pl.kostro.expensesystem.ui.views.chart;
 
-import com.vaadin.ui.CheckBoxGroup;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Panel;
-import com.vaadin.ui.VerticalLayout;
+import com.vaadin.flow.component.checkbox.CheckboxGroup;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.card.Card;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 
 public class ChartDesign extends VerticalLayout {
   protected VerticalLayout chartLayout = new VerticalLayout();
   protected VerticalLayout chartLayout2 = new VerticalLayout();
-  protected CheckBoxGroup<CategoryEntity> categoryCombo = new CheckBoxGroup<>();
-  protected CheckBoxGroup<UserLimitEntity> userCombo = new CheckBoxGroup<>();
+  protected CheckboxGroup<CategoryEntity> categoryCombo = new CheckboxGroup<>();
+  protected CheckboxGroup<UserLimitEntity> userCombo = new CheckboxGroup<>();
 
   public ChartDesign() {
     HorizontalLayout layout = new HorizontalLayout();
@@ -20,22 +20,22 @@ public class ChartDesign extends VerticalLayout {
     chartLayout.setSizeFull();
     chartLayout.setSpacing(true);
     chartLayout.setMargin(false);
-    layout.addComponents(chartLayout, createSearchPanel());
+    layout.add(chartLayout, createSearchPanel());
     chartLayout2.setSizeFull();
     chartLayout2.setSpacing(true);
     chartLayout2.setMargin(false);
-    addComponents(layout, chartLayout2);
+    add(layout, chartLayout2);
   }
 
   private Component createSearchPanel() {
-    Panel panel = new Panel();
+    Card panel = new Card();
     panel.setSizeUndefined();
     HorizontalLayout layout = new HorizontalLayout();
     layout.setSizeUndefined();
     layout.setSpacing(false);
     layout.setMargin(true);
-    layout.addComponents(categoryCombo, createUserComboLayout());
-    panel.setContent(layout);
+    layout.add(categoryCombo, createUserComboLayout());
+    panel.add(layout);
     return panel;
   }
 
@@ -43,7 +43,7 @@ public class ChartDesign extends VerticalLayout {
     VerticalLayout layout = new VerticalLayout();
     layout.setSpacing(true);
     layout.setMargin(false);
-    layout.addComponent(userCombo);
+    layout.add(userCombo);
     return layout;
   }
 }

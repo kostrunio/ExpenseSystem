@@ -1,27 +1,27 @@
 package pl.kostro.expensesystem.ui.views.expense;
 
-import com.vaadin.icons.VaadinIcons;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.ComboBox;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.MenuBar;
-import com.vaadin.ui.Panel;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.card.Card;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.menubar.MenuBar;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
 import pl.kostro.expensesystem.utils.msg.Msg;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 
-public class ExpenseDesign extends Panel {
+public class ExpenseDesign extends Card {
   protected VerticalLayout root;
   
   protected HorizontalLayout header;
-  protected Label titleLabel;
+  protected Span titleLabel;
   protected HorizontalLayout tools;
   protected Button editButton;
   protected Button chartButton;
@@ -36,7 +36,7 @@ public class ExpenseDesign extends Panel {
   
   protected MenuBar monthMenu;
 
-  protected Panel searchPanel;
+  protected Card searchPanel;
   protected HorizontalLayout searchLayout;
   protected ComboBox<CategoryEntity> categoryCombo;
   protected ComboBox<UserLimitEntity> userCombo;
@@ -46,67 +46,66 @@ public class ExpenseDesign extends Panel {
   protected VerticalLayout mainView;
 
   public ExpenseDesign() {
-    addStyleName(ValoTheme.PANEL_BORDERLESS);
+    addClassName("expense-design");
     setSizeFull();
     root = new VerticalLayout();
     root.setSizeUndefined();
     root.setSpacing(false);
-    setContent(root);
+    add(root);
   }
 
   protected Component buildHeader(String name) {
     header = new HorizontalLayout();
     header.setMargin(false);
 
-    titleLabel = new Label(name);
-    titleLabel.setSizeUndefined();
-    titleLabel.addStyleName(ValoTheme.LABEL_H1);
-    titleLabel.addStyleName(ValoTheme.LABEL_NO_MARGIN);
-    header.addComponent(titleLabel);
+    titleLabel = new Span(name);
+    titleLabel.addClassName("h1");
+    titleLabel.addClassName("no-margin");
+    header.add(titleLabel);
 
     tools = new HorizontalLayout(buildEditButton(), buildChartButton());
     tools.setMargin(false);
-    header.addComponent(tools);
+    header.add(tools);
 
     return header;
   }
 
   private Component buildEditButton() {
     editButton = new Button();
-    editButton.setIcon(VaadinIcons.EDIT);
-    editButton.addStyleName(ValoTheme.BUTTON_ICON_ONLY);
-    editButton.addStyleName(ValoTheme.BUTTON_BORDERLESS);
+    editButton.setIcon(VaadinIcon.EDIT.create());
+    editButton.addThemeVariants(ButtonVariant.LUMO_ICON);
+    editButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
     return editButton;
   }
   
   private Component buildChartButton() {
     chartButton = new Button();
-    chartButton.setIcon(VaadinIcons.LINE_CHART);
-    chartButton.addStyleName(ValoTheme.BUTTON_ICON_ONLY);
-    chartButton.addStyleName(ValoTheme.BUTTON_BORDERLESS);
+    chartButton.setIcon(VaadinIcon.LINE_CHART.create());
+    chartButton.addThemeVariants(ButtonVariant.LUMO_ICON);
+    chartButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
     return chartButton;
   }
   
   protected Component buildContent() {
     expenseLayout = new VerticalLayout();
     expenseLayout.setMargin(false);
-    expenseLayout.addComponent(buildMenus());
+    expenseLayout.add(buildMenus());
 
     mainView = new VerticalLayout();
     mainView.setMargin(false);
     mainView.setSpacing(false);
-    expenseLayout.addComponent(mainView);
+    expenseLayout.add(mainView);
 
     return expenseLayout;
   }
   
   private Component buildMenus() {
     menusLayout = new VerticalLayout();
-    menusLayout.addStyleName("menus-layout");
+    menusLayout.addClassName("menus-layout");
     menusLayout.setMargin(false);
-    menusLayout.addComponent(buildYearMenu());
-    menusLayout.addComponent(buildMonthMenu());
-    menusLayout.addComponent(buildSearchLayout());
+    menusLayout.add(buildYearMenu());
+    menusLayout.add(buildMonthMenu());
+    menusLayout.add(buildSearchLayout());
     return menusLayout;
   }
   
@@ -116,37 +115,37 @@ public class ExpenseDesign extends Panel {
 
     // yearMenu
     yearMenu = new MenuBar();
-    menuLayout.addComponent(yearMenu);
+    menuLayout.add(yearMenu);
 
     // filterButton
     filterButton = new Button();
-    filterButton.setIcon(VaadinIcons.FILTER);
-    filterButton.addStyleName(ValoTheme.BUTTON_ICON_ONLY);
-    filterButton.addStyleName(ValoTheme.BUTTON_BORDERLESS);
-    filterButton.setCaption(Msg.get("expense.filter"));
+    filterButton.setIcon(VaadinIcon.FILTER.create());
+    filterButton.addThemeVariants(ButtonVariant.LUMO_ICON);
+    filterButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+    filterButton.setText(Msg.get("expense.filter"));
 
-    menuLayout.addComponent(filterButton);
-    menuLayout.setComponentAlignment(filterButton, Alignment.MIDDLE_RIGHT);
+    menuLayout.add(filterButton);
+    menuLayout.setVerticalComponentAlignment(Alignment.CENTER, filterButton);
 
     // findButton
     tableButton = new Button();
-    tableButton.setIcon(VaadinIcons.TABLE);
-    tableButton.addStyleName(ValoTheme.BUTTON_ICON_ONLY);
-    tableButton.addStyleName(ValoTheme.BUTTON_BORDERLESS);
-    tableButton.setCaption(Msg.get("expense.find"));
+    tableButton.setIcon(VaadinIcon.TABLE.create());
+    tableButton.addThemeVariants(ButtonVariant.LUMO_ICON);
+    tableButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+    tableButton.setText(Msg.get("expense.find"));
 
-    menuLayout.addComponent(tableButton);
-    menuLayout.setComponentAlignment(tableButton, Alignment.MIDDLE_RIGHT);
+    menuLayout.add(tableButton);
+    menuLayout.setVerticalComponentAlignment(Alignment.CENTER, tableButton);
 
     // userSummaryBurron
     userSummaryButton = new Button();
-    userSummaryButton.setIcon(VaadinIcons.FILE_TREE_SMALL);
-    userSummaryButton.addStyleName(ValoTheme.BUTTON_ICON_ONLY);
-    userSummaryButton.addStyleName(ValoTheme.BUTTON_BORDERLESS);
-    userSummaryButton.setCaption(Msg.get("expense.userSummary"));
+    userSummaryButton.setIcon(VaadinIcon.FILE_TREE_SMALL.create());
+    userSummaryButton.addThemeVariants(ButtonVariant.LUMO_ICON);
+    userSummaryButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+    userSummaryButton.setText(Msg.get("expense.userSummary"));
 
-    menuLayout.addComponent(userSummaryButton);
-    menuLayout.setComponentAlignment(userSummaryButton, Alignment.MIDDLE_RIGHT);
+    menuLayout.add(userSummaryButton);
+    menuLayout.setVerticalComponentAlignment(Alignment.CENTER, userSummaryButton);
 
     return menuLayout;
   }
@@ -157,32 +156,32 @@ public class ExpenseDesign extends Panel {
   }
 
   private Component buildSearchLayout() {
-    searchPanel = new Panel();
+    searchPanel = new Card();
     searchPanel.setVisible(false);
     searchLayout = new HorizontalLayout();
     searchLayout.setMargin(true);
-    searchLayout.setWidthUndefined();
-    searchPanel.setContent(searchLayout);
+    searchLayout.setWidth("auto");
+    searchPanel.add(searchLayout);
 
     // categoryCombo
     categoryCombo = new ComboBox<>();
-    categoryCombo.setCaption(Msg.get("expense.category"));
-    searchLayout.addComponent(categoryCombo);
+    categoryCombo.setLabel(Msg.get("expense.category"));
+    searchLayout.add(categoryCombo);
 
     // userCombo
     userCombo = new ComboBox<>();
-    userCombo.setCaption(Msg.get("expense.user"));
-    searchLayout.addComponent(userCombo);
+    userCombo.setLabel(Msg.get("expense.user"));
+    searchLayout.add(userCombo);
 
     // formulaField
     formulaField = new TextField();
-    formulaField.setCaption(Msg.get("expense.formula"));
-    searchLayout.addComponent(formulaField);
+    formulaField.setLabel(Msg.get("expense.formula"));
+    searchLayout.add(formulaField);
 
     // commentCombo
     commentCombo = new ComboBox<>();
-    commentCombo.setCaption(Msg.get("expense.comment"));
-    searchLayout.addComponent(commentCombo);
+    commentCombo.setLabel(Msg.get("expense.comment"));
+    searchLayout.add(commentCombo);
 
     return searchPanel;
   }

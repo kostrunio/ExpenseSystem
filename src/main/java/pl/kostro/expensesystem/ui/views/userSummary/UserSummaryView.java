@@ -1,11 +1,10 @@
 package pl.kostro.expensesystem.ui.views.userSummary;
 
-import com.vaadin.data.Binder;
-import com.vaadin.event.selection.SingleSelectionListener;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.components.grid.EditorOpenListener;
-import com.vaadin.ui.components.grid.EditorSaveListener;
+import com.vaadin.flow.data.binder.Binder;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.grid.editor.EditorOpenListener;
+import com.vaadin.flow.component.grid.editor.EditorSaveListener;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
@@ -42,7 +41,7 @@ public class UserSummaryView extends UserSummaryDesign {
   public UserSummaryView() {
     uss = AppCtxProvider.getBean(UserSummaryService.class);
     log.info("create");
-    setCaption();
+    setLabels();
     expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
     userBox.setItems(expenseSheet.getUserLimitList());
     userBox.addSelectionListener(userChanged);
@@ -63,12 +62,12 @@ public class UserSummaryView extends UserSummaryDesign {
         .flatMap(userLimit -> userLimit.getUserSummaryList().stream()));
   }
 
-  private void setCaption() {
-    userBox.setCaption(Msg.get("userSummary.user"));
+  private void setLabels() {
+    userBox.setLabel(Msg.get("userSummary.user"));
     userBox.setItemCaptionGenerator(item -> item.getUser().getName());
-    userSummaryGrid.getColumn("id").setCaption(Msg.get("userSummary.id"));
-    userSummaryGrid.getColumn("date").setCaption(Msg.get("userSummary.date"));
-    userSummaryGrid.getColumn("limit").setCaption(Msg.get("userSummary.limit"));
-    userSummaryGrid.getColumn("sum").setCaption(Msg.get("userSummary.sum"));
+    userSummaryGrid.getColumn("id").setHeader(Msg.get("userSummary.id"));
+    userSummaryGrid.getColumn("date").setHeader(Msg.get("userSummary.date"));
+    userSummaryGrid.getColumn("limit").setHeader(Msg.get("userSummary.limit"));
+    userSummaryGrid.getColumn("sum").setHeader(Msg.get("userSummary.sum"));
   }
 }

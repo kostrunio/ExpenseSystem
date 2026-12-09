@@ -1,25 +1,25 @@
 package pl.kostro.expensesystem.ui.views.settings;
 
-import com.vaadin.icons.VaadinIcons;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.Panel;
-import com.vaadin.ui.VerticalLayout;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.card.Card;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import pl.kostro.expensesystem.ui.components.grid.CategorySettingGrid;
 import pl.kostro.expensesystem.ui.components.grid.RealUserLimitSettingGrid;
 import pl.kostro.expensesystem.ui.components.grid.UserLimitSettingGrid;
 
 public class SettingsDesign extends VerticalLayout {
   protected HorizontalLayout headerLayout = new HorizontalLayout();
-  protected Label titleLabel = new Label();
+  protected Span titleLabel = new Span();
   protected HorizontalLayout toolsLayout = new HorizontalLayout();
   protected Button editButton = new Button();
   protected Button passwordButton = new Button();
   protected Button removeButton = new Button();
   protected HorizontalLayout gridLayout = new HorizontalLayout();
-  protected Panel categoryPanel = new Panel();
+  protected Card categoryPanel = new Card();
   protected VerticalLayout categoryLayout = new VerticalLayout();
   protected CategorySettingGrid categoryGrid = new CategorySettingGrid();
   protected HorizontalLayout categoryButtonLayout = new HorizontalLayout();
@@ -27,13 +27,13 @@ public class SettingsDesign extends VerticalLayout {
   protected Button moveUpCategoryButton = new Button();
   protected Button moveDownCategoryButton = new Button();
   protected Button deleteCategoryButton = new Button();
-  protected Panel realUserPanel = new Panel();
+  protected Card realUserPanel = new Card();
   protected VerticalLayout realUserLayout = new VerticalLayout();
   protected RealUserLimitSettingGrid realUserGrid = new RealUserLimitSettingGrid();
   protected HorizontalLayout realUserButtonLayout = new HorizontalLayout();
   protected Button addRealUserButton = new Button();
   protected Button deleteRealUserButton = new Button();
-  protected Panel userPanel = new Panel();
+  protected Card userPanel = new Card();
   protected VerticalLayout userLayout = new VerticalLayout();
   protected UserLimitSettingGrid userGrid = new UserLimitSettingGrid();
   protected HorizontalLayout userButtonLayout = new HorizontalLayout();
@@ -45,29 +45,30 @@ public class SettingsDesign extends VerticalLayout {
     setSpacing(false);
     setSizeFull();
     setMargin(false);
-    addComponents(createHeaderLayout(), createGridLayout(), backButton);
+    add(createHeaderLayout(), createGridLayout(), backButton);
   }
 
   private Component createHeaderLayout() {
-    titleLabel.setStyleName("h1 no-margin");
-    headerLayout.addComponents(titleLabel, createToolsLayout());
+    titleLabel.addClassName("h1");
+    titleLabel.addClassName("no-margin");
+    headerLayout.add(titleLabel, createToolsLayout());
     return headerLayout;
   }
 
   private Component createToolsLayout() {
-    editButton.setIcon(VaadinIcons.EDIT);
-    editButton.setStyleName("icon-only borderless");
-    passwordButton.setIcon(VaadinIcons.LOCK);
-    passwordButton.setStyleName("icon-only borderless");
-    removeButton.setIcon(VaadinIcons.TRASH);
-    removeButton.setStyleName("icon-only borderless");
-    toolsLayout.addComponents(editButton, passwordButton, removeButton);
+    editButton.setIcon(VaadinIcon.EDIT.create());
+    editButton.setClassName("icon-only borderless");
+    passwordButton.setIcon(VaadinIcon.LOCK.create());
+    passwordButton.setClassName("icon-only borderless");
+    removeButton.setIcon(VaadinIcon.TRASH.create());
+    removeButton.setClassName("icon-only borderless");
+    toolsLayout.add(editButton, passwordButton, removeButton);
     return toolsLayout;
   }
 
   private Component createGridLayout() {
     gridLayout.setSizeFull();
-    gridLayout.addComponents(createCategoryPanel(), createRealUserPanel(), createUserPanel());
+    gridLayout.add(createCategoryPanel(), createRealUserPanel(), createUserPanel());
     return gridLayout;
   }
 
@@ -75,8 +76,8 @@ public class SettingsDesign extends VerticalLayout {
     categoryPanel.setWidth("355px");
     categoryPanel.setHeight("100%");
     categoryLayout.setSizeFull();
-    categoryLayout.addComponents(createCategoryGrid(), createCategoryButtonLayout());
-    categoryPanel.setContent(categoryLayout);
+    categoryLayout.add(createCategoryGrid(), createCategoryButtonLayout());
+    categoryPanel.add(categoryLayout);
     return categoryPanel;
   }
 
@@ -87,15 +88,15 @@ public class SettingsDesign extends VerticalLayout {
 
   private Component createCategoryButtonLayout() {
     categoryButtonLayout.setWidth("100%");
-    addCategoryButton.setIcon(VaadinIcons.PLUS_SQUARE_LEFT_O);
-    addCategoryButton.setStyleName("icon-only borderless");
-    moveUpCategoryButton.setIcon(VaadinIcons.ARROW_UP);
-    moveUpCategoryButton.setStyleName("icon-only borderless");
-    moveDownCategoryButton.setIcon(VaadinIcons.ARROW_DOWN);
-    moveDownCategoryButton.setStyleName("icon-only borderless");
-    deleteCategoryButton.setIcon(VaadinIcons.MINUS_SQUARE_LEFT_O);
-    deleteCategoryButton.setStyleName("icon-only borderless");
-    categoryButtonLayout.addComponents(addCategoryButton, moveUpCategoryButton, moveDownCategoryButton, deleteCategoryButton);
+    addCategoryButton.setIcon(VaadinIcon.PLUS.create());
+    addCategoryButton.setClassName("icon-only borderless");
+    moveUpCategoryButton.setIcon(VaadinIcon.ARROW_UP.create());
+    moveUpCategoryButton.setClassName("icon-only borderless");
+    moveDownCategoryButton.setIcon(VaadinIcon.ARROW_DOWN.create());
+    moveDownCategoryButton.setClassName("icon-only borderless");
+    deleteCategoryButton.setIcon(VaadinIcon.MINUS.create());
+    deleteCategoryButton.setClassName("icon-only borderless");
+    categoryButtonLayout.add(addCategoryButton, moveUpCategoryButton, moveDownCategoryButton, deleteCategoryButton);
     return categoryButtonLayout;
   }
 
@@ -103,8 +104,8 @@ public class SettingsDesign extends VerticalLayout {
     realUserPanel.setWidth("355px");
     realUserPanel.setHeight("100%");
     realUserLayout.setSizeFull();
-    realUserLayout.addComponents(createRealUserGrid(), createRealUserButtonLayout());
-    realUserPanel.setContent(realUserLayout);
+    realUserLayout.add(createRealUserGrid(), createRealUserButtonLayout());
+    realUserPanel.add(realUserLayout);
     return realUserPanel;
   }
 
@@ -115,11 +116,11 @@ public class SettingsDesign extends VerticalLayout {
 
   private Component createRealUserButtonLayout() {
     realUserButtonLayout.setWidth("100%");
-    addRealUserButton.setIcon(VaadinIcons.PLUS_SQUARE_LEFT_O);
-    addRealUserButton.setStyleName("icon-only borderless");
-    deleteRealUserButton.setIcon(VaadinIcons.MINUS_SQUARE_LEFT_O);
-    deleteRealUserButton.setStyleName("icon-only borderless");
-    realUserButtonLayout.addComponents(addRealUserButton, deleteRealUserButton);
+    addRealUserButton.setIcon(VaadinIcon.PLUS.create());
+    addRealUserButton.setClassName("icon-only borderless");
+    deleteRealUserButton.setIcon(VaadinIcon.MINUS.create());
+    deleteRealUserButton.setClassName("icon-only borderless");
+    realUserButtonLayout.add(addRealUserButton, deleteRealUserButton);
     return realUserButtonLayout;
   }
 
@@ -127,8 +128,8 @@ public class SettingsDesign extends VerticalLayout {
     userPanel.setWidth("355px");
     userPanel.setHeight("100%");
     userLayout.setSizeFull();
-    userLayout.addComponents(createUserGrid(), createUserButtonLayout());
-    userPanel.setContent(userLayout);
+    userLayout.add(createUserGrid(), createUserButtonLayout());
+    userPanel.add(userLayout);
     return userPanel;
   }
 
@@ -139,11 +140,11 @@ public class SettingsDesign extends VerticalLayout {
 
   private Component createUserButtonLayout() {
     userButtonLayout.setWidth("100%");
-    addUserButton.setIcon(VaadinIcons.PLUS_SQUARE_LEFT_O);
-    addUserButton.setStyleName("icon-only borderless");
-    deleteUserButton.setIcon(VaadinIcons.MINUS_SQUARE_LEFT_O);
-    deleteUserButton.setStyleName("icon-only borderless");
-    userButtonLayout.addComponents(addUserButton, deleteUserButton);
+    addUserButton.setIcon(VaadinIcon.PLUS.create());
+    addUserButton.setClassName("icon-only borderless");
+    deleteUserButton.setIcon(VaadinIcon.MINUS.create());
+    deleteUserButton.setClassName("icon-only borderless");
+    userButtonLayout.add(addUserButton, deleteUserButton);
     return userButtonLayout;
   }
 }

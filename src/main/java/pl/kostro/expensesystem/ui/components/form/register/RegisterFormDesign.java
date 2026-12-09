@@ -1,11 +1,11 @@
 package pl.kostro.expensesystem.ui.components.form.register;
 
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.FormLayout;
-import com.vaadin.ui.PasswordField;
-import com.vaadin.ui.TextField;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.formlayout.FormLayout;
+import com.vaadin.flow.component.textfield.PasswordField;
+import com.vaadin.flow.component.textfield.TextField;
 
 public class RegisterFormDesign extends FormLayout {
   protected TextField nameField = new TextField();
@@ -24,14 +24,14 @@ public class RegisterFormDesign extends FormLayout {
     rePasswordField.setWidth("15em");
     emailField.setRequiredIndicatorVisible(true);
     emailField.setWidth("15em");
-    addComponents(nameField, passwordField, rePasswordField, emailField, createButtons());
+    add(nameField, passwordField, rePasswordField, emailField, createButtons());
   }
 
   private Component createButtons() {
-    CssLayout layout = new CssLayout();
-    layout.setStyleName("buttons");
-    saveButton.setStyleName("friendly");
-    layout.addComponent(saveButton);
+    Div layout = new Div();
+    layout.setClassName("buttons");
+    saveButton.setClassName("friendly");
+    layout.add(saveButton);
     return layout;
   }
 }

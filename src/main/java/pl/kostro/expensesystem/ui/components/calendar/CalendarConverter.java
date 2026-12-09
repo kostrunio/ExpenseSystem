@@ -2,7 +2,7 @@ package pl.kostro.expensesystem.ui.components.calendar;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.vaadin.addon.calendar.item.BasicItem;
+// import org.vaadin.addon.calendar.item.BasicItem;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 import pl.kostro.expensesystem.utils.transform.model.DateExpense;
@@ -40,7 +40,7 @@ public class CalendarConverter {
         event = new BasicItem(userLimitExpenseMap.getSumString(), null,
             date.atStartOfDay(ZoneId.systemDefault()));
         event.setAllDay(true);
-        event.setStyleName("" + userLimitExpenseMap.getUserLimit().getOrder());
+        event.setClassName("" + userLimitExpenseMap.getUserLimit().getOrder());
         calendarEvents.add(event);
       }
     }

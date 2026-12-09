@@ -1,16 +1,18 @@
 package pl.kostro.expensesystem.ui.views.settingsPage;
 
-import com.vaadin.event.ShortcutAction.KeyCode;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.Window;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.ModalityMode;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
@@ -21,7 +23,7 @@ import pl.kostro.expensesystem.ui.notification.ShowNotification;
 import pl.kostro.expensesystem.utils.msg.Msg;
 
 @Slf4j
-public class AddCategoryWindow extends Window {
+public class AddCategoryDialog extends Dialog {
 
   private ExpenseSheetService echs;
   private CategoryService cs;
@@ -29,10 +31,10 @@ public class AddCategoryWindow extends Window {
   private final TextField nameField = new TextField(Msg.get("newCategory.label"));
   private SettingsChangeListener listener;
 
-  private final ClickListener cancelClicked = event -> close();
-  private final ClickListener saveClicked = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> cancelClicked = event -> close();
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> saveClicked = event -> {
     if (nameField.isEmpty()) {
-      ShowNotification.fieldEmpty(nameField.getCaption());
+      ShowNotification.fieldEmpty(nameField.getLabel());
       return;
     }
     ExpenseSheetEntity expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
@@ -43,17 +45,18 @@ public class AddCategoryWindow extends Window {
     close();
   };
 
-  public AddCategoryWindow(SettingsChangeListener listener) {
+  public AddCategoryDialog(SettingsChangeListener listener) {
     echs = AppCtxProvider.getBean(ExpenseSheetService.class);
     cs = AppCtxProvider.getBean(CategoryService.class);
     log.info("show");
     this.listener = listener;
-    setModal(true);
-    setClosable(false);
+    setModality(ModalityMode.STRICT);
+    setCloseOnEsc(false);
+    setCloseOnOutsideClick(false);
     setResizable(false);
     setWidth(300.0f, Unit.PIXELS);
 
-    setContent(buildContent());
+    add(buildContent());
   }
 
   private Component buildContent() {
@@ -61,8 +64,8 @@ public class AddCategoryWindow extends Window {
 
     nameField.focus();
 
-    result.addComponent(nameField);
-    result.addComponent(buildFooter());
+    result.add(nameField);
+    result.add(buildFooter());
 
     return result;
   }
@@ -70,21 +73,21 @@ public class AddCategoryWindow extends Window {
   private Component buildFooter() {
     HorizontalLayout footer = new HorizontalLayout();
     footer.setMargin(false);
-    footer.addStyleName(ValoTheme.WINDOW_BOTTOM_TOOLBAR);
+//    footer.addClassName(ValoTheme.WINDOW_BOTTOM_TOOLBAR);
     footer.setWidth(100.0f, Unit.PERCENTAGE);
 
     Button cancel = new Button(Msg.get("newCategory.cancel"));
-    cancel.setClickShortcut(KeyCode.ESCAPE, null);
+    cancel.addClickShortcut(Key.ESCAPE, null);
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("newCategory.save"));
-    save.addStyleName(ValoTheme.BUTTON_FRIENDLY);
-    save.setClickShortcut(KeyCode.ENTER, null);
+    save.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
+    save.addClickShortcut(Key.ENTER, null);
     save.addClickListener(saveClicked);
 
-    footer.addComponents(cancel, save);
-    footer.setExpandRatio(cancel, 1);
-    footer.setComponentAlignment(cancel, Alignment.TOP_RIGHT);
+    footer.add(cancel, save);
+    footer.setFlexGrow(1, cancel);
+    footer.setVerticalComponentAlignment(Alignment.START, cancel);
     return footer;
   }
 

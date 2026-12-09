@@ -1,13 +1,12 @@
 package pl.kostro.expensesystem.ui.views.month;
 
-import com.vaadin.icons.VaadinIcons;
-import com.vaadin.shared.ui.datefield.DateResolution;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.DateField;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.VerticalLayout;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.datepicker.DatePicker;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import org.vaadin.addons.componentfactory.monthpicker.MonthPicker;
 import pl.kostro.expensesystem.ui.components.calendar.ExpenseCalendar;
 import pl.kostro.expensesystem.ui.components.grid.CategorySumGrid;
 import pl.kostro.expensesystem.ui.components.grid.UserLimitSumLeftGrid;
@@ -16,20 +15,20 @@ public class MonthDesign extends HorizontalLayout {
   protected VerticalLayout calendarLayout = new VerticalLayout();
   protected HorizontalLayout navigationLayout = new HorizontalLayout();
   protected Button previousMonthButton = new Button();
-  protected DateField thisMonthField = new DateField();
+  protected MonthPicker thisMonthField = new MonthPicker();
   protected Button nextMonthButton = new Button();
   protected ExpenseCalendar monthCalendar = new ExpenseCalendar();
   protected VerticalLayout summaryLayout = new VerticalLayout();
   protected HorizontalLayout dateLayout = new HorizontalLayout();
-  protected DateField firstDateField = new DateField();
-  protected DateField lastDateField = new DateField();
+  protected DatePicker firstDateField = new DatePicker();
+  protected DatePicker lastDateField = new DatePicker();
   protected CategorySumGrid categoryTable = new CategorySumGrid();
   protected UserLimitSumLeftGrid userLimitTable = new UserLimitSumLeftGrid();
 
   public MonthDesign() {
     setHeight("100%");
-    addComponents(createCalendarLayout(), createSummaryLayout());
-    setExpandRatio(calendarLayout, 1);
+    add(createCalendarLayout(), createSummaryLayout());
+    setFlexGrow(1, calendarLayout);
   }
 
   private Component createCalendarLayout() {
@@ -37,36 +36,35 @@ public class MonthDesign extends HorizontalLayout {
     calendarLayout.setMargin(false);
     monthCalendar.setWidth("710px");
     monthCalendar.setHeight("100%");
-    calendarLayout.addComponents(createNavigationLayout(), monthCalendar);
-    calendarLayout.setComponentAlignment(navigationLayout, Alignment.TOP_CENTER);
-    calendarLayout.setComponentAlignment(monthCalendar, Alignment.TOP_CENTER);
+    calendarLayout.add(createNavigationLayout(), monthCalendar);
+    calendarLayout.setHorizontalComponentAlignment(Alignment.CENTER, navigationLayout);
+    calendarLayout.setHorizontalComponentAlignment(Alignment.CENTER, monthCalendar);
     return calendarLayout;
   }
 
   private Component createNavigationLayout() {
     navigationLayout.setWidth("100%");
-    previousMonthButton.setIcon(VaadinIcons.ARROW_LEFT);
-    previousMonthButton.setStyleName("icon-only borderless");
-    thisMonthField.setResolution(DateResolution.MONTH);
+    previousMonthButton.setIcon(VaadinIcon.ARROW_LEFT.create());
+    previousMonthButton.setClassName("icon-only borderless");
     thisMonthField.setWidth("180px");
-    nextMonthButton.setIcon(VaadinIcons.ARROW_RIGHT);
-    nextMonthButton.setStyleName("icon-only borderless");
-    navigationLayout.addComponents(previousMonthButton, thisMonthField, nextMonthButton);
-    navigationLayout.setComponentAlignment(previousMonthButton, Alignment.TOP_RIGHT);
-    navigationLayout.setComponentAlignment(thisMonthField, Alignment.TOP_CENTER);
+    nextMonthButton.setIcon(VaadinIcon.ARROW_RIGHT.create());
+    nextMonthButton.setClassName("icon-only borderless");
+    navigationLayout.add(previousMonthButton, thisMonthField, nextMonthButton);
+    navigationLayout.setVerticalComponentAlignment(Alignment.START, previousMonthButton);
+    navigationLayout.setVerticalComponentAlignment(Alignment.START, thisMonthField);
     return navigationLayout;
   }
 
   private Component createSummaryLayout() {
-    summaryLayout.setStyleName("summary-layout");
+    summaryLayout.setClassName("summary-layout");
     summaryLayout.setSizeUndefined();
     summaryLayout.setMargin(false);
     categoryTable.setWidth("310px");
     userLimitTable.setWidth("310px");
-    summaryLayout.addComponents(createDateLayout(), categoryTable, userLimitTable);
-    summaryLayout.setComponentAlignment(dateLayout, Alignment.TOP_CENTER);
-    summaryLayout.setComponentAlignment(categoryTable, Alignment.TOP_CENTER);
-    summaryLayout.setComponentAlignment(userLimitTable, Alignment.TOP_CENTER);
+    summaryLayout.add(createDateLayout(), categoryTable, userLimitTable);
+    summaryLayout.setHorizontalComponentAlignment(Alignment.CENTER, dateLayout);
+    summaryLayout.setHorizontalComponentAlignment(Alignment.CENTER, categoryTable);
+    summaryLayout.setHorizontalComponentAlignment(Alignment.CENTER, userLimitTable);
     return summaryLayout;
   }
 
@@ -75,8 +73,8 @@ public class MonthDesign extends HorizontalLayout {
     firstDateField.setEnabled(false);
     lastDateField.setWidth("140px");
     lastDateField.setEnabled(false);
-    dateLayout.addComponents(firstDateField, lastDateField);
-    dateLayout.setComponentAlignment(firstDateField, Alignment.TOP_RIGHT);
+    dateLayout.add(firstDateField, lastDateField);
+    dateLayout.setVerticalComponentAlignment(Alignment.START, firstDateField);
     return dateLayout;
   }
 }

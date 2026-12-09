@@ -1,7 +1,7 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.Grid;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.grid.Grid;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
@@ -26,8 +26,8 @@ public class CategorySumGrid extends Grid<CategorySum> {
     if (!expenseSheet.getCategoryList().isEmpty())
       setHeightByRows(expenseSheet.getCategoryList().size());
     setSelectionMode(SelectionMode.NONE);
-    addColumn(item -> item.getCategory().getName()).setCaption(Msg.get("categoryTable.category"));
-    addColumn(CategorySum::getSumString).setCaption(Msg.get("categoryTable.sum"));
+    addColumn(item -> item.getCategory().getName()).setHeader(Msg.get("categoryTable.category"));
+    addColumn(CategorySum::getSumString).setHeader(Msg.get("categoryTable.sum"));
   }
   
   public void fulfill() {

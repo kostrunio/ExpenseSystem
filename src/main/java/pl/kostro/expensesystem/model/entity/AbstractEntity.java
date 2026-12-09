@@ -1,6 +1,6 @@
 package pl.kostro.expensesystem.model.entity;
 
-import javax.persistence.MappedSuperclass;
+import jakarta.persistence.MappedSuperclass;
 import java.io.Serializable;
 import java.util.Objects;
 

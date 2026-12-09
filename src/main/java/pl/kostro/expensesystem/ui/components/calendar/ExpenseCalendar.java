@@ -1,15 +1,8 @@
 package pl.kostro.expensesystem.ui.components.calendar;
 
-import com.vaadin.server.VaadinSession;
+import com.vaadin.flow.server.VaadinSession;
 import lombok.Setter;
-import org.vaadin.addon.calendar.Calendar;
-import org.vaadin.addon.calendar.item.BasicItem;
-import org.vaadin.addon.calendar.item.CalendarItemProvider;
-import org.vaadin.addon.calendar.ui.CalendarComponentEvents.BackwardHandler;
-import org.vaadin.addon.calendar.ui.CalendarComponentEvents.DateClickHandler;
-import org.vaadin.addon.calendar.ui.CalendarComponentEvents.ForwardHandler;
-import org.vaadin.addon.calendar.ui.CalendarComponentEvents.ItemClickHandler;
-import org.vaadin.addon.calendar.ui.CalendarComponentEvents.WeekClickHandler;
+import org.vaadin.stefan.fullcalendar.FullCalendar;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.ui.notification.ShowNotification;
@@ -22,7 +15,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
 
-public class ExpenseCalendar extends Calendar<BasicItem> {
+public class ExpenseCalendar extends FullCalendar {
 
   private CalendarConverter converter;
   private ExpenseSheetTransformService eshts;
@@ -51,7 +44,7 @@ public class ExpenseCalendar extends Calendar<BasicItem> {
   private final DateClickHandler dateClick = event -> {
     VaadinSession.getCurrent().setAttribute(LocalDate.class, event.getDate().toLocalDate());
     monthView.removeAllComponents();
-    monthView.addComponent(new DayView());
+    monthView.add(new DayView());
   };
 
   private final WeekClickHandler weekClick = event -> {
@@ -60,7 +53,7 @@ public class ExpenseCalendar extends Calendar<BasicItem> {
   private final ItemClickHandler eventClick = event -> {
     VaadinSession.getCurrent().setAttribute(LocalDate.class, event.getCalendarItem().getStart().toLocalDate());
     monthView.removeAllComponents();
-    monthView.addComponent(new DayView());
+    monthView.add(new DayView());
   };
 
   private final BackwardHandler prevClick = event -> {
