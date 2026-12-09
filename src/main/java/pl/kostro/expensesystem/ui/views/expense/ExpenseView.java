@@ -12,6 +12,7 @@ import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.AttachEvent;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
@@ -20,7 +21,6 @@ import pl.kostro.expensesystem.model.entity.RealUserEntity;
 import pl.kostro.expensesystem.model.entity.UserEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 import pl.kostro.expensesystem.model.service.ExpenseSheetService;
-import pl.kostro.expensesystem.ui.ExpenseSystemUI;
 import pl.kostro.expensesystem.ui.views.chart.ChartView;
 import pl.kostro.expensesystem.ui.views.main.MainView;
 import pl.kostro.expensesystem.ui.views.month.MonthView;
@@ -37,8 +37,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j
-@RouteAlias("expenseSheet")
-@Route("expenseSheet/:id")
+@Route(value = "expenseSheet", layout = MainView.class)
+@RouteAlias(value = "expenseSheet/:id", layout = MainView.class)
 public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
 
   private final ExpenseSheetService eshs;
@@ -172,17 +172,19 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
 
   public void checkedYear(String yearString) {
     for (MenuItem item : yearMenu.getItems()) {
-      item.setChecked(false);
-      if (item.getText().equals(yearString))
-        item.setChecked(true);
+      item.removeThemeNames("selected");
+      if (item.getText().equals(yearString)) {
+        item.addThemeNames("selected");
+      }
     }
   }
 
   public void checkedMonth(String monthString) {
     for (MenuItem item : monthMenu.getItems()) {
-      item.setChecked(false);
-      if (item.getText().equals(monthString))
-        item.setChecked(true);
+      item.removeThemeNames("selected");
+      if (item.getText().equals(monthString)) {
+        item.addThemeNames("selected");
+      }
     }
   }
 
@@ -201,7 +203,7 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
     chartButton.addClickListener(chartClick);
     Component content = buildContent();
     for (String year : eshts.getYearList(expenseSheet))
-      yearMenu.addItem(year, yearCommand).setCheckable(true);
+      yearMenu.addItem(year, yearCommand);
     filterButton.addClickListener(filterClick);
     categoryCombo.addValueChangeListener(categoryChanged);
     userCombo.addValueChangeListener(userChanged);
@@ -210,7 +212,7 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
     tableButton.addClickListener(tableClick);
     userSummaryButton.addClickListener(userSummaryClick);
     for (String monthName : CalendarUtils.getMonthsName())
-      monthMenu.addItem(monthName, monthCommand).setCheckable(true);
+      monthMenu.addItem(monthName, monthCommand);
     root.add(content);
     root.setFlexGrow(1, content);
 
@@ -236,8 +238,6 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
     eshs.fetchExpenseList(expenseSheet);
     eshs.fetchUserLimitList(expenseSheet);
     VaadinSession.getCurrent().setAttribute(ExpenseSheetEntity.class, expenseSheet);
-    MainView menuView = ((ExpenseSystemUI) getUI().get()).getMainView();
-    menuView.setActiveView("expenseSheet/" + expenseSheet.getId());
     if (expenseSheet.getSecretKey() == null) {
       expenseSheet.setSecretKey(loggedUser.getClearPassword());
       if (!expenseSheet.getUserLimitList().isEmpty()) {
@@ -258,5 +258,12 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
     prepareView();
   }
 
-}
+  @Override
+  protected void onAttach(AttachEvent event) {
+    super.onAttach(event);
+    if (expenseSheet != null) {
+      MainView.getCurrent().setActiveView("expenseSheet/" + expenseSheet.getId());
+    }
+  }
 
+}

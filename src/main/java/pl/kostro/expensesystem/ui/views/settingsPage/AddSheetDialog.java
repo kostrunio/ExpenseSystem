@@ -22,7 +22,7 @@ import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 import pl.kostro.expensesystem.model.service.ExpenseSheetService;
 import pl.kostro.expensesystem.model.service.RealUserService;
 import pl.kostro.expensesystem.model.service.UserLimitService;
-import pl.kostro.expensesystem.ui.ExpenseSystemUI;
+import pl.kostro.expensesystem.ui.views.main.MainView;
 import pl.kostro.expensesystem.ui.notification.ShowNotification;
 import pl.kostro.expensesystem.utils.msg.Msg;
 
@@ -57,7 +57,7 @@ public class AddSheetDialog extends Dialog {
     if (loggedUser.getDefaultExpenseSheet() == null)
       rus.setDefaultExpenseSheet(loggedUser, expenseSheet);
     VaadinSession.getCurrent().setAttribute(ExpenseSheetEntity.class, expenseSheet);
-    ((ExpenseSystemUI)getUI().get()).getMainView().refresh();
+    MainView.getCurrent().refresh();
     close();
   };
 

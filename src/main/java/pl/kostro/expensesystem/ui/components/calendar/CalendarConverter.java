@@ -43,7 +43,7 @@ public class CalendarConverter {
         event.setTitle(userLimitExpenseMap.getSumString());
         event.setStart(date);
         event.setAllDay(true);
-        event.setColor(ENTRY_COLORS.get(userLimitExpenseMap.getUserLimit().getOrder()));
+        event.setColor(ENTRY_COLORS.get(userLimitExpenseMap.getUserLimit().getOrder()-1));
         calendarEvents.add(event);
       }
     }

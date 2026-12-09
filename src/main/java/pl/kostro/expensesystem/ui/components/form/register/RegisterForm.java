@@ -25,7 +25,7 @@ public class RegisterForm extends RegisterFormDesign {
       RealUserEntity realUser = rus.create(nameField.getValue(), passwordField.getValue(), emailField.getValue());
       new Thread(() -> SendEmail.welcome(realUser)).start();
       ShowNotification.registerOK();
-      ((ExpenseSystemUI) getUI().get()).updateContent();
+      ExpenseSystemUI.navigateAfterLogin();
     } else {
       ShowNotification.registerProblem();
       saveButton.setEnabled(true);

@@ -2,6 +2,7 @@ package pl.kostro.expensesystem.ui.views.account;
 
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.HasValue.ValueChangeListener;
+import com.vaadin.flow.component.AttachEvent;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
@@ -13,12 +14,11 @@ import org.apache.logging.log4j.Logger;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.RealUserEntity;
 import pl.kostro.expensesystem.model.service.RealUserService;
-import pl.kostro.expensesystem.ui.ExpenseSystemUI;
 import pl.kostro.expensesystem.ui.notification.ShowNotification;
 import pl.kostro.expensesystem.ui.views.main.MainView;
 import pl.kostro.expensesystem.utils.msg.Msg;
 
-@Route("account")
+@Route(value = "account", layout = MainView.class)
 public class AccountView extends AccountDesign implements BeforeEnterObserver {
 
   private Logger logger = LogManager.getLogger();
@@ -87,12 +87,16 @@ public class AccountView extends AccountDesign implements BeforeEnterObserver {
   public void beforeEnter(BeforeEnterEvent event) {
     logger.info("Enter");
     loggedUser = VaadinSession.getCurrent().getAttribute(RealUserEntity.class);
-    MainView menuView = ((ExpenseSystemUI) getUI().get()).getMainView();
-    menuView.setActiveView("account");
     usernameField.setReadOnly(false);
     usernameField.setValue(loggedUser.getName());
     usernameField.setReadOnly(true);
     emailField.setValue(loggedUser.getEmail());
+  }
+
+  @Override
+  protected void onAttach(AttachEvent event) {
+    super.onAttach(event);
+    MainView.getCurrent().setActiveView("account");
   }
 
 }

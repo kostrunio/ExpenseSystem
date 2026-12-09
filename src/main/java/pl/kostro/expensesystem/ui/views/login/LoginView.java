@@ -2,6 +2,7 @@ package pl.kostro.expensesystem.ui.views.login;
 
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.button.Button;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +14,7 @@ import pl.kostro.expensesystem.ui.notification.ShowNotification;
 import pl.kostro.expensesystem.utils.msg.Msg;
 
 @Slf4j
+@Route("login")
 public class LoginView extends LoginDesign {
   
   private RealUserService rus;
@@ -35,7 +37,7 @@ public class LoginView extends LoginDesign {
 //        loginForm.getLoginButton().setEnabled(true);
       } else {
         VaadinSession.getCurrent().setAttribute(RealUserEntity.class, loggedUser);
-        ((ExpenseSystemUI) getUI().get()).updateContent();
+        ExpenseSystemUI.navigateAfterLogin();
       }
     } catch (Exception e) {
       e.printStackTrace();

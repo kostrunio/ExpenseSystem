@@ -2,15 +2,18 @@ package pl.kostro.expensesystem.ui.views.main;
 
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.AttachEvent;
+import com.vaadin.flow.component.ComponentUtil;
+import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.UI;
+import com.vaadin.flow.router.RouterLayout;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.RealUserEntity;
 import pl.kostro.expensesystem.model.service.RealUserService;
-import pl.kostro.expensesystem.ui.ExpenseSystemUI;
 import pl.kostro.expensesystem.ui.views.account.AccountView;
 import pl.kostro.expensesystem.ui.views.expense.ExpenseView;
 import pl.kostro.expensesystem.ui.views.settingsPage.AddSheetDialog;
@@ -20,7 +23,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Slf4j
-public class MainView extends MainDesign {
+public class MainView extends MainDesign implements RouterLayout {
 
   private final RealUserService rus;
   
@@ -57,7 +60,27 @@ public class MainView extends MainDesign {
     viewButtons.put(accountButton.getText(), accountButton);
     viewButtons.put(logoutButton.getText(), logoutButton);
 
-    ((ExpenseSystemUI) getUI().get()).setMainView(this);
+  }
+
+  @Override
+  protected void onAttach(AttachEvent event) {
+    super.onAttach(event);
+    ComponentUtil.setData(event.getUI(), MainView.class, this);
+  }
+
+  public static MainView getCurrent() {
+    return ComponentUtil.getData(UI.getCurrent(), MainView.class);
+  }
+
+  @Override
+  public void showRouterLayoutContent(HasElement content) {
+    ComponentUtil.setData(UI.getCurrent(), MainView.class, this);
+    contentLayout.getElement().appendChild(content.getElement());
+  }
+
+  @Override
+  public void removeRouterLayoutContent(HasElement content) {
+    content.getElement().removeFromParent();
   }
 
   private void setLabels() {

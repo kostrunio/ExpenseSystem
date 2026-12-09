@@ -11,7 +11,7 @@ import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.RealUserEntity;
 import pl.kostro.expensesystem.model.service.ExpenseSheetService;
 import pl.kostro.expensesystem.model.service.RealUserService;
-import pl.kostro.expensesystem.ui.ExpenseSystemUI;
+import pl.kostro.expensesystem.ui.views.main.MainView;
 import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditListener;
 import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditPasswordDialog;
 import pl.kostro.expensesystem.ui.views.settingsPage.ExpenseSheetEditDialog;
@@ -42,13 +42,13 @@ public class SettingsView extends SettingsDesign implements ExpenseSheetEditList
       if (loggedUser.getDefaultExpenseSheet() == null && !loggedUser.getExpenseSheetList().isEmpty())
         rus.setDefaultExpenseSheet(loggedUser, loggedUser.getExpenseSheetList().get(0));
       VaadinSession.getCurrent().setAttribute(ExpenseSheetEntity.class, null);
-      ((ExpenseSystemUI)getUI().get()).getMainView().refresh();
+      MainView.getCurrent().refresh();
       UI.getCurrent().navigate("");
     });
     dialog.open();
   };
 
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> backClick = event -> ((ExpenseSystemUI) getUI().get()).updateContent();
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> backClick = event -> UI.getCurrent().navigate("");
 
   public SettingsView() {
     eshs = AppCtxProvider.getBean(ExpenseSheetService.class);
@@ -102,7 +102,7 @@ public class SettingsView extends SettingsDesign implements ExpenseSheetEditList
   public void expenseSheetNameEdited(String nameName) {
     expenseSheet.setName(nameName);
     eshs.merge(expenseSheet);
-    ((ExpenseSystemUI)getUI().get()).getMainView().refresh();
+    MainView.getCurrent().refresh();
     titleLabel.setText(nameName);
   }
 
