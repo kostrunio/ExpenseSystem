@@ -74,7 +74,7 @@ public class SettingsDesign extends VerticalLayout {
 
   private Component createCategoryPanel() {
     categoryPanel.setWidth("355px");
-    categoryPanel.setHeight("100%");
+    categoryPanel.setHeightFull();
     categoryLayout.setSizeFull();
     categoryLayout.add(createCategoryGrid(), createCategoryButtonLayout());
     categoryPanel.add(categoryLayout);
@@ -87,7 +87,7 @@ public class SettingsDesign extends VerticalLayout {
   }
 
   private Component createCategoryButtonLayout() {
-    categoryButtonLayout.setWidth("100%");
+    categoryButtonLayout.setWidthFull();
     addCategoryButton.setIcon(VaadinIcon.PLUS.create());
     addCategoryButton.setClassName("icon-only borderless");
     moveUpCategoryButton.setIcon(VaadinIcon.ARROW_UP.create());
@@ -102,7 +102,7 @@ public class SettingsDesign extends VerticalLayout {
 
   private Component createRealUserPanel() {
     realUserPanel.setWidth("355px");
-    realUserPanel.setHeight("100%");
+    realUserPanel.setHeightFull();
     realUserLayout.setSizeFull();
     realUserLayout.add(createRealUserGrid(), createRealUserButtonLayout());
     realUserPanel.add(realUserLayout);
@@ -115,7 +115,7 @@ public class SettingsDesign extends VerticalLayout {
   }
 
   private Component createRealUserButtonLayout() {
-    realUserButtonLayout.setWidth("100%");
+    realUserButtonLayout.setWidthFull();
     addRealUserButton.setIcon(VaadinIcon.PLUS.create());
     addRealUserButton.setClassName("icon-only borderless");
     deleteRealUserButton.setIcon(VaadinIcon.MINUS.create());
@@ -126,7 +126,7 @@ public class SettingsDesign extends VerticalLayout {
 
   private Component createUserPanel() {
     userPanel.setWidth("355px");
-    userPanel.setHeight("100%");
+    userPanel.setHeightFull();
     userLayout.setSizeFull();
     userLayout.add(createUserGrid(), createUserButtonLayout());
     userPanel.add(userLayout);
@@ -139,7 +139,7 @@ public class SettingsDesign extends VerticalLayout {
   }
 
   private Component createUserButtonLayout() {
-    userButtonLayout.setWidth("100%");
+    userButtonLayout.setWidthFull();
     addUserButton.setIcon(VaadinIcon.PLUS.create());
     addUserButton.setClassName("icon-only borderless");
     deleteUserButton.setIcon(VaadinIcon.MINUS.create());

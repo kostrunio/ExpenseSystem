@@ -50,7 +50,7 @@ public class MainDesign extends HorizontalLayout {
 
   private Component createMenuTitleLayout() {
     menuTitleLayout.setClassName("valo-menu-title");
-    menuTitleLayout.setWidth("100%");
+    menuTitleLayout.setWidthFull();
     titleLabel.getElement().setProperty("innerHTML", "<strong>Expense</strong> Application");
     menuTitleLayout.add(titleLabel);
     menuTitleLayout.setVerticalComponentAlignment(Alignment.CENTER, titleLabel);

@@ -26,7 +26,7 @@ public class MonthDesign extends HorizontalLayout {
   protected UserLimitSumLeftGrid userLimitTable = new UserLimitSumLeftGrid();
 
   public MonthDesign() {
-    setHeight("100%");
+    setHeightFull();
     add(createCalendarLayout(), createSummaryLayout());
     setFlexGrow(1, calendarLayout);
   }
@@ -35,7 +35,7 @@ public class MonthDesign extends HorizontalLayout {
     calendarLayout.setSpacing(false);
     calendarLayout.setMargin(false);
     monthCalendar.setWidth("710px");
-    monthCalendar.setHeight("100%");
+    monthCalendar.setHeightFull();
     calendarLayout.add(createNavigationLayout(), monthCalendar);
     calendarLayout.setHorizontalComponentAlignment(Alignment.CENTER, navigationLayout);
     calendarLayout.setHorizontalComponentAlignment(Alignment.CENTER, monthCalendar);
@@ -43,7 +43,7 @@ public class MonthDesign extends HorizontalLayout {
   }
 
   private Component createNavigationLayout() {
-    navigationLayout.setWidth("100%");
+    navigationLayout.setWidthFull();
     previousMonthButton.setIcon(VaadinIcon.ARROW_LEFT.create());
     previousMonthButton.setClassName("icon-only borderless");
 //    thisMonthField.setWidth("180px");

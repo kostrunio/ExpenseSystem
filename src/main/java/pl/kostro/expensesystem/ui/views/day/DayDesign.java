@@ -60,7 +60,7 @@ public class DayDesign extends VerticalLayout {
 
   private Component createDayLayout() {
     dayLayout.setClassName("day-layout");
-    dayLayout.setWidth("100%");
+    dayLayout.setWidthFull();
     dayLayout.add(createCategoryListPanel(), createExpenseListPanel());
     return dayLayout;
   }
@@ -78,7 +78,7 @@ public class DayDesign extends VerticalLayout {
   }
 
   private Component createCategoryGrid() {
-    categoryGrid.setWidth("100%");
+    categoryGrid.setWidthFull();
     categoryGrid.setClassName("category-grid");
     return categoryGrid;
   }
@@ -109,7 +109,7 @@ public class DayDesign extends VerticalLayout {
     expenseGrid.setClassName("expense-grid");
     expenseGrid.setSpacing(true);
     expenseGrid.setMargin(true);
-    expenseGrid.setWidth("100%");
+    expenseGrid.setWidthFull();
     return expenseGrid;
   }
 
@@ -128,19 +128,19 @@ public class DayDesign extends VerticalLayout {
 
   private Component createUserCombo() {
     userCombo.setClassName("add-expense-field");
-    userCombo.setWidth("100%");
+    userCombo.setWidthFull();
     return userCombo;
   }
 
   private Component createFormulaField() {
     formulaField.setClassName("add-expense-field");
-    formulaField.setWidth("100%");
+    formulaField.setWidthFull();
     return formulaField;
   }
 
   private Component createCommentCombo() {
     commentCombo.setClassName("add-expense-field");
-    commentCombo.setWidth("100%");
+    commentCombo.setWidthFull();
     return categoryLabel;
   }
 

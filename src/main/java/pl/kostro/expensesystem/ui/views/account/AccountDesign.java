@@ -29,14 +29,14 @@ public class AccountDesign extends VerticalLayout {
     titleLabel.addClassName("colored");
     usernameField.setEnabled(false);
     usernameField.setClassName("username-field");
-    usernameField.setWidth("100%");
+    usernameField.setWidthFull();
     usernameField.setReadOnly(true);
     add(titleLabel, usernameField, createPanelsLayout());
   }
 
   private Component createPanelsLayout() {
     Div layout = new Div();
-    layout.setWidth("100%");
+    layout.setWidthFull();
     layout.add(createEmailPanel(), createPasswordPanel());
     return layout;
   }
@@ -45,14 +45,14 @@ public class AccountDesign extends VerticalLayout {
     emailPanel.setTitle("Adres e-mail");
     emailPanel.addClassName("email-panel");
     VerticalLayout layout = new VerticalLayout();
-    emailField.setWidth("100%");
+    emailField.setWidthFull();
     emailField2.setEnabled(false);
-    emailField2.setWidth("100%");
+    emailField2.setWidthFull();
     emailField2.setTooltipText("W celu zmiany adresu, wpisz nowy powyżej i tutaj.");
     emailField2.setPlaceholder("W celu zmiany adresu, wpisz nowy powyżej i tutaj.");
     saveEmailButton.setEnabled(false);
     saveEmailButton.setClassName("friendly");
-    saveEmailButton.setWidth("100%");
+    saveEmailButton.setWidthFull();
     layout.add(emailField, emailField2, saveEmailButton);
     layout.setHorizontalComponentAlignment(Alignment.START, saveEmailButton);
     emailPanel.add(layout);
@@ -63,14 +63,14 @@ public class AccountDesign extends VerticalLayout {
     passwordPanel.setTitle("Hasło");
     passwordPanel.addClassName("password-panel");
     VerticalLayout layout = new VerticalLayout();
-    oldPasswordField.setWidth("100%");
+    oldPasswordField.setWidthFull();
     newPasswordField.setEnabled(false);
-    newPasswordField.setWidth("100%");
+    newPasswordField.setWidthFull();
     newPasswordField2.setEnabled(false);
-    newPasswordField2.setWidth("100%");
+    newPasswordField2.setWidthFull();
     savePasswordButton.setEnabled(false);
     savePasswordButton.setClassName("friendly");
-    savePasswordButton.setWidth("100%");
+    savePasswordButton.setWidthFull();
     layout.add(oldPasswordField, newPasswordField, newPasswordField2, savePasswordButton);
     layout.setHorizontalComponentAlignment(Alignment.START, savePasswordButton);
     passwordPanel.add(layout);

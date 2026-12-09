@@ -23,7 +23,7 @@ public class UserSummaryDesign extends VerticalLayout {
 
   private Component createActionPanel() {
     actionPanel.setSizeUndefined();
-    actionsLayout.setWidth("100%");
+    actionsLayout.setWidthFull();
     actionsLayout.setMargin(true);
     actionsLayout.add(userBox);
     actionPanel.add(actionsLayout);

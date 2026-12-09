@@ -23,7 +23,7 @@ public class LoginDesign extends Div {
 
   public LoginDesign() {
     setClassName("login-screen");
-    setWidth("100%");
+    setWidthFull();
     add(createCenteringLayout(), createLoginInformation());
   }
 
@@ -54,12 +54,12 @@ public class LoginDesign extends Div {
 
   private Component createButtons() {
     buttons.setSpacing(false);
-    buttons.setWidth("100%");
+    buttons.setWidthFull();
     signIn.setEnabled(false);
     signIn.setClassName("borderless-colored");
-    signIn.setWidth("100%");
+    signIn.setWidthFull();
     signUp.setClassName("borderless");
-    signUp.setWidth("100%");
+    signUp.setWidthFull();
     buttons.add(signIn, signUp);
     buttons.setVerticalComponentAlignment(Alignment.CENTER, signUp);
     return buttons;
@@ -67,7 +67,7 @@ public class LoginDesign extends Div {
 
   private Component createLoginInformation() {
     loginInformation.setClassName("login-information");
-    loginInfoText.setWidth("100%");
+    loginInfoText.setWidthFull();
     loginInformation.add(loginInfoText);
     return loginInformation;
   }

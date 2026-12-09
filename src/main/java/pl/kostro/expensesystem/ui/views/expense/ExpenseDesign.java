@@ -122,7 +122,7 @@ public class ExpenseDesign extends Card {
     filterButton.setIcon(VaadinIcon.FILTER.create());
     filterButton.addThemeVariants(ButtonVariant.LUMO_ICON);
     filterButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
-    filterButton.setText(Msg.get("expense.filter"));
+    filterButton.setTooltipText(Msg.get("expense.filter"));
 
     menuLayout.add(filterButton);
     menuLayout.setVerticalComponentAlignment(Alignment.CENTER, filterButton);
@@ -132,7 +132,7 @@ public class ExpenseDesign extends Card {
     tableButton.setIcon(VaadinIcon.TABLE.create());
     tableButton.addThemeVariants(ButtonVariant.LUMO_ICON);
     tableButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
-    tableButton.setText(Msg.get("expense.find"));
+    tableButton.setTooltipText(Msg.get("expense.find"));
 
     menuLayout.add(tableButton);
     menuLayout.setVerticalComponentAlignment(Alignment.CENTER, tableButton);
@@ -142,7 +142,7 @@ public class ExpenseDesign extends Card {
     userSummaryButton.setIcon(VaadinIcon.FILE_TREE_SMALL.create());
     userSummaryButton.addThemeVariants(ButtonVariant.LUMO_ICON);
     userSummaryButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
-    userSummaryButton.setText(Msg.get("expense.userSummary"));
+    userSummaryButton.setTooltipText(Msg.get("expense.userSummary"));
 
     menuLayout.add(userSummaryButton);
     menuLayout.setVerticalComponentAlignment(Alignment.CENTER, userSummaryButton);
