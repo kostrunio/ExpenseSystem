@@ -73,7 +73,7 @@ public class SettingsDesign extends VerticalLayout {
   }
 
   private Component createCategoryPanel() {
-    categoryPanel.setWidth("355px");
+    categoryPanel.setWidth("33%");
     categoryPanel.setHeightFull();
     categoryLayout.setSizeFull();
     categoryLayout.add(createCategoryGrid(), createCategoryButtonLayout());
@@ -101,7 +101,7 @@ public class SettingsDesign extends VerticalLayout {
   }
 
   private Component createRealUserPanel() {
-    realUserPanel.setWidth("355px");
+    realUserPanel.setWidth("33%");
     realUserPanel.setHeightFull();
     realUserLayout.setSizeFull();
     realUserLayout.add(createRealUserGrid(), createRealUserButtonLayout());
@@ -125,7 +125,7 @@ public class SettingsDesign extends VerticalLayout {
   }
 
   private Component createUserPanel() {
-    userPanel.setWidth("355px");
+    userPanel.setWidth("33%");
     userPanel.setHeightFull();
     userLayout.setSizeFull();
     userLayout.add(createUserGrid(), createUserButtonLayout());

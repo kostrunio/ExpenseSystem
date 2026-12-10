@@ -1,6 +1,9 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.Focusable;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.grid.editor.EditorCloseListener;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.data.selection.SelectionListener;
 import com.vaadin.flow.server.VaadinSession;
@@ -39,7 +42,7 @@ public class UserLimitSettingGrid extends Grid<UserLimitEntity> implements Setti
 
   private final SelectionListener<Grid<UserLimitEntity>, UserLimitEntity> itemSelected = event -> deleteUserLimitButton.setEnabled(!event.getAllSelectedItems().isEmpty());
   private final EditorOpenListener<UserLimitEntity> editorOpen = event -> binder.setBean(event.getItem());
-  private final EditorSaveListener<UserLimitEntity> saveUserLimit = event -> {
+  private final EditorCloseListener<UserLimitEntity> saveUserLimit = event -> {
     uls.merge(event.getItem());
     refreshValues();
   };
@@ -50,6 +53,7 @@ public class UserLimitSettingGrid extends Grid<UserLimitEntity> implements Setti
     dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeUserQuestion"), getItem().getUser().getName()));
     dialog.setConfirmText(Msg.get("settingsPage.removeUserYes"));
     dialog.setCancelText(Msg.get("settingsPage.removeUserNo"));
+    dialog.setCancelable(true);
     dialog.addConfirmListener(confirmEvent -> {
       ExpenseSheetEntity expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
       UserLimitEntity userLimit = getItem();
@@ -65,6 +69,7 @@ public class UserLimitSettingGrid extends Grid<UserLimitEntity> implements Setti
     uls = AppCtxProvider.getBean(UserLimitService.class);
     expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
 
+    getEditor().setBinder(binder);
     Binder.Binding<UserLimitEntity, String> limitBinder = binder.forField(limitField)
         .bind(userLimit -> userLimit.getLimit().toString(), (userLimit, value) -> userLimit.setLimit(new BigDecimal(value.replaceAll(",", "."))));
     Binder.Binding<UserLimitEntity, String> orderBinder = binder.forField(orderField)
@@ -74,24 +79,28 @@ public class UserLimitSettingGrid extends Grid<UserLimitEntity> implements Setti
     
     addColumn(item -> item.getUser().getName())
       .setHeader(Msg.get("settingsPage.userName"));
-//      .setEditorComponent(new TextField(), UserLimitEntity::setUser);
     addColumn(UserLimitEntity::getLimit)
-      .setHeader(Msg.get("settingsPage.userLimit"));
-//      .setEditorBinding(limitBinder);
+      .setHeader(Msg.get("settingsPage.userLimit"))
+      .setEditorComponent(limitField);
     addColumn(UserLimitEntity::getOrder)
-      .setHeader(Msg.get("settingsPage.userOrder"));
-//      .setEditorBinding(orderBinder);
+      .setHeader(Msg.get("settingsPage.userOrder"))
+      .setEditorComponent(orderField);
     addColumn(UserLimitEntity::isContinuousSummary)
-      .setHeader(Msg.get("settingsPage.userContinuous"));
-//      .setEditorBinding(continuousBinder);
+      .setHeader(Msg.get("settingsPage.userContinuous"))
+      .setEditorComponent(continuousField);
 
     addSelectionListener(itemSelected);
 
-//    getEditor().setEnabled(true);
-//    getEditor().setSaveCaption(Msg.get("settingsPage.userSave"));
-//    getEditor().setCancelCaption(Msg.get("settingsPage.userCancel"));
     getEditor().addOpenListener(editorOpen);
-    getEditor().addSaveListener(saveUserLimit);
+    getEditor().addCloseListener(saveUserLimit);
+
+    addItemDoubleClickListener(e -> {
+      getEditor().editItem(e.getItem());
+      Component editorComponent = e.getColumn().getEditorComponent();
+      if (editorComponent instanceof Focusable) {
+        ((Focusable) editorComponent).focus();
+      }
+    });
   }
 
   public void setAddUserLimitButton(Button button) {

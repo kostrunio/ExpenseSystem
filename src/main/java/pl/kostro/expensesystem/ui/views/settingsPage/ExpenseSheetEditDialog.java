@@ -65,12 +65,12 @@ public class ExpenseSheetEditDialog extends Dialog {
     footer.setWidth(100.0f, Unit.PERCENTAGE);
 
     Button cancel = new Button(Msg.get("expenseSheet.cancel"));
-    cancel.addClickShortcut(Key.ESCAPE, null);
+    cancel.addClickShortcut(Key.ESCAPE);
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("expenseSheet.save"));
     save.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
-    save.addClickShortcut(Key.ENTER, null);
+    save.addClickShortcut(Key.ENTER);
     save.addClickListener(saveClicked);
 
     footer.add(cancel, save);

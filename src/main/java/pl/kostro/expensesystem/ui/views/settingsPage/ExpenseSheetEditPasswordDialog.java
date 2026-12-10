@@ -1,6 +1,5 @@
 package pl.kostro.expensesystem.ui.views.settingsPage;
 
-// import com.vaadin.event.ShortcutAction.KeyCode;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.ModalityMode;
 import com.vaadin.flow.component.Unit;
@@ -14,8 +13,6 @@ import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-// import com.vaadin.ui.Window;
-// import com.vaadin.ui.themes.ValoTheme;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.ui.notification.ShowNotification;
@@ -84,12 +81,12 @@ public class ExpenseSheetEditPasswordDialog extends Dialog {
     footer.setWidth(100.0f, Unit.PERCENTAGE);
 
     Button cancel = new Button(Msg.get("expenseSheet.cancel"));
-    cancel.addClickShortcut(Key.ESCAPE, null);
+    cancel.addClickShortcut(Key.ESCAPE);
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("expenseSheet.save"));
     save.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
-    save.addClickShortcut(Key.ENTER, null);
+    save.addClickShortcut(Key.ENTER);
     save.addClickListener(saveClicked);
 
     footer.add(cancel, save);

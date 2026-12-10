@@ -88,12 +88,12 @@ public class AddRealUserDialog extends Dialog {
     footer.setWidth(100.0f, Unit.PERCENTAGE);
 
     Button cancel = new Button(Msg.get("newRealUser.cancel"));
-    cancel.addClickShortcut(Key.ESCAPE, null);
+    cancel.addClickShortcut(Key.ESCAPE);
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("newRealUser.save"));
-    save.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
-    save.addClickShortcut(Key.ENTER, null);
+    save.addThemeVariants(ButtonVariant.PRIMARY);
+    save.addClickShortcut(Key.ENTER);
     save.addClickListener(saveClicked);
 
     footer.add(cancel, save);

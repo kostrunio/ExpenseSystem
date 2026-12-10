@@ -93,12 +93,12 @@ public class AddSheetDialog extends Dialog {
     footer.setWidth(100.0f, Unit.PERCENTAGE);
 
     Button cancel = new Button(Msg.get("newSheet.cancel"));
-    cancel.addClickShortcut(Key.ESCAPE, null);
+    cancel.addClickShortcut(Key.ESCAPE);
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("newSheet.save"));
-    save.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
-    save.addClickShortcut(Key.ENTER, null);
+    save.addThemeVariants(ButtonVariant.PRIMARY);
+    save.addClickShortcut(Key.ENTER);
     save.addClickListener(saveClicked);
 
     footer.add(cancel, save);

@@ -53,6 +53,7 @@ public class ExpenseForm extends ExpenseFormDesign {
     dialog.setText(Msg.get("expensForm.removeQuestion"));
     dialog.setConfirmText(Msg.get("expensForm.removeYes"));
     dialog.setCancelText(Msg.get("expensForm.removeNo"));
+    dialog.setCancelable(true);
     dialog.addConfirmListener(confirmEvent -> {
       eshts.removeExpense(expense, expenseSheet);
       es.remove(expense);

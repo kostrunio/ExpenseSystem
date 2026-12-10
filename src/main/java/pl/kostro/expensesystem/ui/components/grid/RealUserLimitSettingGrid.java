@@ -1,6 +1,10 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.Focusable;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.grid.editor.EditorCloseListener;
+import com.vaadin.flow.component.grid.editor.EditorSaveListener;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.data.selection.SelectionListener;
 import com.vaadin.flow.server.VaadinSession;
@@ -9,7 +13,6 @@ import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.grid.editor.EditorOpenListener;
-import com.vaadin.flow.component.grid.editor.EditorSaveListener;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
@@ -36,7 +39,7 @@ public class RealUserLimitSettingGrid extends Grid<UserLimitEntity> implements S
 
   private final SelectionListener<Grid<UserLimitEntity>, UserLimitEntity> itemSelected = event -> deleteUserLimitButton.setEnabled(!event.getAllSelectedItems().isEmpty());
   private final EditorOpenListener<UserLimitEntity> editorOpen = event -> binder.setBean(event.getItem());
-  private final EditorSaveListener<UserLimitEntity> saveRealUserLimit = event -> {
+  private final EditorCloseListener<UserLimitEntity> saveRealUserLimit = event -> {
     uls.merge(event.getItem());
     refreshValues();
   };
@@ -47,6 +50,7 @@ public class RealUserLimitSettingGrid extends Grid<UserLimitEntity> implements S
     dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeRealUserQuestion"), getItem().getUser().getName()));
     dialog.setConfirmText(Msg.get("settingsPage.removeRealUserYes"));
     dialog.setCancelText(Msg.get("settingsPage.removeRealUserNo"));
+    dialog.setCancelable(true);
     dialog.addConfirmListener(confirmEvent -> {
       if (expenseSheet.getOwner().equals(getItem().getUser())) {
         ShowNotification.removeOwnerProblem();
@@ -68,35 +72,39 @@ public class RealUserLimitSettingGrid extends Grid<UserLimitEntity> implements S
     TextField limitField = new TextField();
     TextField orderField = new TextField();
     TextField continuousField = new TextField();
-    
-    Binder.Binding<UserLimitEntity, String> limitBinder = binder.forField(limitField)
+
+    getEditor().setBinder(binder);
+    binder.forField(limitField)
         .bind(userLimit -> userLimit.getLimit().toString(), (userLimit, value) -> userLimit.setLimit(new BigDecimal(value.replaceAll(",", "."))));
-    Binder.Binding<UserLimitEntity, String> orderBinder = binder.forField(orderField)
+    binder.forField(orderField)
         .bind(userLimit -> userLimit.getOrder()+"", (userLimit, value) -> userLimit.setOrder(Integer.parseInt(value)));
-    Binder.Binding<UserLimitEntity, String> continuousBinder = binder.forField(continuousField)
+    binder.forField(continuousField)
             .bind(userLimit -> userLimit.isContinuousSummary()+"", (userLimit, value) -> userLimit.setContinuousSummary(Boolean.parseBoolean(value)));
     
     addColumn(item -> item.getUser().getName())
       .setHeader(Msg.get("settingsPage.realUserName"));
-//      .setEditorComponent(new TextField(), UserLimitEntity::setUser)
-//      .setEditable(false);
     addColumn(UserLimitEntity::getLimit)
-      .setHeader(Msg.get("settingsPage.realUserLimit"));
-//      .setEditorBinding(limitBinder);
+      .setHeader(Msg.get("settingsPage.realUserLimit"))
+      .setEditorComponent(limitField);
     addColumn(UserLimitEntity::getOrder)
-      .setHeader(Msg.get("settingsPage.realUserOrder"));
-//      .setEditorBinding(orderBinder);
+      .setHeader(Msg.get("settingsPage.realUserOrder"))
+      .setEditorComponent(orderField);
     addColumn(UserLimitEntity::isContinuousSummary)
-      .setHeader(Msg.get("settingsPage.realUserContinuous"));
-//      .setEditorBinding(continuousBinder);
+      .setHeader(Msg.get("settingsPage.realUserContinuous"))
+      .setEditorComponent(continuousField);
 
     addSelectionListener(itemSelected);
 
-//    getEditor().setEnabled(true);
-//    getEditor().setSaveCaption(Msg.get("settingsPage.realUserSave"));
-//    getEditor().setCancelCaption(Msg.get("settingsPage.realUserCancel"));
     getEditor().addOpenListener(editorOpen);
-    getEditor().addSaveListener(saveRealUserLimit);
+    getEditor().addCloseListener(saveRealUserLimit);
+
+    addItemDoubleClickListener(e -> {
+      getEditor().editItem(e.getItem());
+      Component editorComponent = e.getColumn().getEditorComponent();
+      if (editorComponent instanceof Focusable) {
+        ((Focusable) editorComponent).focus();
+      }
+    });
   }
 
   public void setAddUserLimitButton(Button button) {

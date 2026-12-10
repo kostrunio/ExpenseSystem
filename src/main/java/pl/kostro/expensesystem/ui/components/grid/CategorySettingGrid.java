@@ -1,6 +1,9 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.Focusable;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
+import com.vaadin.flow.component.grid.editor.EditorCloseListener;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.data.selection.SelectionListener;
 import com.vaadin.flow.server.VaadinSession;
@@ -42,7 +45,7 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
     deleteCategoryButton.setEnabled(!event.getAllSelectedItems().isEmpty());
   };
   private final EditorOpenListener<CategoryEntity> editorOpen = event -> binder.setBean(event.getItem());
-  private final EditorSaveListener<CategoryEntity> saveCategory = event -> cs.save(event.getItem());
+  private final EditorCloseListener<CategoryEntity> saveCategory = event -> cs.save(event.getItem());
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> addCategoryClicked = event -> new AddCategoryDialog(CategorySettingGrid.this).open();
   private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> moveUpClicked = event -> {
     expenseSheet = eshs.moveCategoryUp(expenseSheet, getItem());
@@ -58,6 +61,7 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
     dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeCategoryQuestion"), getItem().getName()));
     dialog.setConfirmText(Msg.get("settingsPage.removeCategoryYes"));
     dialog.setCancelText(Msg.get("settingsPage.removeCategoryNo"));
+    dialog.setCancelable(true);
     dialog.addConfirmListener(confirmEvent -> {
       CategoryEntity category = getItem();
       eshs.removeCategory(category, expenseSheet);
@@ -75,23 +79,28 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
     ComboBox<BigDecimal> multiplierField = new ComboBox<>();
     multiplierField.setRequired(false);
     multiplierField.setItems(new BigDecimal("-1"), new BigDecimal("1"));
-    
-    Binder.Binding<CategoryEntity, BigDecimal> multiplierBinder = binder.bind(multiplierField, CategoryEntity::getMultiplier, CategoryEntity::setMultiplier);
+
+    getEditor().setBinder(binder);
+    binder.forField(multiplierField).bind(CategoryEntity::getMultiplier, CategoryEntity::setMultiplier);
     
     addColumn(CategoryEntity::getName)
       .setHeader(Msg.get("settingsPage.categoryName"));
-//      .setEditorComponent(new TextField(), CategoryEntity::setName);
     addColumn(CategoryEntity::getMultiplier)
-      .setHeader(Msg.get("settingsPage.categoryMultiplier"));
-//      .setEditorBinding(multiplierBinder);
+      .setHeader(Msg.get("settingsPage.categoryMultiplier"))
+      .setEditorComponent(multiplierField);
 
     addSelectionListener(itemSelected);
-    
-//    getEditor().setEnabled(true);
-//    getEditor().setSaveCaption(Msg.get("settingsPage.categorySave"));
-//    getEditor().setCancelCaption(Msg.get("settingsPage.categoryCancel"));
+
     getEditor().addOpenListener(editorOpen);
-    getEditor().addSaveListener(saveCategory);
+    getEditor().addCloseListener(saveCategory);
+
+    addItemDoubleClickListener(e -> {
+      getEditor().editItem(e.getItem());
+      Component editorComponent = e.getColumn().getEditorComponent();
+      if (editorComponent instanceof Focusable) {
+        ((Focusable) editorComponent).focus();
+      }
+    });
   }
 
   public void setAddCategoryButton(Button button) {

@@ -34,6 +34,7 @@ public class SettingsView extends SettingsDesign implements ExpenseSheetEditList
     dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeSheetQuestion"), expenseSheet.getName()));
     dialog.setConfirmText(Msg.get("settingsPage.removeSheetYes"));
     dialog.setCancelText(Msg.get("settingsPage.removeSheetNo"));
+    dialog.setCancelable(true);
     dialog.addConfirmListener(confirmEvent -> {
       rus.removeExpenseSheetFromUsers(expenseSheet);
       eshs.removeExpenseSheet(expenseSheet);

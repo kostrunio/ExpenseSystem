@@ -1,5 +1,7 @@
 package pl.kostro.expensesystem.ui.views.userSummary;
 
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.Focusable;
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.server.VaadinSession;
@@ -49,21 +51,27 @@ public class UserSummaryView extends UserSummaryDesign {
     userBox.setItems(expenseSheet.getUserLimitList());
     userBox.addValueChangeListener(userChanged);
 
+    userSummaryGrid.getEditor().setBinder(binder);
     Binder.Binding<UserSummaryEntity, String> limitBinder = binder.forField(limitField)
         .bind(userSummary -> userSummary.getLimit().toString(), (userSummary, value) -> userSummary.setLimit(new BigDecimal(value.replaceAll(",", "."))));
     Binder.Binding<UserSummaryEntity, String> sumBinder = binder.forField(sumField)
         .bind(userSummary -> userSummary.getSum()+"", (userLimit, value) -> userLimit.setSum(new BigDecimal(value.replaceAll(",", "."))));
 
-//    userSummaryGrid.getColumnByKey("limit").setEditorBinding(limitBinder);
-//    userSummaryGrid.getColumnByKey("sum").setEditorBinding(sumBinder);
-//    userSummaryGrid.getEditor().setEnabled(true);
-//    userSummaryGrid.getEditor().setSaveCaption(Msg.get("userSummary.userSave"));
-//    userSummaryGrid.getEditor().setCancelCaption(Msg.get("userSummary.userCancel"));
+    userSummaryGrid.getColumnByKey("limit").setEditorComponent(limitField);
+    userSummaryGrid.getColumnByKey("sum").setEditorComponent(sumField);
     userSummaryGrid.getEditor().addOpenListener(editorOpen);
     userSummaryGrid.getEditor().addSaveListener(saveUserLimit);
     userSummaryGrid.setItems(expenseSheet.getUserLimitList().stream()
         .flatMap(userLimit -> userLimit.getUserSummaryList().stream())
         .toList());
+
+    userSummaryGrid.addItemDoubleClickListener(e -> {
+      userSummaryGrid.getEditor().editItem(e.getItem());
+      Component editorComponent = e.getColumn().getEditorComponent();
+      if (editorComponent instanceof Focusable) {
+        ((Focusable) editorComponent).focus();
+      }
+    });
   }
 
   private void setLabels() {
