@@ -42,7 +42,7 @@ public class TableDesign extends VerticalLayout {
 
   private Component createActionPanel() {
     actionPanel.setSizeUndefined();
-    actionsLayout.setSizeFull();
+    actionsLayout.setWidthFull();
     actionsLayout.setMargin(true);
     fromDateField.setWidth("144px");
     toDateField.setWidth("144px");
@@ -56,8 +56,9 @@ public class TableDesign extends VerticalLayout {
   private Component createWorkingLayout() {
     workingLayout.setSizeFull();
     expenseGrid.setSizeFull();
+    expenseForm.setWidth("18rem");
     workingLayout.add(expenseGrid, expenseForm);
-//    workingLayout.setFlexGrow(1, expenseGrid);
+    workingLayout.setFlexGrow(1, expenseGrid);
     workingLayout.setVerticalComponentAlignment(Alignment.CENTER, expenseForm);
     return workingLayout;
   }

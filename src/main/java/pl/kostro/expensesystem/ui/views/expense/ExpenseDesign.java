@@ -50,7 +50,7 @@ public class ExpenseDesign extends Card {
     addClassName("expense-design");
     setSizeFull();
     root = new VerticalLayout();
-    root.setSizeUndefined();
+    root.setSizeFull();
     root.setSpacing(false);
     root.setPadding(false);
     add(root);
@@ -93,6 +93,7 @@ public class ExpenseDesign extends Card {
     expenseLayout.add(buildMenus());
 
     mainView = new VerticalLayout();
+    mainView.setSizeFull();
     mainView.setMargin(false);
     mainView.setPadding(false);
     mainView.setSpacing(false);

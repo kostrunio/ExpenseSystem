@@ -44,6 +44,7 @@ public class CalendarConverter {
         event.setStart(date);
         event.setAllDay(true);
         event.setColor(ENTRY_COLORS.get(userLimitExpenseMap.getUserLimit().getOrder()-1));
+        event.setContrastColor("black");
         calendarEvents.add(event);
       }
     }
