@@ -1,6 +1,7 @@
 package pl.kostro.expensesystem.ui.views.expense;
 
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
 import com.vaadin.flow.component.button.Button;
@@ -21,7 +22,7 @@ public class ExpenseDesign extends Card {
   protected VerticalLayout root;
   
   protected HorizontalLayout header;
-  protected Span titleLabel;
+  protected H1 titleLabel;
   protected HorizontalLayout tools;
   protected Button editButton;
   protected Button chartButton;
@@ -51,6 +52,7 @@ public class ExpenseDesign extends Card {
     root = new VerticalLayout();
     root.setSizeUndefined();
     root.setSpacing(false);
+    root.setPadding(false);
     add(root);
   }
 
@@ -58,7 +60,7 @@ public class ExpenseDesign extends Card {
     header = new HorizontalLayout();
     header.setMargin(false);
 
-    titleLabel = new Span(name);
+    titleLabel = new H1(name);
     titleLabel.addClassName("h1");
     titleLabel.addClassName("no-margin");
     header.add(titleLabel);
@@ -73,26 +75,26 @@ public class ExpenseDesign extends Card {
   private Component buildEditButton() {
     editButton = new Button();
     editButton.setIcon(VaadinIcon.EDIT.create());
-    editButton.addThemeVariants(ButtonVariant.LUMO_ICON);
-    editButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+    editButton.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY);
     return editButton;
   }
   
   private Component buildChartButton() {
     chartButton = new Button();
     chartButton.setIcon(VaadinIcon.LINE_CHART.create());
-    chartButton.addThemeVariants(ButtonVariant.LUMO_ICON);
-    chartButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+    chartButton.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY);
     return chartButton;
   }
   
   protected Component buildContent() {
     expenseLayout = new VerticalLayout();
     expenseLayout.setMargin(false);
+    expenseLayout.setPadding(false);
     expenseLayout.add(buildMenus());
 
     mainView = new VerticalLayout();
     mainView.setMargin(false);
+    mainView.setPadding(false);
     mainView.setSpacing(false);
     expenseLayout.add(mainView);
 
@@ -103,6 +105,7 @@ public class ExpenseDesign extends Card {
     menusLayout = new VerticalLayout();
     menusLayout.addClassName("menus-layout");
     menusLayout.setMargin(false);
+    menusLayout.setPadding(false);
     menusLayout.add(buildYearMenu());
     menusLayout.add(buildMonthMenu());
     menusLayout.add(buildSearchLayout());
@@ -120,8 +123,7 @@ public class ExpenseDesign extends Card {
     // filterButton
     filterButton = new Button();
     filterButton.setIcon(VaadinIcon.FILTER.create());
-    filterButton.addThemeVariants(ButtonVariant.LUMO_ICON);
-    filterButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+    filterButton.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY);
     filterButton.setTooltipText(Msg.get("expense.filter"));
 
     menuLayout.add(filterButton);
@@ -130,8 +132,7 @@ public class ExpenseDesign extends Card {
     // findButton
     tableButton = new Button();
     tableButton.setIcon(VaadinIcon.TABLE.create());
-    tableButton.addThemeVariants(ButtonVariant.LUMO_ICON);
-    tableButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+    tableButton.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY);
     tableButton.setTooltipText(Msg.get("expense.find"));
 
     menuLayout.add(tableButton);
@@ -140,8 +141,7 @@ public class ExpenseDesign extends Card {
     // userSummaryBurron
     userSummaryButton = new Button();
     userSummaryButton.setIcon(VaadinIcon.FILE_TREE_SMALL.create());
-    userSummaryButton.addThemeVariants(ButtonVariant.LUMO_ICON);
-    userSummaryButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+    userSummaryButton.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY);
     userSummaryButton.setTooltipText(Msg.get("expense.userSummary"));
 
     menuLayout.add(userSummaryButton);

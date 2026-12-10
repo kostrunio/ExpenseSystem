@@ -5,6 +5,10 @@ vaadin-app-layout.main-app-layout {
   height: 100vh;
 }
 
+vaadin-app-layout.main-app-layout::part(navbar) {
+  background-color: var(--lumo-primary-color);
+}
+
 vaadin-app-layout.main-app-layout::part(drawer) {
   color: #fff;
 }

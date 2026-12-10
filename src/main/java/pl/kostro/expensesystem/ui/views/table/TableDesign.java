@@ -57,7 +57,7 @@ public class TableDesign extends VerticalLayout {
     workingLayout.setSizeFull();
     expenseGrid.setSizeFull();
     workingLayout.add(expenseGrid, expenseForm);
-    workingLayout.setFlexGrow(1, expenseGrid);
+//    workingLayout.setFlexGrow(1, expenseGrid);
     workingLayout.setVerticalComponentAlignment(Alignment.CENTER, expenseForm);
     return workingLayout;
   }

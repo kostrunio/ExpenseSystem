@@ -41,6 +41,7 @@ public class DayDesign extends VerticalLayout {
     setSizeFull();
     setSpacing(false);
     setMargin(false);
+    setPadding(false);
     add(createaNavigationLayout(), createDayLayout());
     setHorizontalComponentAlignment(Alignment.CENTER, navigationLayout);
   }
@@ -53,8 +54,7 @@ public class DayDesign extends VerticalLayout {
 
     navigationLayout.setMargin(true);
     navigationLayout.add(previousDayButton, thisDateField, nextDayButton);
-    navigationLayout.setVerticalComponentAlignment(Alignment.CENTER, previousDayButton);
-    navigationLayout.setVerticalComponentAlignment(Alignment.CENTER, thisDateField);
+    navigationLayout.setJustifyContentMode(JustifyContentMode.CENTER);
     return navigationLayout;
   }
 
@@ -71,6 +71,7 @@ public class DayDesign extends VerticalLayout {
 
     VerticalLayout layout = new VerticalLayout();
     layout.setMargin(false);
+    layout.setPadding(false);
     layout.add(createCategoryGrid(), backButton);
 
     categoryListPanel.add(layout);
@@ -116,6 +117,7 @@ public class DayDesign extends VerticalLayout {
   private Component createLayout() {
     VerticalLayout layout = new VerticalLayout();
     layout.setMargin(false);
+    layout.setPadding(false);
     layout.add(createAddExpenseLayout(), createNotifyCheckbox(), createSaveButton());
     return layout;
   }
@@ -141,7 +143,7 @@ public class DayDesign extends VerticalLayout {
   private Component createCommentCombo() {
     commentCombo.setClassName("add-expense-field");
     commentCombo.setWidthFull();
-    return categoryLabel;
+    return commentCombo;
   }
 
   private Component createNotifyCheckbox() {

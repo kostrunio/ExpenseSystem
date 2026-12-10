@@ -12,7 +12,6 @@ import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.AttachEvent;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
@@ -238,6 +237,7 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
     eshs.fetchExpenseList(expenseSheet);
     eshs.fetchUserLimitList(expenseSheet);
     VaadinSession.getCurrent().setAttribute(ExpenseSheetEntity.class, expenseSheet);
+    MainView.getCurrent().setActiveView("expenseSheet/" + expenseSheet.getId());
     if (expenseSheet.getSecretKey() == null) {
       expenseSheet.setSecretKey(loggedUser.getClearPassword());
       if (!expenseSheet.getUserLimitList().isEmpty()) {
@@ -256,14 +256,6 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
     if (mainView != null)
       mainView.removeAll();
     prepareView();
-  }
-
-  @Override
-  protected void onAttach(AttachEvent event) {
-    super.onAttach(event);
-    if (expenseSheet != null) {
-      MainView.getCurrent().setActiveView("expenseSheet/" + expenseSheet.getId());
-    }
   }
 
 }

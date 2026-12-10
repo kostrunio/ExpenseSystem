@@ -25,11 +25,11 @@ public class MonthView extends MonthDesign {
 
   private LocalDate date;
 
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> prevClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> prevClicked = event -> {
     VaadinSession.getCurrent().setAttribute(LocalDate.class, date.minusMonths(1));
     showCalendar();
   };
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> nextClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> nextClicked = event -> {
     VaadinSession.getCurrent().setAttribute(LocalDate.class, date.plusMonths(1));
     showCalendar();
   };
@@ -42,9 +42,9 @@ public class MonthView extends MonthDesign {
     log.info("create");
     ExpenseSystemEventBus.register(this);
     previousMonthButton.addClickShortcut(Key.ARROW_LEFT);
-    previousMonthButton.addClickListener(prevClick);
+    previousMonthButton.addClickListener(prevClicked);
     nextMonthButton.addClickShortcut(Key.ARROW_RIGHT);
-    nextMonthButton.addClickListener(nextClick);
+    nextMonthButton.addClickListener(nextClicked);
     firstDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
     thisMonthField.seti18n(new MonthPicker.MonthPickerI18n()
             .setMonthNames(Arrays.stream(Month.values())
@@ -68,6 +68,7 @@ public class MonthView extends MonthDesign {
     firstDateField.setValue(date.withDayOfMonth(1));
     lastDateField.setValue(date.withDayOfMonth(date.lengthOfMonth()));
     monthCalendar.setMonthView(this);
+    monthCalendar.gotoDate(date);
 //    monthCalendar.setStartDate(firstDateField.getValue().atStartOfDay(ZoneId.systemDefault()));
 //    monthCalendar.setEndDate(lastDateField.getValue().atStartOfDay(ZoneId.systemDefault()));
   }

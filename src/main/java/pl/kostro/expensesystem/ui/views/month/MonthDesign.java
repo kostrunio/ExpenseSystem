@@ -1,5 +1,6 @@
 package pl.kostro.expensesystem.ui.views.month;
 
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.Component;
@@ -26,7 +27,7 @@ public class MonthDesign extends HorizontalLayout {
   protected UserLimitSumLeftGrid userLimitTable = new UserLimitSumLeftGrid();
 
   public MonthDesign() {
-    setHeightFull();
+    setSizeFull();
     add(createCalendarLayout(), createSummaryLayout());
     setFlexGrow(1, calendarLayout);
   }
@@ -45,13 +46,12 @@ public class MonthDesign extends HorizontalLayout {
   private Component createNavigationLayout() {
     navigationLayout.setWidthFull();
     previousMonthButton.setIcon(VaadinIcon.ARROW_LEFT.create());
-    previousMonthButton.setClassName("icon-only borderless");
+    previousMonthButton.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY);
 //    thisMonthField.setWidth("180px");
     nextMonthButton.setIcon(VaadinIcon.ARROW_RIGHT.create());
-    nextMonthButton.setClassName("icon-only borderless");
+    nextMonthButton.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY);
     navigationLayout.add(previousMonthButton, thisMonthField, nextMonthButton);
-    navigationLayout.setVerticalComponentAlignment(Alignment.START, previousMonthButton);
-    navigationLayout.setVerticalComponentAlignment(Alignment.START, thisMonthField);
+    navigationLayout.setJustifyContentMode(JustifyContentMode.CENTER);
     return navigationLayout;
   }
 
@@ -62,9 +62,9 @@ public class MonthDesign extends HorizontalLayout {
     categoryTable.setWidth("310px");
     userLimitTable.setWidth("310px");
     summaryLayout.add(createDateLayout(), categoryTable, userLimitTable);
-    summaryLayout.setHorizontalComponentAlignment(Alignment.CENTER, dateLayout);
-    summaryLayout.setHorizontalComponentAlignment(Alignment.CENTER, categoryTable);
-    summaryLayout.setHorizontalComponentAlignment(Alignment.CENTER, userLimitTable);
+//    summaryLayout.setHorizontalComponentAlignment(Alignment.CENTER, dateLayout);
+//    summaryLayout.setHorizontalComponentAlignment(Alignment.CENTER, categoryTable);
+//    summaryLayout.setHorizontalComponentAlignment(Alignment.CENTER, userLimitTable);
     return summaryLayout;
   }
 

@@ -2,9 +2,7 @@ package pl.kostro.expensesystem.ui.views.main;
 
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.server.VaadinSession;
-import com.vaadin.flow.component.AttachEvent;
 import com.vaadin.flow.component.ComponentUtil;
-import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.UI;
@@ -43,22 +41,11 @@ public class MainView extends MainDesign {
     logoutButton.addClickListener(logoutClick);
     
     buildMenuItems();
-    viewButtons.put(addSheetButton.getText(), addSheetButton);
-    viewButtons.put(accountButton.getText(), accountButton);
-    viewButtons.put(logoutButton.getText(), logoutButton);
+    viewButtons.put("addSheet", addSheetButton);
+    viewButtons.put("account", accountButton);
+    viewButtons.put("logout", logoutButton);
 
-  }
-
-  @Override
-  protected void onAttach(AttachEvent event) {
-    super.onAttach(event);
-    ComponentUtil.setData(event.getUI(), MainView.class, this);
-  }
-
-  @Override
-  public void showRouterLayoutContent(HasElement content) {
     ComponentUtil.setData(UI.getCurrent(), MainView.class, this);
-    super.showRouterLayoutContent(content);
   }
 
   public static MainView getCurrent() {
