@@ -1,5 +1,6 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
+import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.grid.Grid;
 import pl.kostro.expensesystem.AppCtxProvider;
@@ -27,6 +28,8 @@ public class CategorySumGrid extends Grid<CategorySum> {
     setSelectionMode(SelectionMode.NONE);
     addColumn(item -> item.getCategory().getName()).setHeader(Msg.get("categoryTable.category"));
     addColumn(CategorySum::getSumString).setHeader(Msg.get("categoryTable.sum"));
+    addThemeVariants(GridVariant.ROW_STRIPES);
+
   }
   
   public void fulfill() {

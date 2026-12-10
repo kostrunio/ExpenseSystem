@@ -45,11 +45,11 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
 
   private LocalDate date = LocalDate.now();
   private ExpenseSheetEntity expenseSheet;
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> editClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> editClicked = event -> {
     root.removeAll();
     root.add(new SettingsView());
   };
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> chartClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> chartClicked = event -> {
     searchPanel.setVisible(false);
     mainView.removeAll();
     if (yearMenu.isEnabled()) {
@@ -69,7 +69,7 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
       mainView.add(new MonthView());
     }
   };
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> filterClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> filterClicked = event -> {
     searchPanel.setVisible(!searchPanel.isVisible());
     categoryCombo.clear();
     userCombo.clear();
@@ -83,7 +83,7 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
       mainView.add(new MonthView());
     }
   };
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> tableClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> tableClicked = event -> {
     searchPanel.setVisible(false);
     mainView.removeAll();
     if (yearMenu.isEnabled()) {
@@ -101,7 +101,7 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
       mainView.add(new MonthView());
     }
   };
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> userSummaryClick = event -> {
+  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> userSummaryClicked = event -> {
     searchPanel.setVisible(false);
     mainView.removeAll();
     if (yearMenu.isEnabled()) {
@@ -198,18 +198,18 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
 
   private void prepareView() {
     root.add(buildHeader(expenseSheet.getName()));
-    editButton.addClickListener(editClick);
-    chartButton.addClickListener(chartClick);
+    editButton.addClickListener(editClicked);
+    chartButton.addClickListener(chartClicked);
     Component content = buildContent();
     for (String year : eshts.getYearList(expenseSheet))
       yearMenu.addItem(year, yearCommand);
-    filterButton.addClickListener(filterClick);
+    filterButton.addClickListener(filterClicked);
     categoryCombo.addValueChangeListener(categoryChanged);
     userCombo.addValueChangeListener(userChanged);
     formulaField.addValueChangeListener(formulaChanged);
     commentCombo.addValueChangeListener(commentChanged);
-    tableButton.addClickListener(tableClick);
-    userSummaryButton.addClickListener(userSummaryClick);
+    tableButton.addClickListener(tableClicked);
+    userSummaryButton.addClickListener(userSummaryClicked);
     for (String monthName : CalendarUtils.getMonthsName())
       monthMenu.addItem(monthName, monthCommand);
     root.add(content);

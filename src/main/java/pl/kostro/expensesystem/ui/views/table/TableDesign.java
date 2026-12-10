@@ -6,6 +6,7 @@ import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
@@ -56,6 +57,7 @@ public class TableDesign extends VerticalLayout {
   private Component createWorkingLayout() {
     workingLayout.setSizeFull();
     expenseGrid.setSizeFull();
+    expenseGrid.addThemeVariants(GridVariant.ROW_STRIPES);
     expenseForm.setWidth("18rem");
     workingLayout.add(expenseGrid, expenseForm);
     workingLayout.setFlexGrow(1, expenseGrid);
