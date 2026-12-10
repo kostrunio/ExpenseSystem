@@ -15,20 +15,18 @@ public class ChartDesign extends VerticalLayout {
   protected CheckboxGroup<UserLimitEntity> userCombo = new CheckboxGroup<>();
 
   public ChartDesign() {
-    HorizontalLayout layout = new HorizontalLayout();
     chartLayout.setSizeFull();
     chartLayout.setSpacing(true);
     chartLayout.setMargin(false);
-    layout.add(chartLayout, createSearchPanel());
     chartLayout2.setSizeFull();
     chartLayout2.setSpacing(true);
     chartLayout2.setMargin(false);
-    add(layout, chartLayout2);
+    add(createSearchPanel(), chartLayout, chartLayout2);
   }
 
   private Component createSearchPanel() {
     Card panel = new Card();
-    panel.setSizeUndefined();
+    panel.setWidthFull();
     HorizontalLayout layout = new HorizontalLayout();
     layout.setSizeUndefined();
     layout.setSpacing(false);

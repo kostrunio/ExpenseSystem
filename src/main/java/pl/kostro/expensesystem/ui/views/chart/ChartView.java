@@ -1,14 +1,16 @@
 package pl.kostro.expensesystem.ui.views.chart;
 
+import com.storedobject.chart.CategoryData;
+import com.storedobject.chart.Data;
+import com.storedobject.chart.DataType;
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.HasValue.ValueChangeListener;
-import com.vaadin.flow.component.charts.Chart;
-import com.vaadin.flow.component.charts.model.Axis;
-import com.vaadin.flow.component.charts.model.ChartType;
-import com.vaadin.flow.component.charts.model.Configuration;
-import com.vaadin.flow.component.charts.model.ListSeries;
-import com.vaadin.flow.component.charts.model.Series;
-import com.vaadin.flow.component.charts.model.Tooltip;
+import com.storedobject.chart.LineChart;
+import com.storedobject.chart.BarChart;
+import com.storedobject.chart.RectangularCoordinate;
+import com.storedobject.chart.SOChart;
+import com.storedobject.chart.XAxis;
+import com.storedobject.chart.YAxis;
 import com.vaadin.flow.server.VaadinSession;
 import lombok.extern.slf4j.Slf4j;
 import pl.kostro.expensesystem.AppCtxProvider;
@@ -78,21 +80,25 @@ public class ChartView extends ChartDesign {
     ChartGrid lineGrid = new ChartGrid(yearCategoryList);
     ChartGrid columnGrid = new ChartGrid(yearCategoryList);
 
-    Chart lineChart = new Chart(ChartType.LINE);
-    Configuration lineConfiguration = lineChart.getConfiguration();
-    
-    lineConfiguration.setTitle(Msg.get("chart.tytle1"));
-    Axis xAxis1 = lineConfiguration.getxAxis();
-    xAxis1.setCategories(CalendarUtils.getMonthsName());
-    Tooltip tooltip = lineConfiguration.getTooltip();
-    tooltip.setValueSuffix(Msg.get("chart.suffix"));
-    tooltip.setShared(true);
+    SOChart lineChart = new SOChart();
 
-    Chart columnChart = new Chart(ChartType.COLUMN);
-    Configuration columnConfiguration = columnChart.getConfiguration();
-    columnConfiguration.setTitle(Msg.get("chart.tytle2"));
-    Axis xAxis2 = columnConfiguration.getxAxis();
-    xAxis2.setCategories(CalendarUtils.getMonthsName());
+    XAxis xAxis1 = new XAxis(DataType.CATEGORY);
+    xAxis1.setName("Miesiące");
+    YAxis yAxis1 = new YAxis(DataType.NUMBER);
+    yAxis1.setName("Wydatki");
+    RectangularCoordinate rc1 = new RectangularCoordinate();
+    rc1.addAxis(xAxis1, yAxis1);
+
+    SOChart columnChart = new SOChart();
+
+    XAxis xAxis2 = new XAxis(DataType.CATEGORY);
+    xAxis2.setName("Miesiące");
+    YAxis yAxis2 = new YAxis(DataType.NUMBER);
+    yAxis2.setName("Wydatki");
+    RectangularCoordinate rc2 = new RectangularCoordinate();
+    rc2.addAxis(xAxis2, yAxis2);
+
+    CategoryData months = new CategoryData(CalendarUtils.getMonthsName());
 
     List<YearValue> lineGridData = new ArrayList<>();
     List<YearValue> columnGridData = new ArrayList<>();
@@ -100,32 +106,43 @@ public class ChartView extends ChartDesign {
       BigDecimal sum = new BigDecimal(0);
       List<BigDecimal> monthValues1 = new ArrayList<>();
       List<BigDecimal> monthValues2 = new ArrayList<>();
+      Data lineValues = new Data();
+      Data columnValues = new Data();
       for (int m = 0; m <= 11; m++) {
         BigDecimal value = yearCategory.getMonthValue(m);
         if (value != null) {
           sum = sum.add(value);
           monthValues1.add(sum);
           monthValues2.add(value);
+          lineValues.add(sum);
+          columnValues.add(value);
         }
       }
-      Series yearLine1 = new ListSeries(yearCategory.getYear() + "", monthValues1.toArray(new BigDecimal[0]));
-      Series yearLine2 = new ListSeries(yearCategory.getYear() + "", monthValues2.toArray(new BigDecimal[0]));
-      lineConfiguration.addSeries(yearLine1);
+
+      LineChart lc = new LineChart(months, lineValues);
+      lc.setName(yearCategory.getYear() + "");
+      lc.plotOn(rc1);
+      lineChart.add(lc);
+      BarChart bc = new BarChart(months, columnValues);
+      bc.setName(yearCategory.getYear() + "");
+      bc.plotOn(rc2);
+      columnChart.add(bc);
       lineGridData.add(new YearValue(yearCategory.getYear(), monthValues1));
-      columnConfiguration.addSeries(yearLine2);
       columnGridData.add(new YearValue(yearCategory.getYear(), monthValues2));
     }
-    
+
     lineGrid.setItems(lineGridData);
     lineGrid.setAllRowsVisible(true);
     columnGrid.setItems(columnGridData);
     columnGrid.setAllRowsVisible(true);
 
     lineChart.setWidth("1600px");
+    lineChart.setHeight("525px");
     chartLayout.add(lineChart);
     lineGrid.setWidth("1600px");
     chartLayout2.add(lineGrid);
     columnChart.setWidth("1600px");
+    columnChart.setHeight("525px");
     chartLayout2.add(columnChart);
     columnGrid.setWidth("1600px");
     chartLayout2.add(columnGrid);
