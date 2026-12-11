@@ -28,23 +28,27 @@ public class MonthDesign extends HorizontalLayout {
 
   public MonthDesign() {
     setSizeFull();
+//    setMargin(false);
+    setJustifyContentMode(JustifyContentMode.START);
     add(createCalendarLayout(), createSummaryLayout());
-    setFlexGrow(1, calendarLayout);
   }
 
   private Component createCalendarLayout() {
+    calendarLayout.setWidth("710px");
     calendarLayout.setSpacing(false);
     calendarLayout.setMargin(false);
-    monthCalendar.setWidth("710px");
-    monthCalendar.setHeightFull();
+    calendarLayout.setPadding(false);
+    monthCalendar.setWidthFull();
+    monthCalendar.setHeight("700px");
     calendarLayout.add(createNavigationLayout(), monthCalendar);
-    calendarLayout.setHorizontalComponentAlignment(Alignment.CENTER, navigationLayout);
-    calendarLayout.setHorizontalComponentAlignment(Alignment.CENTER, monthCalendar);
+    calendarLayout.setHorizontalComponentAlignment(Alignment.START, navigationLayout, monthCalendar);
     return calendarLayout;
   }
 
   private Component createNavigationLayout() {
     navigationLayout.setWidthFull();
+    navigationLayout.setSpacing(false);
+//    navigationLayout.setMargin(true);
     previousMonthButton.setIcon(VaadinIcon.ARROW_LEFT.create());
     previousMonthButton.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY);
 //    thisMonthField.setWidth("180px");
@@ -59,6 +63,7 @@ public class MonthDesign extends HorizontalLayout {
     summaryLayout.setClassName("summary-layout");
     summaryLayout.setSizeUndefined();
     summaryLayout.setMargin(false);
+    summaryLayout.setPadding(false);
     categoryTable.setWidth("310px");
     userLimitTable.setWidth("310px");
     summaryLayout.add(createDateLayout(), categoryTable, userLimitTable);

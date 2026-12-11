@@ -33,7 +33,7 @@ public class TableDesign extends VerticalLayout {
   protected Button exportButton = new Button();
 
   public TableDesign() {
-    setSizeFull();
+    setWidthFull();
     setMargin(false);
     exportLink.add(exportButton);
     add(createActionPanel(), newExpenseButton, createWorkingLayout(), exportLink);
@@ -56,12 +56,12 @@ public class TableDesign extends VerticalLayout {
 
   private Component createWorkingLayout() {
     workingLayout.setSizeFull();
-    expenseGrid.setSizeFull();
+    expenseGrid.setWidthFull();
+    expenseGrid.setHeight("500px");
     expenseGrid.addThemeVariants(GridVariant.ROW_STRIPES);
     expenseForm.setWidth("18rem");
     workingLayout.add(expenseGrid, expenseForm);
-    workingLayout.setFlexGrow(1, expenseGrid);
-    workingLayout.setVerticalComponentAlignment(Alignment.CENTER, expenseForm);
+    workingLayout.setVerticalComponentAlignment(Alignment.START, expenseForm);
     return workingLayout;
   }
 }

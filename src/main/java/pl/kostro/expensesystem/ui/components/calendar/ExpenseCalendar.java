@@ -49,6 +49,7 @@ public class ExpenseCalendar extends FullCalendar {
     eshts = AppCtxProvider.getBean(ExpenseSheetTransformService.class);
     expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
 
+    options().setDayMaxEntryRows(4);
     setEntryProvider(new CalendarEntryProvider());
 
     addTimeslotClickedListener(dateClick);
