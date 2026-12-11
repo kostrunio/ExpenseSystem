@@ -75,7 +75,6 @@ public class ExpenseForm extends ExpenseFormDesign {
 
   private void setLabels() {
     saveButton.setText(Msg.get("expensForm.save"));
-    duplicateButton.setText(Msg.get("expensForm.duplicate"));
     dateField.setLabel(Msg.get("expensForm.date"));
     categoryBox.setLabel(Msg.get("expensForm.category"));
     userBox.setLabel(Msg.get("expensForm.user"));
