@@ -3,7 +3,7 @@
 }
 
 .root-layout.dashboard-view-template-vaadin {
-  background-color: #fff;
+  background-color: #F4F5F8;
   padding: 60px;
 }
 
@@ -19,15 +19,15 @@
 .root-layout.dashboard-view-template-vaadin .header-label {
   width: 100%;
   margin-bottom: 20px;
-  border-bottom: 3px solid #D0C7C7;
-  color: #000;
+  border-bottom: 2px solid #e1e7ef;
+  color: #1f2d40;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 1.618em;
 }
 
 .root-layout.dashboard-view-template-vaadin .header-label-small {
   width: 100%;
-  border-bottom: 2px solid #D0C7C7;
+  border-bottom: 1px solid #e1e7ef;
   color: #5AAAFA;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   text-transform: uppercase;
@@ -39,9 +39,11 @@
 
 .root-layout.dashboard-view-template-vaadin .dashboard-item {
   margin: 0 30px 30px 0;
-  border: 1px solid #fff;
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
   padding: 15px;
-  background-color: #f6f3f3;
+  background-color: #fff;
+  box-shadow: 0 4px 16px rgb(31 45 64 / 5%);
 }
 
 .root-layout.dashboard-view-template-vaadin .dashboard-item > .statistics-label {

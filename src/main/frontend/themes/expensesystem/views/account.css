@@ -4,6 +4,14 @@
   max-width: 300px;
 }
 
+.account-layout .email-panel,
+.account-layout .password-panel {
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  background-color: #fff;
+  box-shadow: 0 4px 16px rgb(31 45 64 / 5%);
+}
+
 .account-layout .email-panel {
   margin-right: var(--expensesystem-layout-margin);
   margin-bottom: var(--expensesystem-layout-margin);

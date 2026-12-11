@@ -1,16 +1,21 @@
 vaadin-app-layout.main-app-layout {
+  --lumo-border-radius: 12px;
   --vaadin-app-layout-drawer-width: 250px;
   --vaadin-app-layout-drawer-background: var(--expensesystem-menu-background-color);
-  --vaadin-app-layout-navbar-background: var(--expensesystem-menu-background-color);
+  --vaadin-app-layout-navbar-background: #fff;
   height: 100vh;
+  background-color: var(--lumo-base-color);
 }
 
 vaadin-app-layout.main-app-layout::part(navbar) {
-  background-color: var(--lumo-primary-color);
+  border-bottom: 1px solid #e5eaf1;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgb(31 45 64 / 4%);
 }
 
 vaadin-app-layout.main-app-layout::part(drawer) {
   color: #fff;
+  background-color: var(--expensesystem-menu-background-color);
 }
 
 .valo-menu-part {
@@ -24,8 +29,9 @@ vaadin-app-layout.main-app-layout::part(drawer) {
 }
 
 .app-title {
-  color: #fff;
-  font-size: 1.15em;
+  color: #1f2d40;
+  font-size: 1.05em;
+  font-weight: 650;
 }
 
 .valo-menuitems {
@@ -37,7 +43,9 @@ vaadin-app-layout.main-app-layout::part(drawer) {
 
 .valo-menu-subtitle {
   padding: 12px 8px 4px;
-  color: rgb(255 255 255 / 70%);
+  color: rgb(255 255 255 / 58%);
+  font-weight: 650;
+  letter-spacing: 0.06em;
   font-size: 0.8em;
   text-transform: uppercase;
 }
@@ -45,14 +53,61 @@ vaadin-app-layout.main-app-layout::part(drawer) {
 vaadin-button.valo-menu-item {
   justify-content: flex-start;
   width: 100%;
+  border-radius: 9px;
   color: #fff;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 vaadin-button.valo-menu-item:hover,
 .valo-menuitems vaadin-button.selected {
-  background-color: rgb(255 255 255 / 12%);
+  background-color: rgb(255 255 255 / 14%);
+}
+
+.valo-menuitems vaadin-button.selected {
+  color: #fff;
+  box-shadow: inset 3px 0 0 #60a0ea;
 }
 
 vaadin-app-layout.main-app-layout vaadin-drawer-toggle {
-  color: #fff;
+  color: #46566b;
+}
+
+vaadin-app-layout.main-app-layout vaadin-card {
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  background-color: #fff;
+  box-shadow: 0 4px 16px rgb(31 45 64 / 5%);
+}
+
+vaadin-app-layout.main-app-layout vaadin-grid {
+  overflow: hidden;
+  border: 1px solid #e6ebf2;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+vaadin-app-layout.main-app-layout vaadin-text-field::part(input-field),
+vaadin-app-layout.main-app-layout vaadin-number-field::part(input-field),
+vaadin-app-layout.main-app-layout vaadin-password-field::part(input-field),
+vaadin-app-layout.main-app-layout vaadin-combo-box::part(input-field),
+vaadin-app-layout.main-app-layout vaadin-date-picker::part(input-field) {
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px #dfe6ef;
+  background-color: #fff;
+}
+
+vaadin-app-layout.main-app-layout vaadin-text-field[focused]::part(input-field),
+vaadin-app-layout.main-app-layout vaadin-number-field[focused]::part(input-field),
+vaadin-app-layout.main-app-layout vaadin-password-field[focused]::part(input-field),
+vaadin-app-layout.main-app-layout vaadin-combo-box[focused]::part(input-field),
+vaadin-app-layout.main-app-layout vaadin-date-picker[focused]::part(input-field) {
+  box-shadow: inset 0 0 0 2px var(--lumo-primary-color);
+}
+
+vaadin-app-layout.main-app-layout vaadin-button {
+  border-radius: 9px;
+}
+
+vaadin-app-layout.main-app-layout vaadin-button.icon-only {
+  border-radius: 50%;
 }
