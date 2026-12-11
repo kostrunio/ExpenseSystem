@@ -12,13 +12,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.vaadin.addons.componentfactory.monthpicker.MonthPicker;
 import pl.kostro.expensesystem.ui.event.ExpenseSystemEvent.BrowserResizeEvent;
 import pl.kostro.expensesystem.ui.event.ExpenseSystemEventBus;
+import pl.kostro.expensesystem.utils.calendar.CalendarUtils;
 
 import java.time.LocalDate;
-import java.time.Month;
 import java.time.YearMonth;
-import java.time.format.TextStyle;
-import java.util.Arrays;
-import java.util.Locale;
+import java.util.List;
 
 @Slf4j
 public class MonthView extends MonthDesign {
@@ -47,9 +45,8 @@ public class MonthView extends MonthDesign {
     nextMonthButton.addClickListener(nextClicked);
     firstDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
     thisMonthField.seti18n(new MonthPicker.MonthPickerI18n()
-            .setMonthNames(Arrays.stream(Month.values())
-                    .map(month -> month.getDisplayName(TextStyle.FULL, Locale.getDefault()))
-                    .toList())
+            .setMonthNames(List.of(CalendarUtils.getMonthsName()))
+            .setMonthLabels(List.of(CalendarUtils.getMonthsName()))
             .setFormat("MMMM YYYY"));
     thisMonthField.addValueChangeListener(monthChanged);
     lastDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
