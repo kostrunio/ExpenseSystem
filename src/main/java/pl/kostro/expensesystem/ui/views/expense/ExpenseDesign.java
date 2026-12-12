@@ -88,12 +88,15 @@ public class ExpenseDesign extends Card {
   
   protected Component buildContent() {
     expenseLayout = new VerticalLayout();
+    expenseLayout.setSizeFull();
+    expenseLayout.setMinHeight("0");
     expenseLayout.setMargin(false);
     expenseLayout.setPadding(false);
     expenseLayout.add(buildMenus());
 
     mainView = new VerticalLayout();
     mainView.setSizeFull();
+    mainView.setMinHeight("0");
     mainView.setMargin(false);
     mainView.setPadding(false);
     mainView.setSpacing(false);

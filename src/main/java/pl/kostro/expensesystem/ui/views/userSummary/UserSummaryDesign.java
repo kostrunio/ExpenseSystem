@@ -17,6 +17,7 @@ public class UserSummaryDesign extends VerticalLayout {
 
   public UserSummaryDesign() {
     setSizeFull();
+    setMinHeight("0");
     setMargin(false);
     add(createActionPanel(), createWorkingLayout());
   }
@@ -32,6 +33,7 @@ public class UserSummaryDesign extends VerticalLayout {
 
   private Component createWorkingLayout() {
     workingLayout.setSizeFull();
+    workingLayout.setMinHeight("0");
     workingLayout.add(userSummaryGrid);
     return workingLayout;
   }
