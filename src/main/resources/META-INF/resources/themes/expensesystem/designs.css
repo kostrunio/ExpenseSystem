@@ -3,7 +3,7 @@
 }
 
 .root-layout.dashboard-view-template-vaadin {
-  background-color: #F4F5F8;
+  background-color: var(--aura-background-color);
   padding: 60px;
 }
 
@@ -19,17 +19,15 @@
 .root-layout.dashboard-view-template-vaadin .header-label {
   width: 100%;
   margin-bottom: 20px;
-  border-bottom: 2px solid #e1e7ef;
-  color: #1f2d40;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  border-bottom: 2px solid var(--expensesystem-border-color);
+  color: var(--expensesystem-text-color);
   font-size: 1.618em;
 }
 
 .root-layout.dashboard-view-template-vaadin .header-label-small {
   width: 100%;
-  border-bottom: 1px solid #e1e7ef;
-  color: #5AAAFA;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  border-bottom: 1px solid var(--expensesystem-border-color);
+  color: var(--aura-accent-color);
   text-transform: uppercase;
 }
 
@@ -39,16 +37,15 @@
 
 .root-layout.dashboard-view-template-vaadin .dashboard-item {
   margin: 0 30px 30px 0;
-  border: 1px solid #e6ebf2;
-  border-radius: 14px;
+  border: 1px solid var(--expensesystem-border-color);
+  border-radius: var(--expensesystem-radius);
   padding: 15px;
-  background-color: #fff;
-  box-shadow: 0 4px 16px rgb(31 45 64 / 5%);
+  background-color: var(--expensesystem-surface);
+  box-shadow: var(--expensesystem-card-shadow);
 }
 
 .root-layout.dashboard-view-template-vaadin .dashboard-item > .statistics-label {
   margin-top: 15px;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .root-layout.dashboard-view-template-vaadin .statistics-value {

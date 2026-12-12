@@ -23,7 +23,7 @@
 }
 
 .login-panel {
-  background-color: #fff;
+  background-color: var(--expensesystem-surface);
   opacity: 0.9;
   padding: var(--expensesystem-layout-margin);
   border-radius: 10px;
@@ -59,7 +59,7 @@
   width: 300px;
   height: 100%;
   padding: var(--expensesystem-layout-margin);
-  background-color: rgb(96 160 234 / 70%);
+  background-color: color-mix(in srgb, var(--aura-accent-color) 70%, transparent);
   color: #fff;
   animation: expensesystem-fade-in 1s 1s both;
 }

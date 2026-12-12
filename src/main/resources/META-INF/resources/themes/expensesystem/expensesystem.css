@@ -11,19 +11,15 @@
 }
 
 vaadin-button.friendly {
-  --lumo-primary-color: var(--lumo-success-color);
+  --aura-accent-color: var(--aura-green);
 }
 
 vaadin-button.borderless-colored {
-  color: var(--lumo-primary-text-color);
+  color: var(--aura-accent-text-color);
 }
 
 vaadin-button.borderless {
   opacity: 0.7;
-}
-
-vaadin-button.icon-only {
-  min-width: var(--lumo-button-size);
 }
 
 .notification-content {
@@ -41,4 +37,8 @@ vaadin-button.icon-only {
 
 vaadin-notification.small {
   --vaadin-notification-width: min(30em, calc(100vw - 2em));
+}
+
+vaadin-grid {
+  font-variant-numeric: tabular-nums;
 }

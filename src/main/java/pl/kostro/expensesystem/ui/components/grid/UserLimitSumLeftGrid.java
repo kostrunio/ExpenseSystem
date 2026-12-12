@@ -2,6 +2,7 @@ package pl.kostro.expensesystem.ui.components.grid;
 
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
@@ -29,8 +30,8 @@ public class UserLimitSumLeftGrid extends Grid<UserLimitSumLeft> {
     setAllRowsVisible(true);
     setSelectionMode(SelectionMode.NONE);
     addColumn(item -> item.getUserLimit().getUser().getName()).setHeader(Msg.get("userLimitTable.user"));
-    addColumn(UserLimitSumLeft::getSumString).setHeader(Msg.get("userLimitTable.sum"));
-    addColumn(UserLimitSumLeft::getLeftString).setHeader(Msg.get("userLimitTable.left"));
+    addColumn(UserLimitSumLeft::getSumString).setHeader(Msg.get("userLimitTable.sum")).setTextAlign(ColumnTextAlign.END);
+    addColumn(UserLimitSumLeft::getLeftString).setHeader(Msg.get("userLimitTable.left")).setTextAlign(ColumnTextAlign.END);
     addThemeVariants(GridVariant.ROW_STRIPES);
 
   }

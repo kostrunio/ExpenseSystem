@@ -3,17 +3,18 @@
 @import "./addons.css";
 
 :root {
-  --lumo-base-color: #F4F5F8;
-  --lumo-primary-color: #60a0ea;
-  --lumo-error-color: #eb2977;
-  --lumo-success-color: #36b955;
-  --lumo-border-radius: 25px;
+  --aura-base-radius: 11;
   --aura-accent-color-light: #60a0ea;
   --aura-accent-color-dark: #60a0ea;
   --aura-background-color-light: #F4F5F8;
   --aura-red: #eb2977;
   --aura-green: #36b955;
   --expensesystem-menu-background-color: #1f2d40;
+  --expensesystem-text-color: #1f2d40;
+  --expensesystem-surface: #fff;
+  --expensesystem-border-color: #e6ebf2;
+  --expensesystem-radius: 25px;
+  --expensesystem-card-shadow: 0 4px 16px rgb(31 45 64 / 5%);
   --expensesystem-layout-margin: 21px;
   --expensesystem-layout-spacing: 18px;
 }
@@ -24,11 +25,11 @@ body {
 }
 
 body {
-  background-color: var(--lumo-base-color);
+  background-color: var(--aura-background-color);
   font-size: 15px;
 }
 
 vaadin-menu-bar-button[theme~="selected"]::part(button) {
-  background-color: var(--lumo-primary-color-10pct);
-  color: var(--lumo-primary-text-color);
+  background-color: color-mix(in srgb, var(--aura-accent-color) 10%, transparent);
+  color: var(--aura-accent-text-color);
 }

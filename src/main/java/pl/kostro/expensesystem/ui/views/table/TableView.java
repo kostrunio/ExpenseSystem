@@ -9,6 +9,7 @@ import com.vaadin.flow.server.StreamResource;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.data.provider.SortDirection;
 import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.Grid.Column;
 import com.vaadin.flow.component.grid.FooterRow;
@@ -149,6 +150,7 @@ public class TableView extends TableDesign {
     formulaColumn.setId("formula");
     valueColumn = expenseGrid.addColumn(ExpenseEntity::getValue).setHeader(Msg.get("findPage.value"));
     valueColumn.setId("value");
+    valueColumn.setTextAlign(ColumnTextAlign.END);
     expenseGrid.addColumn(ExpenseEntity::getComment).setHeader(Msg.get("findPage.comment")).setId("comment");
     updateDateColumn = expenseGrid.addColumn(ExpenseEntity::getUpdateDate).setHeader(Msg.get("findPage.updateDate"));
     updateDateColumn.setId("updateDate");

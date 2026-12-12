@@ -20,18 +20,18 @@
 
 .category-grid,
 .expense-list {
-  border: 1px solid #e6ebf2;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 16px rgb(31 45 64 / 5%);
+  border: 1px solid var(--expensesystem-border-color);
+  border-radius: var(--expensesystem-radius);
+  background: var(--expensesystem-surface);
+  box-shadow: var(--expensesystem-card-shadow);
 }
 
 .categorylist-panel,
 .expenselist-panel,
 .expense-list,
 .add-expense {
-  --vaadin-card-background: #fff;
-  --vaadin-card-border-radius: 14px;
+  --vaadin-card-background: var(--expensesystem-surface);
+  --vaadin-card-border-radius: var(--expensesystem-radius);
 }
 
 .category-grid {
@@ -45,15 +45,15 @@
   box-sizing: border-box;
   width: 100%;
   height: 80px;
-  border: 1px solid #e6ebf2;
-  border-radius: 10px;
+  border: 1px solid var(--expensesystem-border-color);
+  border-radius: var(--expensesystem-radius);
   padding: 10px;
-  background-color: #fff;
+  background-color: var(--expensesystem-surface);
   transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
 }
 
 .category-grid .category-button:hover {
-  border-color: var(--lumo-primary-color);
+  border-color: var(--aura-accent-color);
   background-color: #f7faff;
   box-shadow: 0 3px 10px rgb(31 45 64 / 8%);
 }
@@ -65,11 +65,11 @@
 .add-expense {
   width: 100%;
   margin-top: var(--expensesystem-layout-margin);
-  border: 1px solid #e6ebf2;
-  border-radius: 14px;
+  border: 1px solid var(--expensesystem-border-color);
+  border-radius: var(--expensesystem-radius);
   padding: var(--expensesystem-layout-margin);
-  background: #fff;
-  box-shadow: 0 4px 16px rgb(31 45 64 / 5%);
+  background: var(--expensesystem-surface);
+  box-shadow: var(--expensesystem-card-shadow);
 }
 
 @media (max-width: 800px) {

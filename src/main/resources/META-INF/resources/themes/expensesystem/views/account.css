@@ -6,10 +6,10 @@
 
 .account-layout .email-panel,
 .account-layout .password-panel {
-  border: 1px solid #e6ebf2;
-  border-radius: 14px;
-  background-color: #fff;
-  box-shadow: 0 4px 16px rgb(31 45 64 / 5%);
+  border: 1px solid var(--expensesystem-border-color);
+  border-radius: var(--expensesystem-radius);
+  background-color: var(--expensesystem-surface);
+  box-shadow: var(--expensesystem-card-shadow);
 }
 
 .account-layout .email-panel {
