@@ -30,10 +30,9 @@ public class ChartDesign extends VerticalLayout {
     panel.setWidthFull();
     HorizontalLayout layout = new HorizontalLayout();
     layout.setWidthFull();
-    categoryCombo.addThemeVariants(CheckboxGroupVariant.AURA_HORIZONTAL);
-    userCombo.addThemeVariants(CheckboxGroupVariant.AURA_HORIZONTAL);
-    layout.setSpacing(false);
+    layout.setSpacing(true);
     layout.setMargin(true);
+    categoryCombo.addThemeVariants(CheckboxGroupVariant.AURA_HORIZONTAL);
     layout.add(categoryCombo, createUserComboLayout());
     layout.setFlexGrow(1, categoryCombo);
     panel.add(layout);
@@ -44,6 +43,7 @@ public class ChartDesign extends VerticalLayout {
     VerticalLayout layout = new VerticalLayout();
     layout.setSpacing(true);
     layout.setMargin(false);
+    userCombo.addThemeVariants(CheckboxGroupVariant.AURA_HORIZONTAL);
     layout.add(userCombo);
     return layout;
   }

@@ -9,6 +9,7 @@ import com.storedobject.chart.LineChart;
 import com.storedobject.chart.BarChart;
 import com.storedobject.chart.RectangularCoordinate;
 import com.storedobject.chart.SOChart;
+import com.storedobject.chart.Size;
 import com.storedobject.chart.XAxis;
 import com.storedobject.chart.YAxis;
 import com.vaadin.flow.server.VaadinSession;
@@ -88,6 +89,7 @@ public class ChartView extends ChartDesign {
     yAxis1.setName("Wydatki");
     RectangularCoordinate rc1 = new RectangularCoordinate();
     rc1.addAxis(xAxis1, yAxis1);
+    narrowSideMargins(rc1);
 
     SOChart columnChart = new SOChart();
 
@@ -97,6 +99,7 @@ public class ChartView extends ChartDesign {
     yAxis2.setName("Wydatki");
     RectangularCoordinate rc2 = new RectangularCoordinate();
     rc2.addAxis(xAxis2, yAxis2);
+    narrowSideMargins(rc2);
 
     CategoryData lineMonths = new CategoryData(CalendarUtils.getMonthsName());
     CategoryData columnMonths = new CategoryData(CalendarUtils.getMonthsName());
@@ -147,5 +150,10 @@ public class ChartView extends ChartDesign {
     chartLayout2.add(columnChart);
     columnGrid.setWidthFull();
     chartLayout2.add(columnGrid);
+  }
+
+  private static void narrowSideMargins(RectangularCoordinate rc) {
+    rc.getPosition(true).setLeft(Size.pixels(60));
+    rc.getPosition(true).setRight(Size.pixels(70));
   }
 }
