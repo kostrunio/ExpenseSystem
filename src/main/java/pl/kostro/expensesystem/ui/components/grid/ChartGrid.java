@@ -5,7 +5,7 @@ import java.util.List;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
 
-import pl.kostro.expensesystem.ui.components.Amount;
+import pl.kostro.expensesystem.utils.amount.Amount;
 import pl.kostro.expensesystem.utils.msg.Msg;
 import pl.kostro.expensesystem.utils.transform.model.YearValue;
 import pl.kostro.expensesystem.utils.calendar.CalendarUtils;

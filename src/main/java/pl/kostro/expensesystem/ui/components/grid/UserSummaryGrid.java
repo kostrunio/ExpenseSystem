@@ -3,7 +3,7 @@ package pl.kostro.expensesystem.ui.components.grid;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
 import java.util.Comparator;
-import pl.kostro.expensesystem.ui.components.Amount;
+import pl.kostro.expensesystem.utils.amount.Amount;
 import pl.kostro.expensesystem.model.entity.UserSummaryEntity;
 
 public class UserSummaryGrid extends Grid<UserSummaryEntity> {

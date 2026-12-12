@@ -4,7 +4,7 @@ import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
-import pl.kostro.expensesystem.ui.components.Amount;
+import pl.kostro.expensesystem.utils.amount.Amount;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;

@@ -3,7 +3,7 @@ package pl.kostro.expensesystem.ui.components.calendar;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.vaadin.stefan.fullcalendar.Entry;
-import pl.kostro.expensesystem.ui.components.Amount;
+import pl.kostro.expensesystem.utils.amount.Amount;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 import pl.kostro.expensesystem.utils.transform.model.DateExpense;
