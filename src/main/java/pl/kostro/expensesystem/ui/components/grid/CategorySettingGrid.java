@@ -60,7 +60,9 @@ public class CategorySettingGrid extends Grid<CategoryEntity> implements Setting
     dialog.setHeader(Msg.get("settingsPage.removeCategoryLabel"));
     dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeCategoryQuestion"), getItem().getName()));
     dialog.setConfirmText(Msg.get("settingsPage.removeCategoryYes"));
+    dialog.setConfirmButtonTheme("error primary");
     dialog.setCancelText(Msg.get("settingsPage.removeCategoryNo"));
+    dialog.setCancelButtonTheme("primary");
     dialog.setCancelable(true);
     dialog.addConfirmListener(confirmEvent -> {
       CategoryEntity category = getItem();

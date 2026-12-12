@@ -58,6 +58,7 @@ public class ExpenseSheetPasswordDialog extends Dialog {
     passwordField.setLabel(MessageFormat.format(Msg.get("expenseSheetPassord.label"), VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class).getName()));
     passwordField.focus();
 
+    passwordField.setWidthFull();
     result.add(passwordField);
     result.add(buildFooter());
 
@@ -72,6 +73,7 @@ public class ExpenseSheetPasswordDialog extends Dialog {
 
     Button cancel = new Button(Msg.get("expenseSheetPassord.cancel"));
     cancel.addClickShortcut(Key.ESCAPE);
+    cancel.addThemeVariants(ButtonVariant.PRIMARY);
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("expenseSheetPassord.save"));
@@ -81,7 +83,7 @@ public class ExpenseSheetPasswordDialog extends Dialog {
     save.addClickListener(saveClicked);
 
     footer.add(cancel, save);
-    footer.setFlexGrow(1, cancel);
+    footer.setFlexGrow(1, save);
     footer.setVerticalComponentAlignment(Alignment.START, cancel);
     return footer;
   }

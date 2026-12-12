@@ -80,6 +80,9 @@ public class AddSheetDialog extends Dialog {
 
     nameField.focus();
     
+    nameField.setWidthFull();
+    passwordField.setWidthFull();
+    rePasswordField.setWidthFull();
     result.add(nameField, passwordField, rePasswordField);
     result.add(buildFooter());
 
@@ -94,6 +97,7 @@ public class AddSheetDialog extends Dialog {
 
     Button cancel = new Button(Msg.get("newSheet.cancel"));
     cancel.addClickShortcut(Key.ESCAPE);
+    cancel.addThemeVariants(ButtonVariant.PRIMARY);
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("newSheet.save"));
@@ -103,7 +107,7 @@ public class AddSheetDialog extends Dialog {
     save.addClickListener(saveClicked);
 
     footer.add(cancel, save);
-    footer.setFlexGrow(1, cancel);
+    footer.setFlexGrow(1, save);
     footer.setVerticalComponentAlignment(Alignment.START, cancel);
     return footer;
   }

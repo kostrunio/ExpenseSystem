@@ -15,6 +15,24 @@ vaadin-login-form vaadin-button[theme~="submit"] {
   --aura-accent-color: var(--aura-green);
 }
 
+vaadin-button[theme~="error"] {
+  --aura-accent-color: var(--aura-red);
+}
+
+vaadin-confirm-dialog::part(footer) {
+  width: auto;
+  margin-inline-start: 0;
+}
+
+vaadin-confirm-dialog::part(confirm-button) {
+  flex: none;
+}
+
+vaadin-confirm-dialog > [slot="confirm-button"] {
+  --vaadin-button-text-color: #fff;
+  white-space: nowrap;
+}
+
 vaadin-button.borderless-colored {
   color: var(--aura-accent-text-color);
 }

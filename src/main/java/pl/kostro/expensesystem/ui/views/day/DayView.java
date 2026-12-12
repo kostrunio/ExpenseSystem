@@ -76,7 +76,9 @@ public class DayView extends DayDesign {
       dialog.setHeader(Msg.get("category.removeLabel"));
       dialog.setText(Msg.get("category.removeQuestion"));
       dialog.setConfirmText(Msg.get("category.removeYes"));
+      dialog.setConfirmButtonTheme("error primary");
       dialog.setCancelText(Msg.get("category.removeNo"));
+      dialog.setCancelButtonTheme("primary");
       dialog.setCancelable(true);
       dialog.addConfirmListener(confirmEvent -> {
         eshts.removeExpense(expense, expenseSheet);

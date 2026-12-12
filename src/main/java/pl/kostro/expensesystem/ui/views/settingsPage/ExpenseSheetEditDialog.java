@@ -52,6 +52,7 @@ public class ExpenseSheetEditDialog extends Dialog {
     nameField.setValue(currentName);
     nameField.focus();
 
+    nameField.setWidthFull();
     result.add(nameField);
     result.add(buildFooter());
 
@@ -66,6 +67,7 @@ public class ExpenseSheetEditDialog extends Dialog {
 
     Button cancel = new Button(Msg.get("expenseSheet.cancel"));
     cancel.addClickShortcut(Key.ESCAPE);
+    cancel.addThemeVariants(ButtonVariant.PRIMARY);
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("expenseSheet.save"));
@@ -75,7 +77,7 @@ public class ExpenseSheetEditDialog extends Dialog {
     save.addClickListener(saveClicked);
 
     footer.add(cancel, save);
-    footer.setFlexGrow(1, cancel);
+    footer.setFlexGrow(1, save);
     footer.setVerticalComponentAlignment(Alignment.START, cancel);
     return footer;
   }

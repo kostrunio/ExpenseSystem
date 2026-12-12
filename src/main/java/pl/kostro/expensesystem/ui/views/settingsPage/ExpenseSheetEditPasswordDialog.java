@@ -68,6 +68,9 @@ public class ExpenseSheetEditPasswordDialog extends Dialog {
 
     oldPasswordField.focus();
     
+    oldPasswordField.setWidthFull();
+    newPasswordField.setWidthFull();
+    reNewPasswordField.setWidthFull();
     result.add(oldPasswordField, newPasswordField, reNewPasswordField);
     result.add(buildFooter());
 
@@ -82,6 +85,7 @@ public class ExpenseSheetEditPasswordDialog extends Dialog {
 
     Button cancel = new Button(Msg.get("expenseSheet.cancel"));
     cancel.addClickShortcut(Key.ESCAPE);
+    cancel.addThemeVariants(ButtonVariant.PRIMARY);
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("expenseSheet.save"));
@@ -91,7 +95,7 @@ public class ExpenseSheetEditPasswordDialog extends Dialog {
     save.addClickListener(saveClicked);
 
     footer.add(cancel, save);
-    footer.setFlexGrow(1, cancel);
+    footer.setFlexGrow(1, save);
     footer.setVerticalComponentAlignment(Alignment.START, cancel);
     return footer;
   }

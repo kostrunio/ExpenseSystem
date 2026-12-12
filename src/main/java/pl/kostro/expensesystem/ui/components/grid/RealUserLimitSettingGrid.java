@@ -53,7 +53,9 @@ public class RealUserLimitSettingGrid extends Grid<UserLimitEntity> implements S
     dialog.setHeader(Msg.get("settingsPage.removeRealUserLabel"));
     dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeRealUserQuestion"), getItem().getUser().getName()));
     dialog.setConfirmText(Msg.get("settingsPage.removeRealUserYes"));
+    dialog.setConfirmButtonTheme("error primary");
     dialog.setCancelText(Msg.get("settingsPage.removeRealUserNo"));
+    dialog.setCancelButtonTheme("primary");
     dialog.setCancelable(true);
     dialog.addConfirmListener(confirmEvent -> {
       if (expenseSheet.getOwner().equals(getItem().getUser())) {

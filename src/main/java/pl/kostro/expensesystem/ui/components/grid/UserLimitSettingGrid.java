@@ -56,7 +56,9 @@ public class UserLimitSettingGrid extends Grid<UserLimitEntity> implements Setti
     dialog.setHeader(Msg.get("settingsPage.removeUserLabel"));
     dialog.setText(MessageFormat.format(Msg.get("settingsPage.removeUserQuestion"), getItem().getUser().getName()));
     dialog.setConfirmText(Msg.get("settingsPage.removeUserYes"));
+    dialog.setConfirmButtonTheme("error primary");
     dialog.setCancelText(Msg.get("settingsPage.removeUserNo"));
+    dialog.setCancelButtonTheme("primary");
     dialog.setCancelable(true);
     dialog.addConfirmListener(confirmEvent -> {
       ExpenseSheetEntity expenseSheet = VaadinSession.getCurrent().getAttribute(ExpenseSheetEntity.class);
