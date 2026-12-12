@@ -2,6 +2,7 @@ package pl.kostro.expensesystem.ui.views.settings;
 
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.html.Span;
@@ -45,6 +46,7 @@ public class SettingsDesign extends VerticalLayout {
     setSpacing(false);
     setSizeFull();
     setMargin(false);
+    backButton.addThemeVariants(ButtonVariant.PRIMARY);
     add(createHeaderLayout(), createGridLayout(), backButton);
   }
 

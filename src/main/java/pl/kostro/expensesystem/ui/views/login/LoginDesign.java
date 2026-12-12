@@ -44,7 +44,7 @@ public class LoginDesign extends Div {
     loginPanel.setMargin(false);
     loginForm.setClassName("login-form");
     registerForm.setVisible(false);
-    registerForm.setClassName("login-form");
+    registerForm.setClassName("register-form");
     loginPanel.add(createButtons(), loginForm, registerForm);
     loginPanel.setHorizontalComponentAlignment(Alignment.CENTER, buttons, loginForm, registerForm);
     return loginPanel;

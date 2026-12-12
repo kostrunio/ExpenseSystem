@@ -84,6 +84,7 @@ public class AddUserDialog extends Dialog {
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("newUser.save"));
+    save.addClassName("friendly");
     save.addThemeVariants(ButtonVariant.PRIMARY);
     save.addClickShortcut(Key.ENTER);
     save.addClickListener(saveClicked);

@@ -75,7 +75,8 @@ public class ExpenseSheetPasswordDialog extends Dialog {
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("expenseSheetPassord.save"));
-    save.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
+    save.addClassName("friendly");
+    save.addThemeVariants(ButtonVariant.PRIMARY);
     save.addClickShortcut(Key.ENTER);
     save.addClickListener(saveClicked);
 

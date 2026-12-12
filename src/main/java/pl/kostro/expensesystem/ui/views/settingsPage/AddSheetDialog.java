@@ -97,6 +97,7 @@ public class AddSheetDialog extends Dialog {
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("newSheet.save"));
+    save.addClassName("friendly");
     save.addThemeVariants(ButtonVariant.PRIMARY);
     save.addClickShortcut(Key.ENTER);
     save.addClickListener(saveClicked);

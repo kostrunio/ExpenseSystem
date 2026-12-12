@@ -81,6 +81,7 @@ public class AddCategoryDialog extends Dialog {
     cancel.addClickListener(cancelClicked);
 
     Button save = new Button(Msg.get("newCategory.save"));
+    save.addClassName("friendly");
     save.addThemeVariants(ButtonVariant.PRIMARY);
     save.addClickShortcut(Key.ENTER);
     save.addClickListener(saveClicked);

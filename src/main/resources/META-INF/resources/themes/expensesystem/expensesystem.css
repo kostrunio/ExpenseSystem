@@ -10,7 +10,8 @@
   box-sizing: border-box;
 }
 
-vaadin-button.friendly {
+vaadin-button.friendly,
+vaadin-login-form vaadin-button[theme~="submit"] {
   --aura-accent-color: var(--aura-green);
 }
 

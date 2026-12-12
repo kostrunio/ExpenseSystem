@@ -15,7 +15,6 @@ public class RegisterFormDesign extends FormLayout {
   protected Button saveButton = new Button();
 
   public RegisterFormDesign() {
-    setSizeFull();
     setResponsiveSteps(new ResponsiveStep("0", 1));
     nameField.setRequiredIndicatorVisible(true);
     nameField.setWidthFull();
@@ -31,6 +30,7 @@ public class RegisterFormDesign extends FormLayout {
   private Component createButtons() {
     Div layout = new Div();
     layout.setClassName("buttons");
+    saveButton.setClassName("friendly");
     saveButton.setThemeName("primary");
     layout.add(saveButton);
     return layout;

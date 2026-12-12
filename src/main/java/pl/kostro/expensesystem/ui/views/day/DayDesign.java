@@ -73,6 +73,7 @@ public class DayDesign extends VerticalLayout {
     VerticalLayout layout = new VerticalLayout();
     layout.setMargin(false);
     layout.setPadding(false);
+    backButton.addThemeVariants(ButtonVariant.PRIMARY);
     layout.add(createCategoryGrid(), backButton);
 
     categoryListPanel.add(layout);

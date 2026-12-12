@@ -46,6 +46,15 @@
   padding: var(--expensesystem-layout-margin);
 }
 
+.register-form {
+  width: calc(var(--vaadin-login-form-width, 360px) - 3 * var(--vaadin-padding-l));
+  padding: calc(var(--expensesystem-layout-margin) + 1.5 * var(--vaadin-padding-l));
+}
+
+.register-form .buttons vaadin-button {
+  width: 100%;
+}
+
 .login-form .buttons,
 .register-form .buttons {
   width: 100%;
