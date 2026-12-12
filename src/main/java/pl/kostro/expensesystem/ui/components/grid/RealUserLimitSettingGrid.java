@@ -1,5 +1,8 @@
 package pl.kostro.expensesystem.ui.components.grid;
 
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Focusable;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
@@ -13,6 +16,7 @@ import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.grid.editor.EditorOpenListener;
+import pl.kostro.expensesystem.ui.components.Amount;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
@@ -83,13 +87,13 @@ public class RealUserLimitSettingGrid extends Grid<UserLimitEntity> implements S
     
     addColumn(item -> item.getUser().getName())
       .setHeader(Msg.get("settingsPage.realUserName"));
-    addColumn(UserLimitEntity::getLimit)
+    addColumn(item -> Amount.format(item.getLimit()))
       .setHeader(Msg.get("settingsPage.realUserLimit"))
       .setEditorComponent(limitField);
     addColumn(UserLimitEntity::getOrder)
       .setHeader(Msg.get("settingsPage.realUserOrder"))
       .setEditorComponent(orderField);
-    addColumn(UserLimitEntity::isContinuousSummary)
+    addColumn(new ComponentRenderer<>(item -> item.isContinuousSummary() ? VaadinIcon.CHECK.create() : new Span()))
       .setHeader(Msg.get("settingsPage.realUserContinuous"))
       .setEditorComponent(continuousField);
 

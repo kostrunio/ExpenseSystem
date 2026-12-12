@@ -24,7 +24,6 @@
 
 .login-panel {
   background-color: var(--expensesystem-surface);
-  opacity: 0.9;
   padding: var(--expensesystem-layout-margin);
   border-radius: 10px;
   animation: expensesystem-slide-up 800ms 10ms both, expensesystem-fade-in 600ms 100ms both;

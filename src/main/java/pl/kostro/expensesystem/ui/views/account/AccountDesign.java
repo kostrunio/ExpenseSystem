@@ -1,6 +1,7 @@
 package pl.kostro.expensesystem.ui.views.account;
 
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
@@ -52,6 +53,7 @@ public class AccountDesign extends VerticalLayout {
     emailField2.setPlaceholder("W celu zmiany adresu, wpisz nowy powyżej i tutaj.");
     saveEmailButton.setEnabled(false);
     saveEmailButton.setClassName("friendly");
+    saveEmailButton.addThemeVariants(ButtonVariant.PRIMARY);
     saveEmailButton.setWidthFull();
     layout.add(emailField, emailField2, saveEmailButton);
     layout.setHorizontalComponentAlignment(Alignment.START, saveEmailButton);
@@ -70,6 +72,7 @@ public class AccountDesign extends VerticalLayout {
     newPasswordField2.setWidthFull();
     savePasswordButton.setEnabled(false);
     savePasswordButton.setClassName("friendly");
+    savePasswordButton.addThemeVariants(ButtonVariant.PRIMARY);
     savePasswordButton.setWidthFull();
     layout.add(oldPasswordField, newPasswordField, newPasswordField2, savePasswordButton);
     layout.setHorizontalComponentAlignment(Alignment.START, savePasswordButton);

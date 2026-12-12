@@ -15,6 +15,8 @@ import com.vaadin.flow.component.grid.Grid.Column;
 import com.vaadin.flow.component.grid.FooterRow;
 import com.vaadin.flow.component.grid.GridSortOrder;
 import lombok.extern.slf4j.Slf4j;
+import java.util.Comparator;
+import pl.kostro.expensesystem.ui.components.Amount;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseEntity;
@@ -148,7 +150,7 @@ public class TableView extends TableDesign {
     expenseGrid.addColumn(item -> item.getUser().getName()).setHeader(Msg.get("findPage.user")).setId("user");
     formulaColumn = expenseGrid.addColumn(ExpenseEntity::getFormula).setHeader(Msg.get("findPage.formula"));
     formulaColumn.setId("formula");
-    valueColumn = expenseGrid.addColumn(ExpenseEntity::getValue).setHeader(Msg.get("findPage.value"));
+    valueColumn = expenseGrid.addColumn(item -> Amount.format(item.getValue())).setComparator(Comparator.comparing(ExpenseEntity::getValue)).setHeader(Msg.get("findPage.value"));
     valueColumn.setId("value");
     valueColumn.setTextAlign(ColumnTextAlign.END);
     expenseGrid.addColumn(ExpenseEntity::getComment).setHeader(Msg.get("findPage.comment")).setId("comment");
@@ -163,7 +165,7 @@ public class TableView extends TableDesign {
     List<ExpenseEntity> expensesList = eshts.findAllExpenses(expenseSheet);
     expenseGrid.setItems(expensesList);
     footer.getCell(categoryColumn).setText(""+expensesList.size());
-    footer.getCell(valueColumn).setComponent(new Html("<b>" + calcualteSum(expensesList) + "</b>"));
+    footer.getCell(valueColumn).setComponent(new Html("<b>" + Amount.format(calcualteSum(expensesList)) + "</b>"));
     expenseGrid.sort(List.of(new GridSortOrder<>(dateColumn, SortDirection.DESCENDING)));
     expenseForm.setVisible(false);
   }

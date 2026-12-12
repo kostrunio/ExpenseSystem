@@ -169,6 +169,12 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
     eshts = AppCtxProvider.getBean(ExpenseSheetTransformService.class);
   }
 
+  /** Marks the year and month of the given date as selected in the menus. */
+  public void checkedDate(LocalDate date) {
+    checkedYear(String.valueOf(date.getYear()));
+    checkedMonth(CalendarUtils.getMonthName(date.getMonthValue() - 1));
+  }
+
   public void checkedYear(String yearString) {
     for (MenuItem item : yearMenu.getItems()) {
       item.removeThemeNames("selected");
@@ -218,6 +224,7 @@ public class ExpenseView extends ExpenseDesign implements BeforeEnterObserver {
     date = date.withDayOfMonth(1);
     VaadinSession.getCurrent().setAttribute(LocalDate.class, date);
     mainView.add(new MonthView());
+    checkedDate(date);
   }
 
   @Override

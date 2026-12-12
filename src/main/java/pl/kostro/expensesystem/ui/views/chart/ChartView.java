@@ -136,15 +136,15 @@ public class ChartView extends ChartDesign {
     columnGrid.setItems(columnGridData);
     columnGrid.setAllRowsVisible(true);
 
-    lineChart.setWidth("1600px");
+    lineChart.setWidthFull();
     lineChart.setHeight("525px");
     chartLayout.add(lineChart);
-    lineGrid.setWidth("1600px");
+    lineGrid.setWidthFull();
     chartLayout2.add(lineGrid);
-    columnChart.setWidth("1600px");
+    columnChart.setWidthFull();
     columnChart.setHeight("525px");
     chartLayout2.add(columnChart);
-    columnGrid.setWidth("1600px");
+    columnGrid.setWidthFull();
     chartLayout2.add(columnGrid);
   }
 }

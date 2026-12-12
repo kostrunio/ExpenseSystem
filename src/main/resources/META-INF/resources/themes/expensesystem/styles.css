@@ -29,7 +29,8 @@ body {
   font-size: 15px;
 }
 
-vaadin-menu-bar-button[theme~="selected"]::part(button) {
-  background-color: color-mix(in srgb, var(--aura-accent-color) 10%, transparent);
+vaadin-menu-bar-button[theme~="selected"] {
+  background-color: color-mix(in srgb, var(--aura-accent-color) 15%, transparent);
   color: var(--aura-accent-text-color);
+  font-weight: 600;
 }

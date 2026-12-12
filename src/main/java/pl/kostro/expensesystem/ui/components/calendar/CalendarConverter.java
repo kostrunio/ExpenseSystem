@@ -3,6 +3,7 @@ package pl.kostro.expensesystem.ui.components.calendar;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.vaadin.stefan.fullcalendar.Entry;
+import pl.kostro.expensesystem.ui.components.Amount;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.entity.UserLimitEntity;
 import pl.kostro.expensesystem.utils.transform.model.DateExpense;
@@ -40,7 +41,7 @@ public class CalendarConverter {
         if (userLimitExpenseMap == null)
           continue;
         event = new Entry();
-        event.setTitle(userLimitExpenseMap.getSumString());
+        event.setTitle(Amount.format(userLimitExpenseMap.getSum()));
         event.setStart(date);
         event.setAllDay(true);
         event.setColor(ENTRY_COLORS.get(userLimitExpenseMap.getUserLimit().getOrder()-1));

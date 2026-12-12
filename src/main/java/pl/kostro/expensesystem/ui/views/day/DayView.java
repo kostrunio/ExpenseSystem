@@ -14,6 +14,7 @@ import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import lombok.extern.slf4j.Slf4j;
+import pl.kostro.expensesystem.ui.components.Amount;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseEntity;
@@ -26,6 +27,7 @@ import pl.kostro.expensesystem.utils.transform.model.CategoryExpense;
 import pl.kostro.expensesystem.utils.transform.model.DateExpense;
 import pl.kostro.expensesystem.utils.transform.service.ExpenseSheetTransformService;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -171,10 +173,10 @@ public class DayView extends DayDesign {
       vertLay.setHorizontalComponentAlignment(Alignment.CENTER, expButton);
       DateExpense dateExpenseMap = eshts.getDateExpenseMap(expenseSheet, date);
       if (dateExpenseMap == null || dateExpenseMap.getCategoryExpenseMap().get(category) == null)
-        expButton.setText("0");
+        expButton.setText(Amount.format(BigDecimal.ZERO));
       else {
         CategoryExpense categoryExpenseMap = dateExpenseMap.getCategoryExpenseMap().get(category);
-        expButton.setText(categoryExpenseMap.getSumString());
+        expButton.setText(Amount.format(categoryExpenseMap.getSum()));
       }
       ComponentUtil.setData(expButton, CategoryEntity.class, category);
       expButton.addClickListener(categoryClicked);

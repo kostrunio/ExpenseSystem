@@ -2,6 +2,7 @@ package pl.kostro.expensesystem.ui.components.form.expense;
 
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.Component;
@@ -34,6 +35,7 @@ public class ExpenseFormDesign extends FormLayout {
   private Component createActionsLayout() {
     saveButton.setEnabled(false);
     saveButton.setClassName("friendly");
+    saveButton.addThemeVariants(ButtonVariant.PRIMARY);
     duplicateButton.setIcon(VaadinIcon.COPY_O.create());
     duplicateButton.setClassName("icon-only borderless");
     removeButton.setIcon(VaadinIcon.TRASH.create());

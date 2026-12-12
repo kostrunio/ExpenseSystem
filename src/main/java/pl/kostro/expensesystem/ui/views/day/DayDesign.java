@@ -2,6 +2,7 @@ package pl.kostro.expensesystem.ui.views.day;
 
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.Component;
@@ -153,6 +154,7 @@ public class DayDesign extends VerticalLayout {
 
   private Component createSaveButton() {
     saveButton.setClassName("friendly");
+    saveButton.addThemeVariants(ButtonVariant.PRIMARY);
     return saveButton;
   }
 }

@@ -10,6 +10,7 @@ import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.ComponentEventListener;
 import lombok.extern.slf4j.Slf4j;
 import org.vaadin.addons.componentfactory.monthpicker.MonthPicker;
+import pl.kostro.expensesystem.ui.views.expense.ExpenseView;
 import pl.kostro.expensesystem.ui.event.ExpenseSystemEvent.BrowserResizeEvent;
 import pl.kostro.expensesystem.ui.event.ExpenseSystemEventBus;
 import pl.kostro.expensesystem.utils.calendar.CalendarUtils;
@@ -56,11 +57,10 @@ public class MonthView extends MonthDesign {
   }
 
   public void showCalendar() {
-/*    if (getParent() != null && getParent().getParent().getParent().getParent() instanceof ExpenseView) {
-      ((ExpenseView)getParent().getParent().getParent().getParent()).checkedYear(date.getYear()+"");
-      ((ExpenseView)getParent().getParent().getParent().getParent()).checkedMonth(CalendarUtils.getMonthName(date.getMonthValue()-1));
-    }*/
     date = VaadinSession.getCurrent().getAttribute(LocalDate.class).withDayOfMonth(1);
+    ExpenseView expenseView = findAncestor(ExpenseView.class);
+    if (expenseView != null)
+      expenseView.checkedDate(date);
     thisMonthField.setValue(YearMonth.from(date));
     firstDateField.setValue(date.withDayOfMonth(1));
     lastDateField.setValue(date.withDayOfMonth(date.lengthOfMonth()));

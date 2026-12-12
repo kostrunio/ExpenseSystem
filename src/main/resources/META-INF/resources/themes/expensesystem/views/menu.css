@@ -53,11 +53,15 @@ vaadin-button.valo-menu-item {
   justify-content: flex-start;
   width: 100%;
   border-radius: var(--expensesystem-radius);
+  background-color: transparent;
   color: #fff;
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-vaadin-button.valo-menu-item:hover,
+vaadin-button.valo-menu-item:hover {
+  background-color: rgb(255 255 255 / 8%);
+}
+
 .valo-menuitems vaadin-button.selected {
   background-color: rgb(255 255 255 / 14%);
 }
@@ -109,4 +113,10 @@ vaadin-app-layout.main-app-layout vaadin-button {
 
 vaadin-app-layout.main-app-layout vaadin-button.icon-only {
   border-radius: 50%;
+}
+
+vaadin-app-layout.main-app-layout vaadin-card vaadin-card {
+  border: none;
+  background-color: var(--aura-background-color);
+  box-shadow: none;
 }

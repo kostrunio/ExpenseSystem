@@ -1,6 +1,7 @@
 package pl.kostro.expensesystem.ui.views.chart;
 
 import com.vaadin.flow.component.checkbox.CheckboxGroup;
+import com.vaadin.flow.component.checkbox.CheckboxGroupVariant;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -28,10 +29,13 @@ public class ChartDesign extends VerticalLayout {
     Card panel = new Card();
     panel.setWidthFull();
     HorizontalLayout layout = new HorizontalLayout();
-    layout.setSizeUndefined();
+    layout.setWidthFull();
+    categoryCombo.addThemeVariants(CheckboxGroupVariant.AURA_HORIZONTAL);
+    userCombo.addThemeVariants(CheckboxGroupVariant.AURA_HORIZONTAL);
     layout.setSpacing(false);
     layout.setMargin(true);
     layout.add(categoryCombo, createUserComboLayout());
+    layout.setFlexGrow(1, categoryCombo);
     panel.add(layout);
     return panel;
   }
