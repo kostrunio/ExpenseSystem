@@ -40,6 +40,7 @@ public class MonthDesign extends HorizontalLayout {
     calendarLayout.setPadding(false);
     monthCalendar.setWidthFull();
     monthCalendar.setHeight("700px");
+    monthCalendar.addClassName("month-calendar");
     calendarLayout.add(createNavigationLayout(), monthCalendar);
     calendarLayout.setHorizontalComponentAlignment(Alignment.START, navigationLayout, monthCalendar);
     return calendarLayout;

@@ -70,6 +70,7 @@ public class SettingsDesign extends VerticalLayout {
 
   private Component createGridLayout() {
     gridLayout.setSizeFull();
+    gridLayout.addClassName("settings-grid-layout");
     gridLayout.add(createCategoryPanel(), createRealUserPanel(), createUserPanel());
     return gridLayout;
   }
