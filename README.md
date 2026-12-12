@@ -1,50 +1,34 @@
-expensesystem
-==============
+# ExpenseSystem
 
-production address
-==================
-https://new-expensesystem.herokuapp.com/
+Expense tracking web app built with Spring Boot 4 and Vaadin Flow 25 (Java 21, PostgreSQL).
 
-requirements
-============
-Template for a simple Vaadin application that only requires a Servlet 3.0 container to run.
+Production: https://new-expensesystem.herokuapp.com/
 
+## Requirements
 
-Workflow
-========
+- Java 21
+- Maven
+- PostgreSQL with an existing `expensesystem` schema (Hibernate does not create tables)
 
-To compile the entire project, run "mvn install".
+## Configuration
 
-To run the application, run "mvn jetty:run" and open http://localhost:8080/ .
+| Variable | Default |
+|---|---|
+| `JDBC_DATABASE_URL` | `jdbc:postgresql://localhost:5432/expensesystem` |
+| `PORT` | `8080` |
 
-Debugging client side code
-  - run "mvn vaadin:run-codeserver" on a separate console while the application is running
-  - activate Super Dev Mode in the debug window of the application
+## Run
 
-To produce a deployable production mode WAR:
-- change productionMode to true in the servlet class configuration (nested in the UI class)
-- run "mvn clean package"
-- test the war file with "mvn jetty:run-war"
+```bash
+mvn spring-boot:run
+```
 
-Developing a theme using the runtime compiler
--------------------------
+Open http://localhost:8080/.
 
-When developing the theme, Vaadin can be configured to compile the SASS based
-theme at runtime in the server. This way you can just modify the scss files in
-your IDE and reload the browser to see changes.
+## Build
 
-To use on the runtime compilation, open pom.xml and comment out the compile-theme 
-goal from vaadin-maven-plugin configuration. To remove a possibly existing 
-pre-compiled theme, run "mvn clean package" once.
+```bash
+mvn clean package
+```
 
-When using the runtime compiler, running the application in the "run" mode 
-(rather than in "debug" mode) can speed up consecutive theme compilations
-significantly.
-
-It is highly recommended to disable runtime compilation for production WAR files.
-
-Using Vaadin pre-releases
--------------------------
-
-If Vaadin pre-releases are not enabled by default, use the Maven parameter
-"-P vaadin-prerelease" or change the activation default value of the profile in pom.xml .
+This produces `target/expensesystem.war`, which you can run with `java -jar target/expensesystem.war`.
