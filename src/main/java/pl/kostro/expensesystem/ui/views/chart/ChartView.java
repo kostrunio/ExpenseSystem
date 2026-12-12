@@ -98,7 +98,8 @@ public class ChartView extends ChartDesign {
     RectangularCoordinate rc2 = new RectangularCoordinate();
     rc2.addAxis(xAxis2, yAxis2);
 
-    CategoryData months = new CategoryData(CalendarUtils.getMonthsName());
+    CategoryData lineMonths = new CategoryData(CalendarUtils.getMonthsName());
+    CategoryData columnMonths = new CategoryData(CalendarUtils.getMonthsName());
 
     List<YearValue> lineGridData = new ArrayList<>();
     List<YearValue> columnGridData = new ArrayList<>();
@@ -119,11 +120,11 @@ public class ChartView extends ChartDesign {
         }
       }
 
-      LineChart lc = new LineChart(months, lineValues);
+      LineChart lc = new LineChart(lineMonths, lineValues);
       lc.setName(yearCategory.getYear() + "");
       lc.plotOn(rc1);
       lineChart.add(lc);
-      BarChart bc = new BarChart(months, columnValues);
+      BarChart bc = new BarChart(columnMonths, columnValues);
       bc.setName(yearCategory.getYear() + "");
       bc.plotOn(rc2);
       columnChart.add(bc);

@@ -48,7 +48,11 @@ public class MainDesign extends AppLayout {
     accountButton.setClassName("valo-menu-item");
     logoutButton.setIcon(VaadinIcon.SIGN_OUT.create());
     logoutButton.setClassName("valo-menu-item");
-    menuItemsLayout.add(sheetLabel, sheetLayout, settingsLabel, addSheetButton, accountButton, logoutButton);
+    VerticalLayout buttonLayout = new VerticalLayout();
+    buttonLayout.setSpacing(false);
+    buttonLayout.setMargin(false);
+    buttonLayout.add(addSheetButton, accountButton, logoutButton);
+    menuItemsLayout.add(sheetLabel, sheetLayout, settingsLabel, buttonLayout);
     return menuItemsLayout;
   }
 }
