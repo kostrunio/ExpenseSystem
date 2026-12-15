@@ -3,14 +3,15 @@ package pl.kostro.expensesystem.ui.components.form.expense;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
-import com.vaadin.flow.component.datepicker.DatePicker;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseEntity;
 import pl.kostro.expensesystem.model.entity.ExpenseSheetEntity;
 import pl.kostro.expensesystem.model.service.ExpenseService;
+import pl.kostro.expensesystem.ui.components.datepicker.LocalizedDatePickerI18n;
 import pl.kostro.expensesystem.ui.views.table.TableView;
 import pl.kostro.expensesystem.utils.calculator.Calculator;
 import pl.kostro.expensesystem.utils.msg.Msg;
@@ -86,7 +87,7 @@ public class ExpenseForm extends ExpenseFormDesign {
   }
 
   private void configureComponents() {
-    dateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
+    dateField.setI18n(LocalizedDatePickerI18n.create(UI.getCurrent().getLocale()));
     dateField.addValueChangeListener(this::verifyFormulaChanged);
 
     categoryBox.setItemLabelGenerator(CategoryEntity::getName);

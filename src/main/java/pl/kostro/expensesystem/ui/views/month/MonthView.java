@@ -4,12 +4,13 @@ import com.google.common.eventbus.Subscribe;
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.HasValue.ValueChangeListener;
 import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.ComponentEventListener;
 import lombok.extern.slf4j.Slf4j;
 import org.vaadin.addons.componentfactory.monthpicker.MonthPicker;
+import pl.kostro.expensesystem.ui.components.datepicker.LocalizedDatePickerI18n;
 import pl.kostro.expensesystem.ui.views.expense.ExpenseView;
 import pl.kostro.expensesystem.ui.event.ExpenseSystemEvent.BrowserResizeEvent;
 import pl.kostro.expensesystem.ui.event.ExpenseSystemEventBus;
@@ -44,13 +45,13 @@ public class MonthView extends MonthDesign {
     previousMonthButton.addClickListener(prevClicked);
     nextMonthButton.addClickShortcut(Key.ARROW_RIGHT);
     nextMonthButton.addClickListener(nextClicked);
-    firstDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
+    firstDateField.setI18n(LocalizedDatePickerI18n.create(UI.getCurrent().getLocale()));
     thisMonthField.seti18n(new MonthPicker.MonthPickerI18n()
             .setMonthNames(List.of(CalendarUtils.getMonthsName()))
             .setMonthLabels(List.of(CalendarUtils.getMonthsName()))
             .setFormat("MMMM YYYY"));
     thisMonthField.addValueChangeListener(monthChanged);
-    lastDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
+    lastDateField.setI18n(LocalizedDatePickerI18n.create(UI.getCurrent().getLocale()));
 
     setCalendarSize();
     showCalendar();

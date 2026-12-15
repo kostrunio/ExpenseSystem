@@ -6,14 +6,15 @@ import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
-import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.HasValue.ValueChangeListener;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import lombok.extern.slf4j.Slf4j;
+import pl.kostro.expensesystem.ui.components.datepicker.LocalizedDatePickerI18n;
 import pl.kostro.expensesystem.utils.amount.Amount;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
@@ -124,7 +125,7 @@ public class DayView extends DayDesign {
     date = VaadinSession.getCurrent().getAttribute(LocalDate.class);
 
     setLabels();
-    thisDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
+    thisDateField.setI18n(LocalizedDatePickerI18n.create(UI.getCurrent().getLocale()));
     thisDateField.setValue(date);
     previousDayButton.addClickListener(prevClicked);
     thisDateField.addValueChangeListener(dateChanged);

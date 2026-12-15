@@ -3,10 +3,10 @@ package pl.kostro.expensesystem.ui.views.table;
 import com.vaadin.flow.component.ClickEvent;
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.Html;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.combobox.ComboBoxBase;
-import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.data.selection.SelectionListener;
 import com.vaadin.flow.server.StreamResource;
 import com.vaadin.flow.server.VaadinSession;
@@ -19,6 +19,7 @@ import com.vaadin.flow.component.grid.FooterRow;
 import com.vaadin.flow.component.grid.GridSortOrder;
 import lombok.extern.slf4j.Slf4j;
 import java.util.Comparator;
+import pl.kostro.expensesystem.ui.components.datepicker.LocalizedDatePickerI18n;
 import pl.kostro.expensesystem.utils.amount.Amount;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
@@ -89,8 +90,8 @@ public class TableView extends TableDesign {
     exportLink.getElement().setAttribute("download", true);
     
     setLabels();
-    fromDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
-    toDateField.setI18n(new DatePicker.DatePickerI18n().setDateFormat("yyyy-MM-dd"));
+    fromDateField.setI18n(LocalizedDatePickerI18n.create(UI.getCurrent().getLocale()));
+    toDateField.setI18n(LocalizedDatePickerI18n.create(UI.getCurrent().getLocale()));
     expenseGrid.setSelectionMode(Grid.SelectionMode.SINGLE);
 
     expenseForm.prepare(expenseSheet, this);
