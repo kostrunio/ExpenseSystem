@@ -41,7 +41,7 @@ import java.util.Locale;
 @Slf4j
 public class TableView extends TableDesign {
 
-  private static final Collator POLISH_COLLATOR = Collator.getInstance(Locale.of("pl", "PL"));
+  private static final Comparator<String> POLISH_ORDER = Comparator.nullsFirst(Collator.getInstance(Locale.of("pl", "PL")));
   
   private ExpenseSheetTransformService eshts;
   private final LocalDate date;
@@ -154,20 +154,19 @@ public class TableView extends TableDesign {
     formulaField.setLabel(Msg.get("findPage.formula"));
     commentBox.setLabel(Msg.get("findPage.comment"));
     newExpenseButton.setText(Msg.get("findPage.add"));
-    dateColumn = expenseGrid.addColumn(ExpenseEntity::getDate).setHeader(Msg.get("findPage.date"));
+    dateColumn = expenseGrid.addColumn(ExpenseEntity::getDate).setSortable(true).setHeader(Msg.get("findPage.date"));
     dateColumn.setId("date");
-    categoryColumn = expenseGrid.addColumn(item -> item.getCategory().getName()).setHeader(Msg.get("findPage.category"));
+    categoryColumn = expenseGrid.addColumn(item -> item.getCategory().getName()).setComparator(Comparator.comparing(item -> item.getCategory().getName(), POLISH_ORDER)).setHeader(Msg.get("findPage.category"));
     categoryColumn.setId("category");
-    expenseGrid.addColumn(item -> item.getUser().getName()).setHeader(Msg.get("findPage.user")).setId("user");
+    expenseGrid.addColumn(item -> item.getUser().getName()).setComparator(Comparator.comparing(item -> item.getUser().getName(), POLISH_ORDER)).setHeader(Msg.get("findPage.user")).setId("user");
     formulaColumn = expenseGrid.addColumn(ExpenseEntity::getFormula).setHeader(Msg.get("findPage.formula"));
     formulaColumn.setId("formula");
     valueColumn = expenseGrid.addColumn(item -> Amount.format(item.getValue())).setComparator(Comparator.comparing(ExpenseEntity::getValue)).setHeader(Msg.get("findPage.value"));
     valueColumn.setId("value");
     valueColumn.setTextAlign(ColumnTextAlign.END);
-    expenseGrid.addColumn(ExpenseEntity::getComment).setComparator(Comparator.comparing(ExpenseEntity::getComment, Comparator.nullsFirst(POLISH_COLLATOR))).setHeader(Msg.get("findPage.comment")).setId("comment");
-    updateDateColumn = expenseGrid.addColumn(ExpenseEntity::getUpdateDate).setHeader(Msg.get("findPage.updateDate"));
+    expenseGrid.addColumn(ExpenseEntity::getComment).setComparator(Comparator.comparing(ExpenseEntity::getComment, POLISH_ORDER)).setHeader(Msg.get("findPage.comment")).setId("comment");
+    updateDateColumn = expenseGrid.addColumn(ExpenseEntity::getUpdateDate).setSortable(true).setHeader(Msg.get("findPage.updateDate"));
     updateDateColumn.setId("updateDate");
-    expenseGrid.getColumns().forEach(column -> column.setSortable(true));
     footer.getCell(dateColumn).setText(Msg.get("findPage.rows"));
     footer.getCell(formulaColumn).setText(Msg.get("findPage.sum"));
     exportButton.setText(Msg.get("findPage.export"));
