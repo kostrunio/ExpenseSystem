@@ -38,6 +38,7 @@
 }
 
 .login-panel .borderless {
+  color: var(--vaadin-text-color-secondary);
   opacity: 0.7;
 }
 
