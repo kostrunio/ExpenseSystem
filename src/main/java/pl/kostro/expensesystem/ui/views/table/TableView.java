@@ -32,12 +32,16 @@ import pl.kostro.expensesystem.utils.msg.Msg;
 import pl.kostro.expensesystem.utils.transform.service.ExpenseSheetTransformService;
 
 import java.math.BigDecimal;
+import java.text.Collator;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 @Slf4j
 public class TableView extends TableDesign {
+
+  private static final Collator POLISH_COLLATOR = Collator.getInstance(Locale.of("pl", "PL"));
   
   private ExpenseSheetTransformService eshts;
   private final LocalDate date;
@@ -160,9 +164,10 @@ public class TableView extends TableDesign {
     valueColumn = expenseGrid.addColumn(item -> Amount.format(item.getValue())).setComparator(Comparator.comparing(ExpenseEntity::getValue)).setHeader(Msg.get("findPage.value"));
     valueColumn.setId("value");
     valueColumn.setTextAlign(ColumnTextAlign.END);
-    expenseGrid.addColumn(ExpenseEntity::getComment).setHeader(Msg.get("findPage.comment")).setId("comment");
+    expenseGrid.addColumn(ExpenseEntity::getComment).setComparator(Comparator.comparing(ExpenseEntity::getComment, Comparator.nullsFirst(POLISH_COLLATOR))).setHeader(Msg.get("findPage.comment")).setId("comment");
     updateDateColumn = expenseGrid.addColumn(ExpenseEntity::getUpdateDate).setHeader(Msg.get("findPage.updateDate"));
     updateDateColumn.setId("updateDate");
+    expenseGrid.getColumns().forEach(column -> column.setSortable(true));
     footer.getCell(dateColumn).setText(Msg.get("findPage.rows"));
     footer.getCell(formulaColumn).setText(Msg.get("findPage.sum"));
     exportButton.setText(Msg.get("findPage.export"));
