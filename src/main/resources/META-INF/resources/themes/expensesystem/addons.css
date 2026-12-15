@@ -2,3 +2,18 @@
  * The old calendar-component Vaadin 8 theme import is intentionally omitted.
  * FullCalendar 2 supplies its own styles as a Vaadin Flow component.
  */
+
+/* Month picker popup: same colors as Aura's vaadin-date-picker, without marking the current month. */
+vcf-month-picker-calendar::part(current-month) {
+  background: transparent;
+}
+
+vcf-month-picker-calendar::part(month):hover {
+  background: var(--_aura-highlight-color);
+}
+
+vcf-month-picker-calendar::part(selected-month),
+vcf-month-picker-calendar::part(selected-month):hover {
+  background: var(--vaadin-date-picker-date-selected-background);
+  color: var(--vaadin-date-picker-date-selected-color);
+}
