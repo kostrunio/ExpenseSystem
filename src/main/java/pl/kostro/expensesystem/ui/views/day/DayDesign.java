@@ -44,7 +44,6 @@ public class DayDesign extends VerticalLayout {
     setMargin(false);
     setPadding(false);
     add(createaNavigationLayout(), createDayLayout());
-    setHorizontalComponentAlignment(Alignment.CENTER, navigationLayout);
   }
 
   private Component createaNavigationLayout() {
