@@ -1,8 +1,11 @@
 package pl.kostro.expensesystem.ui.views.table;
 
+import com.vaadin.flow.component.ClickEvent;
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.Html;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.combobox.ComboBoxBase;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.data.selection.SelectionListener;
 import com.vaadin.flow.server.StreamResource;
@@ -67,13 +70,14 @@ public class TableView extends TableDesign {
         commentBox.getValue()));
     refreshExpenses();
   }
-  private final ComponentEventListener<com.vaadin.flow.component.ClickEvent<Button>> newClicked = event -> expenseForm.edit(new ExpenseEntity());
+  private final ComponentEventListener<ClickEvent<Button>> newClicked = event -> expenseForm.edit(new ExpenseEntity());
   private final SelectionListener<Grid<ExpenseEntity>, ExpenseEntity> itemClicked = event -> {
     if (!expenseGrid.getSelectedItems().isEmpty())
       expenseForm.edit(expenseGrid.getSelectedItems().iterator().next());
     else
       expenseForm.setVisible(false);
   };
+  private final ComponentEventListener<ComboBoxBase.CustomValueSetEvent<ComboBox<String>>> addComment = event -> commentBox.setValue(event.getDetail());
 
   public TableView() {
     eshts = AppCtxProvider.getBean(ExpenseSheetTransformService.class);
@@ -103,6 +107,8 @@ public class TableView extends TableDesign {
     userBox.addValueChangeListener(this::filterChanged);
     formulaField.addValueChangeListener(this::filterChanged);
     commentBox.setRequired(false);
+    commentBox.setAllowCustomValue(true);
+    commentBox.addCustomValueSetListener(addComment);
     commentBox.setItems(String::contains, eshts.getAllComments(expenseSheet));
     commentBox.addValueChangeListener(this::filterChanged);
     newExpenseButton.addClickListener(newClicked);
