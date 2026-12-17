@@ -5,6 +5,8 @@ import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.combobox.ComboBoxBase;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import pl.kostro.expensesystem.AppCtxProvider;
 import pl.kostro.expensesystem.model.entity.CategoryEntity;
@@ -65,6 +67,8 @@ public class ExpenseForm extends ExpenseFormDesign {
     dialog.open();
   };
 
+  private final ComponentEventListener<ComboBoxBase.CustomValueSetEvent<ComboBox<String>>> addComment = event -> commentBox.setValue(event.getDetail());
+
   private void verifyFormulaChanged(HasValue.ValueChangeEvent<?> event) {
     verifyFormula(formulaField.getValue());
   }
@@ -102,6 +106,8 @@ public class ExpenseForm extends ExpenseFormDesign {
     formulaField.addValueChangeListener(this::verifyFormulaChanged);
 
     commentBox.setRequired(false);
+    commentBox.setAllowCustomValue(true);
+    commentBox.addCustomValueSetListener(addComment);
     commentBox.addValueChangeListener(this::verifyFormulaChanged);
 
     notifyBox.addValueChangeListener(this::verifyFormulaChanged);

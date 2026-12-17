@@ -5,6 +5,8 @@ import com.vaadin.flow.component.ComponentUtil;
 import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.combobox.ComboBoxBase;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.HasValue.ValueChangeListener;
@@ -112,6 +114,7 @@ public class DayView extends DayDesign {
     removeAll();
     add(new DayView());
   };
+  private final ComponentEventListener<ComboBoxBase.CustomValueSetEvent<ComboBox<String>>> addComment = event -> commentCombo.setValue(event.getDetail());
   private void verifyFormulaChanged(HasValue.ValueChangeEvent<?> event) {
     verifyFormula(formulaField.getValue());
   }
@@ -140,6 +143,8 @@ public class DayView extends DayDesign {
     userCombo.addValueChangeListener(this::verifyFormulaChanged);
     formulaField.addValueChangeListener(this::verifyFormulaChanged);
     commentCombo.setRequired(false);
+    commentCombo.setAllowCustomValue(true);
+    commentCombo.addCustomValueSetListener(addComment);
     commentCombo.addValueChangeListener(this::verifyFormulaChanged);
     saveButton.addClickShortcut(Key.ENTER);
     saveButton.addClickListener(saveClicked);
